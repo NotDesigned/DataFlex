@@ -1,0 +1,31 @@
+{
+  "job_id": "dlc1kubrpnx8jzvu",
+  "job_status": "Succeeded",
+  "measurements": 27,
+  "optimizer_steps_per_measurement": 100,
+  "weight_updates_per_measurement": 100,
+  "plan_builds": {
+    "10": 10,
+    "50": 2,
+    "full": 1
+  },
+  "timed_optimizer_steps_per_measurement": 80,
+  "timed_completed_steps": [
+    21,
+    100
+  ],
+  "artifact_files_verified": 162,
+  "active_own_jobs_after_completion": 0,
+  "cpu_validation": {
+    "schedule_tests": 3,
+    "timing_and_profile_tests": 4,
+    "proxy_loss_tests": 6,
+    "loader_tests": 3,
+    "two_rank_loader_integration": "passed"
+  },
+  "pdf_pages": 12,
+  "frozen_build": "tmp/pdfs/build.30zK6x",
+  "render_review": "all pages contact sheet plus method and results pages at full resolution; no overlap or clipping",
+  "source_pdf_zip_consistency": "verified",
+  "tex_warnings": []
+}

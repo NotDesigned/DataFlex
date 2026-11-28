@@ -1,0 +1,74 @@
+{
+  "job_id": "dlc1m1my2z1x2ctj",
+  "bundle": "v17",
+  "trace": "root-0/doremi/step2/profile/trace.json",
+  "trace_sha256": "e326ffd21765da9b115447e26d230f542c305331e3eacfaa13d8702e263bb87d",
+  "method": "DoReMi boundary, loader rebuild, update10, rank0 only",
+  "window": {
+    "wait": 13,
+    "warmup": 1,
+    "active": 4,
+    "optimizer_steps_recorded": [
+      14,
+      15,
+      16,
+      17
+    ],
+    "trace_span_ms": 1133.737005
+  },
+  "host_scopes": {
+    "category": "user_annotation; excludes duplicate gpu_user_annotation names",
+    "step_ms": {
+      "14": 246.36904,
+      "15": 478.480191,
+      "16": 205.327359,
+      "17": 199.020918
+    },
+    "update15_ms": 146.480918,
+    "proxy_score_forward_ms": 44.67175,
+    "reference_forward_ms": 32.702109,
+    "open_dataloader_ms": 3.723899,
+    "data_wait_ms": {
+      "14": 40.523,
+      "15": 93.596819,
+      "16": 2.021,
+      "17": 4.375
+    }
+  },
+  "device_activity": {
+    "allreduce_kernel_calls": 148,
+    "allreduce_summed_kernel_ms": 568.475049,
+    "total_summed_kernel_ms": 884.606171,
+    "kernel_interval_union_ms": 755.011,
+    "kernel_span_ms": 1133.623,
+    "kernel_span_active_percent": 66.602
+  },
+  "synchronization": {
+    "cudaStreamSynchronize_calls": 41,
+    "cudaStreamSynchronize_host_ms": 166.263485
+  },
+  "confirmed_observations": [
+    "Boundary update adds separate proxy and reference forward passes.",
+    "Opening the DataLoader is short but the subsequent next-batch wait is longer at the update boundary.",
+    "NCCL kernels contribute substantial summed device time in this profiled rank.",
+    "Gradient activation checkpointing is present: 96 CheckpointFunctionBackward calls over four steps."
+  ],
+  "hypotheses": [
+    "Worker lifecycle and prefetch refill can contribute to boundary data wait; the separate loader A/B supplies intervention evidence.",
+    "Communication, synchronization, and host scheduling warrant further profiling before increasing GPU count."
+  ],
+  "limitations": [
+    "Single rank and four active steps; no rank imbalance or network-bandwidth root-cause conclusion.",
+    "CPU and GPU user annotations may have the same name; host queries filter the CPU category.",
+    "Nested host scopes and concurrent kernels overlap and must not be added as a step breakdown.",
+    "Kernel activity includes NCCL polling and is not arithmetic utilization.",
+    "Profiled timing is excluded from throughput comparisons.",
+    "The trace uses two tiny demo domains and does not characterize full-corpus CPFS throughput."
+  ],
+  "evidence": [
+    "skill_queries.txt",
+    "focused_queries.txt",
+    "root-0/doremi/step2/profile/operators.json",
+    "../../profile_queries.sql"
+  ]
+}

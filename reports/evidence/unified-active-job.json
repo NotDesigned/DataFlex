@@ -1,0 +1,20 @@
+{
+  "job_id": "dlcdvsk5nmgsk5vf",
+  "status": "Queuing",
+  "priority": 5,
+  "oversold_type": "AcceptQuotaOverSold",
+  "enable_tide_resource": true,
+  "nodes": 1,
+  "gpus_per_node": 8,
+  "bundle": "v24",
+  "workspace_root": "/mnt/workspace/dataflex-unified-1x8-v24",
+  "speed_measurements": 45,
+  "steps_per_run": 100,
+  "timing_excluded_steps": 20,
+  "purpose": "Baseline + ODM worker/prefetch + DoReMi worker/loss/prefetch cumulative ablations",
+  "source_bundle": "reports/evidence/unified-1x8-v24-bundle.json",
+  "latest_job_evidence": "reports/evidence/unified-1x8-v24-job.json",
+  "presentation": "output/ppt/DataFlex_\u65b9\u6cd5\u4e0e\u6d88\u878d_5\u9875_20261108.pptx",
+  "user_requested_queue_retained": true,
+  "local_validation": "reports/evidence/unified-local-validation.json"
+}

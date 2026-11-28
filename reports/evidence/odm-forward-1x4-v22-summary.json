@@ -1,0 +1,703 @@
+{
+  "schema_version": 1,
+  "job_id": "dlcn13x8rzr75yzo",
+  "protocol": {
+    "optimizer_steps": 100,
+    "timing_excluded_steps": 20,
+    "global_batch": 4,
+    "world_size": 4,
+    "per_gpu_batch": 1,
+    "gradient_accumulation": 1,
+    "sequence_length": 2048,
+    "domains": [
+      "wiki_demo",
+      "c4_demo"
+    ],
+    "update_windows": [
+      1,
+      10
+    ],
+    "repetitions": 3,
+    "order": "AB/BA/AB; windows rotated between rounds",
+    "preserved": [
+      "last-batch first-domain feedback",
+      "global feedback mean",
+      "policy effective window",
+      "finite plan counts and rounding",
+      "boundary barriers and cache clearing",
+      "worker reuse"
+    ]
+  },
+  "windows": {
+    "1": {
+      "groups": {
+        "late": {
+          "steady_samples_per_second": {
+            "median": 27.357506371761367,
+            "min": 25.595424363320355,
+            "max": 28.009127319614898,
+            "values": [
+              27.357506371761367,
+              25.595424363320355,
+              28.009127319614898
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 56028.17304936728,
+            "min": 52419.429096080086,
+            "max": 57362.69275057131,
+            "values": [
+              56028.17304936728,
+              52419.429096080086,
+              57362.69275057131
+            ]
+          },
+          "steady_seconds": {
+            "median": 11.696972510999998,
+            "min": 11.424847205999981,
+            "max": 12.502234596999983,
+            "values": [
+              11.696972510999998,
+              12.502234596999983,
+              11.424847205999981
+            ]
+          },
+          "full_train_seconds": {
+            "median": 15.6405,
+            "min": 14.9342,
+            "max": 16.0069,
+            "values": [
+              15.6405,
+              16.0069,
+              14.9342
+            ]
+          }
+        },
+        "early": {
+          "steady_samples_per_second": {
+            "median": 29.69856919604087,
+            "min": 26.58567079525396,
+            "max": 30.403201877177914,
+            "values": [
+              30.403201877177914,
+              26.58567079525396,
+              29.69856919604087
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 60822.669713491705,
+            "min": 54447.45378868011,
+            "max": 62265.75744446037,
+            "values": [
+              62265.75744446037,
+              54447.45378868011,
+              60822.669713491705
+            ]
+          },
+          "steady_seconds": {
+            "median": 10.774929859000054,
+            "min": 10.525207222999995,
+            "max": 12.036559184999987,
+            "values": [
+              10.525207222999995,
+              12.036559184999987,
+              10.774929859000054
+            ]
+          },
+          "full_train_seconds": {
+            "median": 14.1535,
+            "min": 13.9124,
+            "max": 15.625,
+            "values": [
+              13.9124,
+              15.625,
+              14.1535
+            ]
+          }
+        }
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "steady_throughput_gain_percent": 11.132942688666736,
+          "train_loss_abs_difference": 5.44738769523434e-05,
+          "max_abs_domain_weights_difference": 0.0003171154310588342,
+          "max_abs_estimated_rewards_difference": 0.07313280604961392,
+          "max_abs_feedback_loss_means_difference": 0.00028769175211706965,
+          "max_abs_feedback_counts_difference": 0.0
+        },
+        {
+          "round": 2,
+          "steady_throughput_gain_percent": 3.868841625273789,
+          "train_loss_abs_difference": 6.805419921818157e-05,
+          "max_abs_domain_weights_difference": 1.3770338454288655e-05,
+          "max_abs_estimated_rewards_difference": 0.004085486419512563,
+          "max_abs_feedback_loss_means_difference": 0.0005307197570800781,
+          "max_abs_feedback_counts_difference": 0.0
+        },
+        {
+          "round": 3,
+          "steady_throughput_gain_percent": 6.031754781745202,
+          "train_loss_abs_difference": 1.8997192382741446e-05,
+          "max_abs_domain_weights_difference": 0.0006527225220550603,
+          "max_abs_estimated_rewards_difference": 0.1433459919758775,
+          "max_abs_feedback_loss_means_difference": 0.00048542022705078125,
+          "max_abs_feedback_counts_difference": 0.0
+        }
+      ],
+      "median_throughput_gain_percent": 8.557296094412937
+    },
+    "10": {
+      "groups": {
+        "late": {
+          "steady_samples_per_second": {
+            "median": 36.50208396477217,
+            "min": 34.866768581919075,
+            "max": 36.95134467048321,
+            "values": [
+              34.866768581919075,
+              36.95134467048321,
+              36.50208396477217
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 74756.2679598534,
+            "min": 71407.14205577027,
+            "max": 75676.35388514961,
+            "values": [
+              71407.14205577027,
+              75676.35388514961,
+              74756.2679598534
+            ]
+          },
+          "steady_seconds": {
+            "median": 8.76662275800004,
+            "min": 8.660036674000025,
+            "max": 9.177793440999949,
+            "values": [
+              9.177793440999949,
+              8.660036674000025,
+              8.76662275800004
+            ]
+          },
+          "full_train_seconds": {
+            "median": 11.7166,
+            "min": 11.6726,
+            "max": 12.3904,
+            "values": [
+              12.3904,
+              11.7166,
+              11.6726
+            ]
+          }
+        },
+        "early": {
+          "steady_samples_per_second": {
+            "median": 37.040723377843435,
+            "min": 35.667487156748344,
+            "max": 38.219675470921395,
+            "values": [
+              35.667487156748344,
+              37.040723377843435,
+              38.219675470921395
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 75859.40147782335,
+            "min": 73047.01369702061,
+            "max": 78273.89536444702,
+            "values": [
+              73047.01369702061,
+              75859.40147782335,
+              78273.89536444702
+            ]
+          },
+          "steady_seconds": {
+            "median": 8.63914013599998,
+            "min": 8.372650894000003,
+            "max": 8.971756227000014,
+            "values": [
+              8.971756227000014,
+              8.63914013599998,
+              8.372650894000003
+            ]
+          },
+          "full_train_seconds": {
+            "median": 11.5436,
+            "min": 11.3111,
+            "max": 12.0272,
+            "values": [
+              12.0272,
+              11.5436,
+              11.3111
+            ]
+          }
+        }
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "steady_throughput_gain_percent": 2.2965092762984085,
+          "train_loss_abs_difference": 4.020690917982961e-05,
+          "max_abs_domain_weights_difference": 0.0002477922819603684,
+          "max_abs_estimated_rewards_difference": 0.01905362886338935,
+          "max_abs_feedback_loss_means_difference": 0.000225067138671875,
+          "max_abs_feedback_counts_difference": 0.0
+        },
+        {
+          "round": 2,
+          "steady_throughput_gain_percent": 0.24188215112945777,
+          "train_loss_abs_difference": 1.647949218686051e-05,
+          "max_abs_domain_weights_difference": 0.00017332886640031298,
+          "max_abs_estimated_rewards_difference": 0.012394128841251018,
+          "max_abs_feedback_loss_means_difference": 0.00023651123046875,
+          "max_abs_feedback_counts_difference": 0.0
+        },
+        {
+          "round": 3,
+          "steady_throughput_gain_percent": 4.705461495861063,
+          "train_loss_abs_difference": 4.882812499218403e-06,
+          "max_abs_domain_weights_difference": 0.0001285514389507414,
+          "max_abs_estimated_rewards_difference": 0.009419642874561873,
+          "max_abs_feedback_loss_means_difference": 0.0001537799835205078,
+          "max_abs_feedback_counts_difference": 0.0
+        }
+      ],
+      "median_throughput_gain_percent": 1.4756401678082343
+    }
+  },
+  "records": [
+    {
+      "window": 1,
+      "round": 1,
+      "variant": "late",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 1759140758159360.0,
+        "train_loss": 9.468320617675781,
+        "train_runtime": 15.6405,
+        "train_samples_per_second": 25.575,
+        "train_steps_per_second": 6.394
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 4,
+        "world_size": 4,
+        "max_rank_elapsed_seconds": 11.696972510999998,
+        "samples_per_second": 27.357506371761367,
+        "nominal_tokens_per_second": 56028.17304936728,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 94
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-1x4-v22/root-0/checkpoints/odm/w1/r1-late"
+    },
+    {
+      "window": 1,
+      "round": 1,
+      "variant": "early",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 1759140758159360.0,
+        "train_loss": 9.468266143798829,
+        "train_runtime": 13.9124,
+        "train_samples_per_second": 28.751,
+        "train_steps_per_second": 7.188
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 4,
+        "world_size": 4,
+        "max_rank_elapsed_seconds": 10.525207222999995,
+        "samples_per_second": 30.403201877177914,
+        "nominal_tokens_per_second": 62265.75744446037,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 95,
+        "odm_policy_sync_count": 94
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-1x4-v22/root-0/checkpoints/odm/w1/r1-early"
+    },
+    {
+      "window": 1,
+      "round": 2,
+      "variant": "late",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 1759140758159360.0,
+        "train_loss": 9.46832862854004,
+        "train_runtime": 16.0069,
+        "train_samples_per_second": 24.989,
+        "train_steps_per_second": 6.247
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 4,
+        "world_size": 4,
+        "max_rank_elapsed_seconds": 12.502234596999983,
+        "samples_per_second": 25.595424363320355,
+        "nominal_tokens_per_second": 52419.429096080086,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 94
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-1x4-v22/root-0/checkpoints/odm/w1/r2-late"
+    },
+    {
+      "window": 1,
+      "round": 2,
+      "variant": "early",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 1759140758159360.0,
+        "train_loss": 9.468260574340821,
+        "train_runtime": 15.625,
+        "train_samples_per_second": 25.6,
+        "train_steps_per_second": 6.4
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 4,
+        "world_size": 4,
+        "max_rank_elapsed_seconds": 12.036559184999987,
+        "samples_per_second": 26.58567079525396,
+        "nominal_tokens_per_second": 54447.45378868011,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 95,
+        "odm_policy_sync_count": 94
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-1x4-v22/root-0/checkpoints/odm/w1/r2-early"
+    },
+    {
+      "window": 1,
+      "round": 3,
+      "variant": "late",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 1759140758159360.0,
+        "train_loss": 9.468240280151367,
+        "train_runtime": 14.9342,
+        "train_samples_per_second": 26.784,
+        "train_steps_per_second": 6.696
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 4,
+        "world_size": 4,
+        "max_rank_elapsed_seconds": 11.424847205999981,
+        "samples_per_second": 28.009127319614898,
+        "nominal_tokens_per_second": 57362.69275057131,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 94
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-1x4-v22/root-0/checkpoints/odm/w1/r3-late"
+    },
+    {
+      "window": 1,
+      "round": 3,
+      "variant": "early",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 1759140758159360.0,
+        "train_loss": 9.46825927734375,
+        "train_runtime": 14.1535,
+        "train_samples_per_second": 28.262,
+        "train_steps_per_second": 7.065
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 4,
+        "world_size": 4,
+        "max_rank_elapsed_seconds": 10.774929859000054,
+        "samples_per_second": 29.69856919604087,
+        "nominal_tokens_per_second": 60822.669713491705,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 95,
+        "odm_policy_sync_count": 94
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-1x4-v22/root-0/checkpoints/odm/w1/r3-early"
+    },
+    {
+      "window": 10,
+      "round": 1,
+      "variant": "late",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 1759140758159360.0,
+        "train_loss": 9.45213134765625,
+        "train_runtime": 12.3904,
+        "train_samples_per_second": 32.283,
+        "train_steps_per_second": 8.071
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 4,
+        "world_size": 4,
+        "max_rank_elapsed_seconds": 9.177793440999949,
+        "samples_per_second": 34.866768581919075,
+        "nominal_tokens_per_second": 71407.14205577027,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 9
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-1x4-v22/root-0/checkpoints/odm/w10/r1-late"
+    },
+    {
+      "window": 10,
+      "round": 1,
+      "variant": "early",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 1759140758159360.0,
+        "train_loss": 9.45217155456543,
+        "train_runtime": 12.0272,
+        "train_samples_per_second": 33.258,
+        "train_steps_per_second": 8.315
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 4,
+        "world_size": 4,
+        "max_rank_elapsed_seconds": 8.971756227000014,
+        "samples_per_second": 35.667487156748344,
+        "nominal_tokens_per_second": 73047.01369702061,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 10,
+        "odm_policy_sync_count": 9
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-1x4-v22/root-0/checkpoints/odm/w10/r1-early"
+    },
+    {
+      "window": 10,
+      "round": 2,
+      "variant": "late",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 1759140758159360.0,
+        "train_loss": 9.452137680053712,
+        "train_runtime": 11.7166,
+        "train_samples_per_second": 34.14,
+        "train_steps_per_second": 8.535
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 4,
+        "world_size": 4,
+        "max_rank_elapsed_seconds": 8.660036674000025,
+        "samples_per_second": 36.95134467048321,
+        "nominal_tokens_per_second": 75676.35388514961,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 9
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-1x4-v22/root-0/checkpoints/odm/w10/r2-late"
+    },
+    {
+      "window": 10,
+      "round": 2,
+      "variant": "early",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 1759140758159360.0,
+        "train_loss": 9.452154159545898,
+        "train_runtime": 11.5436,
+        "train_samples_per_second": 34.651,
+        "train_steps_per_second": 8.663
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 4,
+        "world_size": 4,
+        "max_rank_elapsed_seconds": 8.63914013599998,
+        "samples_per_second": 37.040723377843435,
+        "nominal_tokens_per_second": 75859.40147782335,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 10,
+        "odm_policy_sync_count": 9
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-1x4-v22/root-0/checkpoints/odm/w10/r2-early"
+    },
+    {
+      "window": 10,
+      "round": 3,
+      "variant": "late",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 1759140758159360.0,
+        "train_loss": 9.45217140197754,
+        "train_runtime": 11.6726,
+        "train_samples_per_second": 34.268,
+        "train_steps_per_second": 8.567
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 4,
+        "world_size": 4,
+        "max_rank_elapsed_seconds": 8.76662275800004,
+        "samples_per_second": 36.50208396477217,
+        "nominal_tokens_per_second": 74756.2679598534,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 9
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-1x4-v22/root-0/checkpoints/odm/w10/r3-late"
+    },
+    {
+      "window": 10,
+      "round": 3,
+      "variant": "early",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 1759140758159360.0,
+        "train_loss": 9.45216651916504,
+        "train_runtime": 11.3111,
+        "train_samples_per_second": 35.363,
+        "train_steps_per_second": 8.841
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 4,
+        "world_size": 4,
+        "max_rank_elapsed_seconds": 8.372650894000003,
+        "samples_per_second": 38.219675470921395,
+        "nominal_tokens_per_second": 78273.89536444702,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 10,
+        "odm_policy_sync_count": 9
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-1x4-v22/root-0/checkpoints/odm/w10/r3-early"
+    }
+  ]
+}

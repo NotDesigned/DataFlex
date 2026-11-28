@@ -1,0 +1,21 @@
+# Short systems benchmark: the same two demo domains as speed_baseline.yaml.
+# These settings exercise repeated online updates; they are not a 30B-token protocol.
+mixers:
+  static:
+    name: static
+    params:
+      proportions: [0.5, 0.5]
+  odm:
+    name: odm
+    params:
+      alpha: 0.9
+      warmup_steps: 5
+      reward_scale: 1.0
+      min_exploration_rate: 0.05
+      initial_proportions: [0.5, 0.5]
+  doremi:
+    name: doremi
+    params:
+      reference_model_path: /mnt/workspace/checkpoints/doremi/step1/checkpoint-1
+      reweight_eta: 0.5
+      reweight_eps: 0.01

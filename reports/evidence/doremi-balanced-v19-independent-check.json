@@ -1,0 +1,268 @@
+{
+  "method": "Three100step repetitions/configuration; rotating ABC/BCA/CAB on one allocation; throughput calculated from1600 samples/exact Trainer runtime. Main-table gains are ratios of variant medians, not medians of paired ratios.",
+  "groups": {
+    "no-reuse": {
+      "runtime_median": 49.8486,
+      "runtime_min": 48.771,
+      "runtime_max": 50.9503,
+      "samples_per_second_median": 32.0971902922048,
+      "samples_per_second_min": 31.403151698812373,
+      "samples_per_second_max": 32.80638084107359,
+      "train_loss_median": 4.621126403808594
+    },
+    "loader-only": {
+      "runtime_median": 32.0827,
+      "runtime_min": 32.0527,
+      "runtime_max": 32.973,
+      "samples_per_second_median": 49.87111433888045,
+      "samples_per_second_min": 48.5245503897128,
+      "samples_per_second_max": 49.91779163689798,
+      "train_loss_median": 4.621124420166016
+    },
+    "loader-and-proxy": {
+      "runtime_median": 30.2728,
+      "runtime_min": 29.5293,
+      "runtime_max": 30.6491,
+      "samples_per_second_median": 52.85272587933723,
+      "samples_per_second_min": 52.203816751552246,
+      "samples_per_second_max": 54.18347200915701,
+      "train_loss_median": 4.621128883361816
+    }
+  },
+  "gains_from_medians": {
+    "loader_from_medians_percent": 55.37532688956974,
+    "proxy_conditional_from_medians_percent": 5.978634285563289,
+    "total_from_medians_percent": 64.6646494542956,
+    "loader_runtime_reduction_percent": 35.63971706326756,
+    "total_runtime_reduction_percent": 39.27051110763391
+  },
+  "within_round_paired_gains": {
+    "loader": {
+      "round_gains_percent": [
+        58.80926480626629,
+        55.520751761942044,
+        47.911927941042684
+      ],
+      "median_percent": 55.520751761942044,
+      "min_percent": 47.911927941042684,
+      "max_percent": 58.80926480626629
+    },
+    "proxy_conditional": {
+      "round_gains_percent": [
+        4.677461980939079,
+        5.879535424539517,
+        11.661976409870878
+      ],
+      "median_percent": 5.879535424539517,
+      "min_percent": 4.677461980939079,
+      "max_percent": 11.661976409870878
+    },
+    "total": {
+      "round_gains_percent": [
+        66.23750778978828,
+        64.6646494542956,
+        65.16138208491229
+      ],
+      "median_percent": 65.16138208491229,
+      "min_percent": 64.6646494542956,
+      "max_percent": 66.23750778978828
+    }
+  },
+  "numerical_checks_across_all_nine": {
+    "max_train_loss_abs_difference": 1.1634826660333886e-05,
+    "max_policy_weight_abs_difference": 0.0001241640975968572,
+    "max_score_abs_difference": 0.0004870438494213314,
+    "max_average_weight_abs_difference": 4.5329775560654095e-05
+  },
+  "runs": [
+    {
+      "round": 1,
+      "variant": "no-reuse",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.621125831604004,
+        "train_runtime": 50.9503,
+        "train_samples_per_second": 31.403,
+        "train_steps_per_second": 1.963
+      },
+      "exact_samples_per_second": 31.403151698812373,
+      "global_step": 100,
+      "weight_updates": 95,
+      "proxy_loss_reuse_count": 0,
+      "average_weights": [
+        0.5647797277773443,
+        0.4352202722226557
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r1-no-reuse"
+    },
+    {
+      "round": 1,
+      "variant": "loader-only",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.621124420166016,
+        "train_runtime": 32.0827,
+        "train_samples_per_second": 49.871,
+        "train_steps_per_second": 3.117
+      },
+      "exact_samples_per_second": 49.87111433888045,
+      "global_step": 100,
+      "weight_updates": 95,
+      "proxy_loss_reuse_count": 0,
+      "average_weights": [
+        0.5647606159749239,
+        0.43523938402507606
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r1-loader-only"
+    },
+    {
+      "round": 1,
+      "variant": "loader-and-proxy",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.621122360229492,
+        "train_runtime": 30.6491,
+        "train_samples_per_second": 52.204,
+        "train_steps_per_second": 3.263
+      },
+      "exact_samples_per_second": 52.203816751552246,
+      "global_step": 100,
+      "weight_updates": 95,
+      "proxy_loss_reuse_count": 95,
+      "average_weights": [
+        0.564797442198831,
+        0.43520255780116895
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r1-loader-and-proxy"
+    },
+    {
+      "round": 2,
+      "variant": "no-reuse",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.621126403808594,
+        "train_runtime": 49.8486,
+        "train_samples_per_second": 32.097,
+        "train_steps_per_second": 2.006
+      },
+      "exact_samples_per_second": 32.0971902922048,
+      "global_step": 100,
+      "weight_updates": 95,
+      "proxy_loss_reuse_count": 0,
+      "average_weights": [
+        0.5647521124232705,
+        0.4352478875767296
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r2-no-reuse"
+    },
+    {
+      "round": 2,
+      "variant": "loader-only",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.621132965087891,
+        "train_runtime": 32.0527,
+        "train_samples_per_second": 49.918,
+        "train_steps_per_second": 3.12
+      },
+      "exact_samples_per_second": 49.91779163689798,
+      "global_step": 100,
+      "weight_updates": 95,
+      "proxy_loss_reuse_count": 0,
+      "average_weights": [
+        0.5647647068269755,
+        0.4352352931730245
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r2-loader-only"
+    },
+    {
+      "round": 2,
+      "variant": "loader-and-proxy",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.621133079528809,
+        "train_runtime": 30.2728,
+        "train_samples_per_second": 52.853,
+        "train_steps_per_second": 3.303
+      },
+      "exact_samples_per_second": 52.85272587933723,
+      "global_step": 100,
+      "weight_updates": 95,
+      "proxy_loss_reuse_count": 95,
+      "average_weights": [
+        0.5647618027045506,
+        0.43523819729544944
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r2-loader-and-proxy"
+    },
+    {
+      "round": 3,
+      "variant": "no-reuse",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.6211339950561525,
+        "train_runtime": 48.771,
+        "train_samples_per_second": 32.806,
+        "train_steps_per_second": 2.05
+      },
+      "exact_samples_per_second": 32.80638084107359,
+      "global_step": 100,
+      "weight_updates": 95,
+      "proxy_loss_reuse_count": 0,
+      "average_weights": [
+        0.5647718092647507,
+        0.4352281907352494
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r3-no-reuse"
+    },
+    {
+      "round": 3,
+      "variant": "loader-only",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.621123809814453,
+        "train_runtime": 32.973,
+        "train_samples_per_second": 48.525,
+        "train_steps_per_second": 3.033
+      },
+      "exact_samples_per_second": 48.5245503897128,
+      "global_step": 100,
+      "weight_updates": 95,
+      "proxy_loss_reuse_count": 0,
+      "average_weights": [
+        0.5647903868513459,
+        0.4352096131486542
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r3-loader-only"
+    },
+    {
+      "round": 3,
+      "variant": "loader-and-proxy",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.621128883361816,
+        "train_runtime": 29.5293,
+        "train_samples_per_second": 54.184,
+        "train_steps_per_second": 3.386
+      },
+      "exact_samples_per_second": 54.18347200915701,
+      "global_step": 100,
+      "weight_updates": 95,
+      "proxy_loss_reuse_count": 95,
+      "average_weights": [
+        0.5647892771469718,
+        0.43521072285302825
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r3-loader-and-proxy"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "code": "CheckSelfQuotaFailed",
+    "code_type": "QuotaCheckFail",
+    "gmt_created_time": null,
+    "gmt_dequeued_time": null,
+    "gmt_enqueued_time": "2026-11-08T06:24:38Z",
+    "gmt_position_modified_time": "2026-11-08T06:28:24Z",
+    "name": "dlc8utq1778d1ct4",
+    "position": 9,
+    "priority": 5,
+    "queue_strategy": "",
+    "quota_id": "quota6ansazrfpce",
+    "reason": "{\"CodeType\":\"ConfigRule\",\"Code\":\"roleMaximumResource\",\"Reason\":\"Current Limit is CPU: 200 limited by Role PAI.AlgoDeveloper.Memory: 1600 limited by Role PAI.AlgoDeveloper.GPU: 8 limited by Role PAI.AlgoDeveloper.\"}",
+    "resource": {
+      "cpu": 256,
+      "gpu": 16,
+      "memory": "2097152Mi",
+      "memory_mib": 2097152
+    },
+    "status": "Enqueued",
+    "use_oversold_resource": false,
+    "user_id": "210153392681527970",
+    "user_name": "梁骆城",
+    "workload_id": "dlc8utq1778d1ct4",
+    "workload_name": "",
+    "workload_status": "",
+    "workload_type": "dlc",
+    "workspace_id": "253",
+    "workspace_name": ""
+  }
+]

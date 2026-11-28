@@ -1,0 +1,22 @@
+{
+  "items": [],
+  "pagination": {
+    "complete": true,
+    "has_more": false,
+    "next_page": null,
+    "page": 1,
+    "page_size": 20,
+    "total_count": 0
+  },
+  "query": {
+    "end_time": "2026-11-02T03:43:13Z",
+    "page_number": 1,
+    "page_size": 20,
+    "show_own": true,
+    "start_time": "2026-10-26T03:43:13Z",
+    "status": "Running",
+    "workspace_id": "253"
+  },
+  "request_id": "01A19A5A-A370-8522-A378-E6371D7AAD0A",
+  "schema_version": "1"
+}

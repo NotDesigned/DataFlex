@@ -1,0 +1,2218 @@
+{
+  "job_id": "dlcdvsk5nmgsk5vf",
+  "status": "Succeeded",
+  "speed_runs": 45,
+  "protocol": {
+    "model": "Qwen2.5 494M, random initialization",
+    "data": [
+      "Wikipedia demo",
+      "C4 demo"
+    ],
+    "sequence_length": 2048,
+    "global_batch": 8,
+    "workers_per_rank": 4,
+    "optimizer_steps": 100,
+    "excluded_steps": 20,
+    "repetitions": 3,
+    "metric": "Median samples/s across three repetitions",
+    "scoring": "Same-step DoReMi feedback across all four variants"
+  },
+  "summaries": {
+    "baseline": {
+      "fixed": {
+        "variants": [
+          "baseline"
+        ],
+        "groups": {
+          "baseline": {
+            "samples_s": {
+              "values": [
+                64.36013172525391,
+                65.17489948592029,
+                67.56984171505233
+              ],
+              "median": 65.17489948592029,
+              "min": 64.36013172525391,
+              "max": 67.56984171505233
+            },
+            "seconds": {
+              "values": [
+                9.944044284000029,
+                9.819731292999677,
+                9.471681208000064
+              ],
+              "median": 9.819731292999677,
+              "min": 9.471681208000064,
+              "max": 9.944044284000029
+            }
+          }
+        },
+        "median_samples_s": [
+          65.17489948592029
+        ],
+        "incremental_percent": [],
+        "total_percent": 0.0,
+        "max_train_loss_difference": 3.128051757883554e-05
+      }
+    },
+    "odm": {
+      "1": {
+        "variants": [
+          "rebuild",
+          "workers",
+          "workers-prefetch"
+        ],
+        "groups": {
+          "rebuild": {
+            "samples_s": {
+              "values": [
+                20.636540299057707,
+                19.068864107250917,
+                18.55487207862165
+              ],
+              "median": 19.068864107250917,
+              "min": 18.55487207862165,
+              "max": 20.636540299057707
+            },
+            "seconds": {
+              "values": [
+                31.01295036500005,
+                33.562565467999775,
+                34.4922884560001
+              ],
+              "median": 33.562565467999775,
+              "min": 31.01295036500005,
+              "max": 34.4922884560001
+            }
+          },
+          "workers": {
+            "samples_s": {
+              "values": [
+                34.11424414490961,
+                37.15230155596026,
+                36.57915288872229
+              ],
+              "median": 36.57915288872229,
+              "min": 34.11424414490961,
+              "max": 37.15230155596026
+            },
+            "seconds": {
+              "values": [
+                18.76049187199999,
+                17.226389031000053,
+                17.496304574000078
+              ],
+              "median": 17.496304574000078,
+              "min": 17.226389031000053,
+              "max": 18.76049187199999
+            }
+          },
+          "workers-prefetch": {
+            "samples_s": {
+              "values": [
+                47.294267594160296,
+                45.76316392447862,
+                45.416975168241436
+              ],
+              "median": 45.76316392447862,
+              "min": 45.416975168241436,
+              "max": 47.294267594160296
+            },
+            "seconds": {
+              "values": [
+                13.532295403999967,
+                13.985047035999742,
+                14.091647399000067
+              ],
+              "median": 13.985047035999742,
+              "min": 13.532295403999967,
+              "max": 14.091647399000067
+            }
+          }
+        },
+        "median_samples_s": [
+          19.068864107250917,
+          36.57915288872229,
+          45.76316392447862
+        ],
+        "incremental_percent": [
+          91.82659587370547,
+          25.107227233214168
+        ],
+        "total_percent": 139.98893519345614,
+        "max_train_loss_difference": 0.00015525817870987169,
+        "max_policy_weight_difference": 0.0024768357834396015
+      },
+      "10": {
+        "variants": [
+          "rebuild",
+          "workers",
+          "workers-prefetch"
+        ],
+        "groups": {
+          "rebuild": {
+            "samples_s": {
+              "values": [
+                52.21048073782619,
+                53.3478574386719,
+                50.72139060880022
+              ],
+              "median": 52.21048073782619,
+              "min": 50.72139060880022,
+              "max": 53.3478574386719
+            },
+            "seconds": {
+              "values": [
+                12.258075216999941,
+                11.996732966000309,
+                12.61795057900008
+              ],
+              "median": 12.258075216999941,
+              "min": 11.996732966000309,
+              "max": 12.61795057900008
+            }
+          },
+          "workers": {
+            "samples_s": {
+              "values": [
+                64.4345596603565,
+                58.7320684770707,
+                61.17741834520076
+              ],
+              "median": 61.17741834520076,
+              "min": 58.7320684770707,
+              "max": 64.4345596603565
+            },
+            "seconds": {
+              "values": [
+                9.932557984000027,
+                10.896942958000182,
+                10.461376392000147
+              ],
+              "median": 10.461376392000147,
+              "min": 9.932557984000027,
+              "max": 10.896942958000182
+            }
+          },
+          "workers-prefetch": {
+            "samples_s": {
+              "values": [
+                61.97583752031645,
+                63.516085842837015,
+                62.494941626466776
+              ],
+              "median": 62.494941626466776,
+              "min": 61.97583752031645,
+              "max": 63.516085842837015
+            },
+            "seconds": {
+              "values": [
+                10.32660510300002,
+                10.076187654000023,
+                10.240828831000272
+              ],
+              "median": 10.240828831000272,
+              "min": 10.076187654000023,
+              "max": 10.32660510300002
+            }
+          }
+        },
+        "median_samples_s": [
+          52.21048073782619,
+          61.17741834520076,
+          62.494941626466776
+        ],
+        "incremental_percent": [
+          17.174593071459853,
+          2.1536104610229367
+        ],
+        "total_percent": 19.69807736550788,
+        "max_train_loss_difference": 6.95800781240763e-05,
+        "max_policy_weight_difference": 6.349590822507523e-05
+      }
+    },
+    "doremi": {
+      "10": {
+        "variants": [
+          "recompute",
+          "workers",
+          "workers-loss",
+          "workers-loss-prefetch"
+        ],
+        "groups": {
+          "recompute": {
+            "samples_s": {
+              "values": [
+                38.6185507923715,
+                36.522015559516745,
+                36.9942383897985
+              ],
+              "median": 36.9942383897985,
+              "min": 36.522015559516745,
+              "max": 38.6185507923715
+            },
+            "seconds": {
+              "values": [
+                16.572346369,
+                17.523676888999944,
+                17.299991238000075
+              ],
+              "median": 17.299991238000075,
+              "min": 16.572346369,
+              "max": 17.523676888999944
+            }
+          },
+          "workers": {
+            "samples_s": {
+              "values": [
+                42.27942347971053,
+                42.01145671868179,
+                40.8417674718623
+              ],
+              "median": 42.01145671868179,
+              "min": 40.8417674718623,
+              "max": 42.27942347971053
+            },
+            "seconds": {
+              "values": [
+                15.137387109999963,
+                15.23393973899988,
+                15.670232695999857
+              ],
+              "median": 15.23393973899988,
+              "min": 15.137387109999963,
+              "max": 15.670232695999857
+            }
+          },
+          "workers-loss": {
+            "samples_s": {
+              "values": [
+                45.88950842026898,
+                46.16571712977601,
+                45.95877378828672
+              ],
+              "median": 45.95877378828672,
+              "min": 45.88950842026898,
+              "max": 46.16571712977601
+            },
+            "seconds": {
+              "values": [
+                13.946542947000012,
+                13.863101014999984,
+                13.925523839000107
+              ],
+              "median": 13.925523839000107,
+              "min": 13.863101014999984,
+              "max": 13.946542947000012
+            }
+          },
+          "workers-loss-prefetch": {
+            "samples_s": {
+              "values": [
+                46.63630354695034,
+                46.17228852129922,
+                47.01238465091441
+              ],
+              "median": 46.63630354695034,
+              "min": 46.17228852129922,
+              "max": 47.01238465091441
+            },
+            "seconds": {
+              "values": [
+                13.723214563000056,
+                13.861127972999839,
+                13.61343409300025
+              ],
+              "median": 13.723214563000056,
+              "min": 13.61343409300025,
+              "max": 13.861127972999839
+            }
+          }
+        },
+        "median_samples_s": [
+          36.9942383897985,
+          42.01145671868179,
+          45.95877378828672,
+          46.63630354695034
+        ],
+        "incremental_percent": [
+          13.562161426377251,
+          9.395810995169862,
+          1.4742120009222148
+        ],
+        "total_percent": 26.06369417733636,
+        "max_train_loss_difference": 6.011962890628553e-05,
+        "max_policy_weight_difference": 0.00043252980000085817
+      },
+      "full": {
+        "variants": [
+          "recompute",
+          "workers",
+          "workers-loss",
+          "workers-loss-prefetch"
+        ],
+        "groups": {
+          "recompute": {
+            "samples_s": {
+              "values": [
+                42.98640786474099,
+                42.08667481099047,
+                41.48072723549802
+              ],
+              "median": 42.08667481099047,
+              "min": 41.48072723549802,
+              "max": 42.98640786474099
+            },
+            "seconds": {
+              "values": [
+                14.888427105000119,
+                15.206713356999899,
+                15.4288519669999
+              ],
+              "median": 15.206713356999899,
+              "min": 14.888427105000119,
+              "max": 15.4288519669999
+            }
+          },
+          "workers": {
+            "samples_s": {
+              "values": [
+                41.12595140489193,
+                41.57909462372543,
+                41.60802835582414
+              ],
+              "median": 41.57909462372543,
+              "min": 41.12595140489193,
+              "max": 41.60802835582414
+            },
+            "seconds": {
+              "values": [
+                15.561950013000114,
+                15.392350549999946,
+                15.381646890999946
+              ],
+              "median": 15.392350549999946,
+              "min": 15.381646890999946,
+              "max": 15.561950013000114
+            }
+          },
+          "workers-loss": {
+            "samples_s": {
+              "values": [
+                51.19206443960661,
+                46.551248584696765,
+                44.27500277282335
+              ],
+              "median": 46.551248584696765,
+              "min": 44.27500277282335,
+              "max": 51.19206443960661
+            },
+            "seconds": {
+              "values": [
+                12.501937692999945,
+                13.748288595000076,
+                14.455109201999676
+              ],
+              "median": 13.748288595000076,
+              "min": 12.501937692999945,
+              "max": 14.455109201999676
+            }
+          },
+          "workers-loss-prefetch": {
+            "samples_s": {
+              "values": [
+                46.79552611720592,
+                50.32582574785309,
+                49.108869054101426
+              ],
+              "median": 49.108869054101426,
+              "min": 46.79552611720592,
+              "max": 50.32582574785309
+            },
+            "seconds": {
+              "values": [
+                13.67652109300002,
+                12.717128641000045,
+                13.032269166999868
+              ],
+              "median": 13.032269166999868,
+              "min": 12.717128641000045,
+              "max": 13.67652109300002
+            }
+          }
+        },
+        "median_samples_s": [
+          42.08667481099047,
+          41.57909462372543,
+          46.551248584696765,
+          49.108869054101426
+        ],
+        "incremental_percent": [
+          -1.2060353770987242,
+          11.958302618100248,
+          5.494203801539821
+        ],
+        "total_percent": 16.68507734252549,
+        "max_train_loss_difference": 5.5236816406178946e-05,
+        "max_policy_weight_difference": 0.00017594437016887898
+      }
+    }
+  },
+  "records": [
+    {
+      "method": "baseline",
+      "window": "fixed",
+      "variant": "baseline",
+      "round": 1,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 9.944044284000029,
+        "samples_per_second": 64.36013172525391,
+        "nominal_tokens_per_second": 131809.54977332,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 1,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 0,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.327835998535157,
+        "train_runtime": 13.4656,
+        "train_samples_per_second": 59.41,
+        "train_steps_per_second": 7.426
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/baseline/r1"
+    },
+    {
+      "method": "baseline",
+      "window": "fixed",
+      "variant": "baseline",
+      "round": 2,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 9.819731292999677,
+        "samples_per_second": 65.17489948592029,
+        "nominal_tokens_per_second": 133478.19414716476,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 1,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 0,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.327823486328125,
+        "train_runtime": 14.3387,
+        "train_samples_per_second": 55.793,
+        "train_steps_per_second": 6.974
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/baseline/r2"
+    },
+    {
+      "method": "baseline",
+      "window": "fixed",
+      "variant": "baseline",
+      "round": 3,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 9.471681208000064,
+        "samples_per_second": 67.56984171505233,
+        "nominal_tokens_per_second": 138383.03583242718,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 1,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 0,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.327854766845704,
+        "train_runtime": 13.0607,
+        "train_samples_per_second": 61.252,
+        "train_steps_per_second": 7.657
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/baseline/r3"
+    },
+    {
+      "method": "odm",
+      "window": "1",
+      "variant": "rebuild",
+      "round": 1,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 31.01295036500005,
+        "samples_per_second": 20.636540299057707,
+        "nominal_tokens_per_second": 42263.63453247018,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 94,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.358244705200196,
+        "train_runtime": 38.7452,
+        "train_samples_per_second": 20.648,
+        "train_steps_per_second": 2.581
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w1/r1-rebuild"
+    },
+    {
+      "method": "odm",
+      "window": "1",
+      "variant": "rebuild",
+      "round": 2,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 33.562565467999775,
+        "samples_per_second": 19.068864107250917,
+        "nominal_tokens_per_second": 39053.03369164988,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 94,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.35822006225586,
+        "train_runtime": 41.5624,
+        "train_samples_per_second": 19.248,
+        "train_steps_per_second": 2.406
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w1/r2-rebuild"
+    },
+    {
+      "method": "odm",
+      "window": "1",
+      "variant": "rebuild",
+      "round": 3,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 34.4922884560001,
+        "samples_per_second": 18.55487207862165,
+        "nominal_tokens_per_second": 38000.37801701714,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 94,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.358118515014649,
+        "train_runtime": 42.7344,
+        "train_samples_per_second": 18.72,
+        "train_steps_per_second": 2.34
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w1/r3-rebuild"
+    },
+    {
+      "method": "odm",
+      "window": "1",
+      "variant": "workers",
+      "round": 1,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 18.76049187199999,
+        "samples_per_second": 34.11424414490961,
+        "nominal_tokens_per_second": 69865.97200877489,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 94,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.358212432861329,
+        "train_runtime": 24.0719,
+        "train_samples_per_second": 33.234,
+        "train_steps_per_second": 4.154
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w1/r1-workers"
+    },
+    {
+      "method": "odm",
+      "window": "1",
+      "variant": "workers",
+      "round": 2,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 17.226389031000053,
+        "samples_per_second": 37.15230155596026,
+        "nominal_tokens_per_second": 76087.9135866066,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 94,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.35825828552246,
+        "train_runtime": 22.3742,
+        "train_samples_per_second": 35.755,
+        "train_steps_per_second": 4.469
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w1/r2-workers"
+    },
+    {
+      "method": "odm",
+      "window": "1",
+      "variant": "workers",
+      "round": 3,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 17.496304574000078,
+        "samples_per_second": 36.57915288872229,
+        "nominal_tokens_per_second": 74914.10511610325,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 94,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.358247299194336,
+        "train_runtime": 22.794,
+        "train_samples_per_second": 35.097,
+        "train_steps_per_second": 4.387
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w1/r3-workers"
+    },
+    {
+      "method": "odm",
+      "window": "1",
+      "variant": "workers-prefetch",
+      "round": 1,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 13.532295403999967,
+        "samples_per_second": 47.294267594160296,
+        "nominal_tokens_per_second": 96858.66003284029,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 95,
+        "odm_policy_sync_count": 94,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.35810302734375,
+        "train_runtime": 17.8822,
+        "train_samples_per_second": 44.737,
+        "train_steps_per_second": 5.592
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w1/r1-workers-prefetch"
+    },
+    {
+      "method": "odm",
+      "window": "1",
+      "variant": "workers-prefetch",
+      "round": 2,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 13.985047035999742,
+        "samples_per_second": 45.76316392447862,
+        "nominal_tokens_per_second": 93722.95971733221,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 95,
+        "odm_policy_sync_count": 94,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.358227615356446,
+        "train_runtime": 18.5118,
+        "train_samples_per_second": 43.216,
+        "train_steps_per_second": 5.402
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w1/r2-workers-prefetch"
+    },
+    {
+      "method": "odm",
+      "window": "1",
+      "variant": "workers-prefetch",
+      "round": 3,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 14.091647399000067,
+        "samples_per_second": 45.416975168241436,
+        "nominal_tokens_per_second": 93013.96514455846,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 95,
+        "odm_policy_sync_count": 94,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.35823600769043,
+        "train_runtime": 18.8571,
+        "train_samples_per_second": 42.424,
+        "train_steps_per_second": 5.303
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w1/r3-workers-prefetch"
+    },
+    {
+      "method": "odm",
+      "window": "10",
+      "variant": "rebuild",
+      "round": 1,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 12.258075216999941,
+        "samples_per_second": 52.21048073782619,
+        "nominal_tokens_per_second": 106927.06455106803,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 9,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.343550033569336,
+        "train_runtime": 16.3984,
+        "train_samples_per_second": 48.785,
+        "train_steps_per_second": 6.098
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w10/r1-rebuild"
+    },
+    {
+      "method": "odm",
+      "window": "10",
+      "variant": "rebuild",
+      "round": 2,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 11.996732966000309,
+        "samples_per_second": 53.3478574386719,
+        "nominal_tokens_per_second": 109256.41203440005,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 9,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.343577041625977,
+        "train_runtime": 15.8449,
+        "train_samples_per_second": 50.49,
+        "train_steps_per_second": 6.311
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w10/r2-rebuild"
+    },
+    {
+      "method": "odm",
+      "window": "10",
+      "variant": "rebuild",
+      "round": 3,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 12.61795057900008,
+        "samples_per_second": 50.72139060880022,
+        "nominal_tokens_per_second": 103877.40796682285,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 9,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.343589782714844,
+        "train_runtime": 16.794,
+        "train_samples_per_second": 47.636,
+        "train_steps_per_second": 5.954
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w10/r3-rebuild"
+    },
+    {
+      "method": "odm",
+      "window": "10",
+      "variant": "workers",
+      "round": 1,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 9.932557984000027,
+        "samples_per_second": 64.4345596603565,
+        "nominal_tokens_per_second": 131961.9781844101,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 9,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.343608703613281,
+        "train_runtime": 13.4575,
+        "train_samples_per_second": 59.446,
+        "train_steps_per_second": 7.431
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w10/r1-workers"
+    },
+    {
+      "method": "odm",
+      "window": "10",
+      "variant": "workers",
+      "round": 2,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 10.896942958000182,
+        "samples_per_second": 58.7320684770707,
+        "nominal_tokens_per_second": 120283.27624104079,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 9,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.34361961364746,
+        "train_runtime": 14.6079,
+        "train_samples_per_second": 54.765,
+        "train_steps_per_second": 6.846
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w10/r2-workers"
+    },
+    {
+      "method": "odm",
+      "window": "10",
+      "variant": "workers",
+      "round": 3,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 10.461376392000147,
+        "samples_per_second": 61.17741834520076,
+        "nominal_tokens_per_second": 125291.35277097116,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 9,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.343588027954102,
+        "train_runtime": 14.0667,
+        "train_samples_per_second": 56.872,
+        "train_steps_per_second": 7.109
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w10/r3-workers"
+    },
+    {
+      "method": "odm",
+      "window": "10",
+      "variant": "workers-prefetch",
+      "round": 1,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 10.32660510300002,
+        "samples_per_second": 61.97583752031645,
+        "nominal_tokens_per_second": 126926.5152416081,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 10,
+        "odm_policy_sync_count": 9,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.343594741821288,
+        "train_runtime": 14.1174,
+        "train_samples_per_second": 56.668,
+        "train_steps_per_second": 7.083
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w10/r1-workers-prefetch"
+    },
+    {
+      "method": "odm",
+      "window": "10",
+      "variant": "workers-prefetch",
+      "round": 2,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 10.076187654000023,
+        "samples_per_second": 63.516085842837015,
+        "nominal_tokens_per_second": 130080.9438061302,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 10,
+        "odm_policy_sync_count": 9,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.343569030761719,
+        "train_runtime": 13.6935,
+        "train_samples_per_second": 58.422,
+        "train_steps_per_second": 7.303
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w10/r2-workers-prefetch"
+    },
+    {
+      "method": "odm",
+      "window": "10",
+      "variant": "workers-prefetch",
+      "round": 3,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 10.240828831000272,
+        "samples_per_second": 62.494941626466776,
+        "nominal_tokens_per_second": 127989.64045100396,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 10,
+        "odm_policy_sync_count": 9,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 9.343563232421875,
+        "train_runtime": 13.8267,
+        "train_samples_per_second": 57.859,
+        "train_steps_per_second": 7.232
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/odm/w10/r3-workers-prefetch"
+    },
+    {
+      "method": "doremi",
+      "window": "10",
+      "variant": "recompute",
+      "round": 1,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 16.572346369,
+        "samples_per_second": 38.6185507923715,
+        "nominal_tokens_per_second": 79090.79202277683,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684332084655762,
+        "train_runtime": 22.0227,
+        "train_samples_per_second": 36.326,
+        "train_steps_per_second": 4.541
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/w10/r1-recompute"
+    },
+    {
+      "method": "doremi",
+      "window": "10",
+      "variant": "recompute",
+      "round": 2,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 17.523676888999944,
+        "samples_per_second": 36.522015559516745,
+        "nominal_tokens_per_second": 74797.0878658903,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684290008544922,
+        "train_runtime": 22.7854,
+        "train_samples_per_second": 35.11,
+        "train_steps_per_second": 4.389
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/w10/r2-recompute"
+    },
+    {
+      "method": "doremi",
+      "window": "10",
+      "variant": "recompute",
+      "round": 3,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 17.299991238000075,
+        "samples_per_second": 36.9942383897985,
+        "nominal_tokens_per_second": 75764.20022230732,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684304351806641,
+        "train_runtime": 22.8689,
+        "train_samples_per_second": 34.982,
+        "train_steps_per_second": 4.373
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/w10/r3-recompute"
+    },
+    {
+      "method": "doremi",
+      "window": "10",
+      "variant": "workers",
+      "round": 1,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 15.137387109999963,
+        "samples_per_second": 42.27942347971053,
+        "nominal_tokens_per_second": 86588.25928644717,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684302787780762,
+        "train_runtime": 20.7297,
+        "train_samples_per_second": 38.592,
+        "train_steps_per_second": 4.824
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/w10/r1-workers"
+    },
+    {
+      "method": "doremi",
+      "window": "10",
+      "variant": "workers",
+      "round": 2,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 15.23393973899988,
+        "samples_per_second": 42.01145671868179,
+        "nominal_tokens_per_second": 86039.46335986031,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.68433219909668,
+        "train_runtime": 20.8079,
+        "train_samples_per_second": 38.447,
+        "train_steps_per_second": 4.806
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/w10/r2-workers"
+    },
+    {
+      "method": "doremi",
+      "window": "10",
+      "variant": "workers",
+      "round": 3,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 15.670232695999857,
+        "samples_per_second": 40.8417674718623,
+        "nominal_tokens_per_second": 83643.93978237399,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684307365417481,
+        "train_runtime": 20.7324,
+        "train_samples_per_second": 38.587,
+        "train_steps_per_second": 4.823
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/w10/r3-workers"
+    },
+    {
+      "method": "doremi",
+      "window": "10",
+      "variant": "workers-loss",
+      "round": 1,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 13.946542947000012,
+        "samples_per_second": 45.88950842026898,
+        "nominal_tokens_per_second": 93981.71324471087,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 95,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.6843259811401365,
+        "train_runtime": 19.034,
+        "train_samples_per_second": 42.03,
+        "train_steps_per_second": 5.254
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/w10/r1-workers-loss"
+    },
+    {
+      "method": "doremi",
+      "window": "10",
+      "variant": "workers-loss",
+      "round": 2,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 13.863101014999984,
+        "samples_per_second": 46.16571712977601,
+        "nominal_tokens_per_second": 94547.38868178127,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 95,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684323310852051,
+        "train_runtime": 19.5786,
+        "train_samples_per_second": 40.861,
+        "train_steps_per_second": 5.108
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/w10/r2-workers-loss"
+    },
+    {
+      "method": "doremi",
+      "window": "10",
+      "variant": "workers-loss",
+      "round": 3,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 13.925523839000107,
+        "samples_per_second": 45.95877378828672,
+        "nominal_tokens_per_second": 94123.5687184112,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 95,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684350128173828,
+        "train_runtime": 18.9855,
+        "train_samples_per_second": 42.137,
+        "train_steps_per_second": 5.267
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/w10/r3-workers-loss"
+    },
+    {
+      "method": "doremi",
+      "window": "10",
+      "variant": "workers-loss-prefetch",
+      "round": 1,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 13.723214563000056,
+        "samples_per_second": 46.63630354695034,
+        "nominal_tokens_per_second": 95511.14966415429,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 95,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": true,
+        "doremi_forward_prefetch_count": 9
+      },
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684347038269043,
+        "train_runtime": 18.7799,
+        "train_samples_per_second": 42.599,
+        "train_steps_per_second": 5.325
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/w10/r1-workers-loss-prefetch"
+    },
+    {
+      "method": "doremi",
+      "window": "10",
+      "variant": "workers-loss-prefetch",
+      "round": 2,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 13.861127972999839,
+        "samples_per_second": 46.17228852129922,
+        "nominal_tokens_per_second": 94560.84689162081,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 95,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": true,
+        "doremi_forward_prefetch_count": 9
+      },
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684311408996582,
+        "train_runtime": 19.0893,
+        "train_samples_per_second": 41.908,
+        "train_steps_per_second": 5.239
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/w10/r2-workers-loss-prefetch"
+    },
+    {
+      "method": "doremi",
+      "window": "10",
+      "variant": "workers-loss-prefetch",
+      "round": 3,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 13.61343409300025,
+        "samples_per_second": 47.01238465091441,
+        "nominal_tokens_per_second": 96281.36376507272,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 95,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": true,
+        "doremi_forward_prefetch_count": 9
+      },
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684324493408203,
+        "train_runtime": 18.8295,
+        "train_samples_per_second": 42.487,
+        "train_steps_per_second": 5.311
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/w10/r3-workers-loss-prefetch"
+    },
+    {
+      "method": "doremi",
+      "window": "full",
+      "variant": "recompute",
+      "round": 1,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 14.888427105000119,
+        "samples_per_second": 42.98640786474099,
+        "nominal_tokens_per_second": 88036.16330698955,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684006080627442,
+        "train_runtime": 20.0253,
+        "train_samples_per_second": 39.95,
+        "train_steps_per_second": 4.994
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/wfull/r1-recompute"
+    },
+    {
+      "method": "doremi",
+      "window": "full",
+      "variant": "recompute",
+      "round": 2,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 15.206713356999899,
+        "samples_per_second": 42.08667481099047,
+        "nominal_tokens_per_second": 86193.51001290849,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684029235839843,
+        "train_runtime": 20.4558,
+        "train_samples_per_second": 39.109,
+        "train_steps_per_second": 4.889
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/wfull/r2-recompute"
+    },
+    {
+      "method": "doremi",
+      "window": "full",
+      "variant": "recompute",
+      "round": 3,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 15.4288519669999,
+        "samples_per_second": 41.48072723549802,
+        "nominal_tokens_per_second": 84952.52937829995,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.68402530670166,
+        "train_runtime": 20.9307,
+        "train_samples_per_second": 38.221,
+        "train_steps_per_second": 4.778
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/wfull/r3-recompute"
+    },
+    {
+      "method": "doremi",
+      "window": "full",
+      "variant": "workers",
+      "round": 1,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 15.561950013000114,
+        "samples_per_second": 41.12595140489193,
+        "nominal_tokens_per_second": 84225.94847721867,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684049339294433,
+        "train_runtime": 20.9077,
+        "train_samples_per_second": 38.263,
+        "train_steps_per_second": 4.783
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/wfull/r1-workers"
+    },
+    {
+      "method": "doremi",
+      "window": "full",
+      "variant": "workers",
+      "round": 2,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 15.392350549999946,
+        "samples_per_second": 41.57909462372543,
+        "nominal_tokens_per_second": 85153.98578938968,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.683994102478027,
+        "train_runtime": 20.6559,
+        "train_samples_per_second": 38.73,
+        "train_steps_per_second": 4.841
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/wfull/r2-workers"
+    },
+    {
+      "method": "doremi",
+      "window": "full",
+      "variant": "workers",
+      "round": 3,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 15.381646890999946,
+        "samples_per_second": 41.60802835582414,
+        "nominal_tokens_per_second": 85213.24207272784,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684008407592773,
+        "train_runtime": 20.5728,
+        "train_samples_per_second": 38.886,
+        "train_steps_per_second": 4.861
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/wfull/r3-workers"
+    },
+    {
+      "method": "doremi",
+      "window": "full",
+      "variant": "workers-loss",
+      "round": 1,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 12.501937692999945,
+        "samples_per_second": 51.19206443960661,
+        "nominal_tokens_per_second": 104841.34797231434,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 95,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684008636474609,
+        "train_runtime": 17.2765,
+        "train_samples_per_second": 46.306,
+        "train_steps_per_second": 5.788
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/wfull/r1-workers-loss"
+    },
+    {
+      "method": "doremi",
+      "window": "full",
+      "variant": "workers-loss",
+      "round": 2,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 13.748288595000076,
+        "samples_per_second": 46.551248584696765,
+        "nominal_tokens_per_second": 95336.95710145897,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 95,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684011611938477,
+        "train_runtime": 18.7951,
+        "train_samples_per_second": 42.564,
+        "train_steps_per_second": 5.321
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/wfull/r2-workers-loss"
+    },
+    {
+      "method": "doremi",
+      "window": "full",
+      "variant": "workers-loss",
+      "round": 3,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 14.455109201999676,
+        "samples_per_second": 44.27500277282335,
+        "nominal_tokens_per_second": 90675.20567874222,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 95,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684041442871094,
+        "train_runtime": 19.4538,
+        "train_samples_per_second": 41.123,
+        "train_steps_per_second": 5.14
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/wfull/r3-workers-loss"
+    },
+    {
+      "method": "doremi",
+      "window": "full",
+      "variant": "workers-loss-prefetch",
+      "round": 1,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 13.67652109300002,
+        "samples_per_second": 46.79552611720592,
+        "nominal_tokens_per_second": 95837.23748803772,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 95,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": true,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.684016075134277,
+        "train_runtime": 18.4646,
+        "train_samples_per_second": 43.326,
+        "train_steps_per_second": 5.416
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/wfull/r1-workers-loss-prefetch"
+    },
+    {
+      "method": "doremi",
+      "window": "full",
+      "variant": "workers-loss-prefetch",
+      "round": 2,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 12.717128641000045,
+        "samples_per_second": 50.32582574785309,
+        "nominal_tokens_per_second": 103067.29113160312,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 95,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": true,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.6840142822265625,
+        "train_runtime": 17.5644,
+        "train_samples_per_second": 45.547,
+        "train_steps_per_second": 5.693
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/wfull/r2-workers-loss-prefetch"
+    },
+    {
+      "method": "doremi",
+      "window": "full",
+      "variant": "workers-loss-prefetch",
+      "round": 3,
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 8,
+        "world_size": 8,
+        "max_rank_elapsed_seconds": 13.032269166999868,
+        "samples_per_second": 49.108869054101426,
+        "nominal_tokens_per_second": 100574.96382279972,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 95,
+        "weight_updates": 95,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "doremi_forward_prefetch": true,
+        "doremi_forward_prefetch_count": 0
+      },
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 3518281516318720.0,
+        "train_loss": 4.6840160369873045,
+        "train_runtime": 17.9159,
+        "train_samples_per_second": 44.653,
+        "train_steps_per_second": 5.582
+      },
+      "artifact_dir": "reports/benchmarks/unified-v24/root-0/checkpoints/doremi/step2/wfull/r3-workers-loss-prefetch"
+    }
+  ]
+}

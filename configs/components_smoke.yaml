@@ -1,0 +1,20 @@
+mixers:
+  static:
+    name: static
+    params:
+      proportions: [0.5, 0.5]
+  odm:
+    name: odm
+    params:
+      alpha: 0.9
+      warmup_steps: 2
+      reward_scale: 1.0
+      min_exploration_rate: 0.05
+      initial_proportions: [0.5, 0.5]
+  doremi:
+    name: doremi
+    params:
+      # Re-run DoReMi Step 1 after enabling train_from_scratch before using this path.
+      reference_model_path: runs/doremi_step1_qwen25_0.5b/checkpoint-4
+      reweight_eta: 0.5
+      reweight_eps: 0.01

@@ -1,0 +1,46 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  x=1cm,y=1cm, font=\small,
+  box/.style={draw=black!65,rounded corners=2pt,align=center,
+    text width=2.85cm,minimum height=1.05cm,inner sep=5pt},
+  inputbox/.style={box,fill=blue!6},
+  trainbox/.style={box,fill=green!7},
+  controlbox/.style={box,fill=orange!10},
+  flow/.style={-{Stealth[length=2mm]},thick},
+  feedback/.style={flow,dashed},
+  note/.style={align=center,font=\footnotesize,text=black!75}
+]
+\node[inputbox] (source) at (0,0) {Tokenized sources\\$D_1,\ldots,D_K$};
+\node[inputbox] (plan) at (3.75,0) {Mixture manager\\$p\rightarrow$ index plan};
+\node[inputbox] (loader) at (7.5,0) {DataLoader\\collation and\\rank sharding};
+\node[trainbox] (train) at (11.25,0) {Training step\\forward, gradients,\\optimizer update};
+\draw[flow] (source) -- (plan);
+\draw[flow] (plan) -- (loader);
+\draw[flow] (loader) -- (train);
+
+\node[controlbox] (boundary) at (11.25,-2.25) {Before next step:\\update due?};
+\node[controlbox] (mixer) at (7.5,-2.25) {Mixer update\\from last batch};
+\node[controlbox] (rebuild) at (3.75,-2.25) {Next data stage\\with updated $p$};
+\draw[feedback] (train) -- node[right,note]{batch / loss} (boundary);
+\draw[feedback] (boundary) -- node[above,note]{yes} (mixer);
+\draw[feedback] (mixer) -- (rebuild);
+\draw[feedback] (rebuild) -- (plan);
+\draw[flow] (boundary.east) -- ++(0.55,0) |- node[pos=0.28,right,note]{no:\\continue} (train.east);
+
+\node[note,text width=12.9cm] at (5.6,1.55)
+  {Configuration selects a Trainer and registered mixer. The CLI starts one
+   training process per GPU through \texttt{torchrun}; each process enters the
+   patched LlamaFactory training workflow.};
+\node[note,text width=13.5cm] at (5.6,-3.65)
+  {Baseline keeps $p$ fixed and skips the feedback path. ODM updates sampling $p$.
+   DoReMi Stage 2 updates loss weights $\alpha$ while retaining uniform sampling.};
+\end{tikzpicture}
+\caption{DataFlex mixture-training flow before the optimizations studied here. Solid arrows
+show training; dashed arrows show a dynamic update between optimizer steps.
+Each update creates a new loader, so its worker pool does not survive across
+updates merely because persistent workers are enabled. Worker reuse changes
+this lifecycle in the optimized implementation. The original default DoReMi
+loss path skipped domain weighting; the correctness repair is described in the text.}
+\label{fig:dataflex-workflow}
+\end{figure}

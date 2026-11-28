@@ -1,0 +1,2 @@
+[info] running in dlc1kubrpnx8jzvu-master-0 (master); other pods: dlc1kubrpnx8jzvu-worker-0, dlc1kubrpnx8jzvu-worker-1, dlc1kubrpnx8jzvu-worker-2 (use --pod to choose)
+Error: opening the web terminal failed with HTTP 403: websocket: bad handshake

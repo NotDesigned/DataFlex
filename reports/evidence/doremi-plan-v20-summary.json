@@ -1,0 +1,1706 @@
+{
+  "schema_version": 1,
+  "job_id": "dlc1kubrpnx8jzvu",
+  "protocol": {
+    "optimizer_steps": 100,
+    "excluded_startup_steps": 20,
+    "alpha_update_interval": 1,
+    "policy_warmup_steps": 0,
+    "plan_lifetimes": [
+      "10",
+      "50",
+      "full"
+    ],
+    "variants": [
+      "no-reuse",
+      "loader-only",
+      "loader-and-proxy"
+    ],
+    "repetitions_per_variant_and_lifetime": 3,
+    "note": "10/50 are chosen systems sensitivity points; complete-run loader follows fixed-uniform Stage-2 lifecycle. Finite quota plans are not iid paper domain draws."
+  },
+  "summaries": {
+    "10": {
+      "groups": {
+        "no-reuse": {
+          "steady_samples_per_second": {
+            "median": 56.534289892576076,
+            "min": 55.14897377723647,
+            "max": 56.99514028318141,
+            "values": [
+              56.534289892576076,
+              56.99514028318141,
+              55.14897377723647
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 115782.2256999958,
+            "min": 112945.09829578029,
+            "max": 116726.04729995552,
+            "values": [
+              115782.2256999958,
+              116726.04729995552,
+              112945.09829578029
+            ]
+          },
+          "steady_runtime_seconds": {
+            "median": 22.64112634,
+            "min": 22.45805508400008,
+            "max": 23.209860716000094,
+            "values": [
+              22.64112634,
+              22.45805508400008,
+              23.209860716000094
+            ]
+          },
+          "full_runtime_seconds": {
+            "median": 30.2335,
+            "min": 29.5378,
+            "max": 33.2463,
+            "values": [
+              33.2463,
+              29.5378,
+              30.2335
+            ]
+          },
+          "full_interval_samples_per_second": {
+            "median": 52.92142821704401,
+            "min": 48.12565608804589,
+            "max": 54.16787980147472,
+            "values": [
+              48.12565608804589,
+              54.16787980147472,
+              52.92142821704401
+            ]
+          }
+        },
+        "loader-only": {
+          "steady_samples_per_second": {
+            "median": 61.00991498725009,
+            "min": 60.61892829388958,
+            "max": 61.583867892726275,
+            "values": [
+              60.61892829388958,
+              61.00991498725009,
+              61.583867892726275
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 124948.30589388819,
+            "min": 124147.56514588586,
+            "max": 126123.76144430341,
+            "values": [
+              124147.56514588586,
+              124948.30589388819,
+              126123.76144430341
+            ]
+          },
+          "steady_runtime_seconds": {
+            "median": 20.980196419999857,
+            "min": 20.784663967999677,
+            "max": 21.11551682000001,
+            "values": [
+              21.11551682000001,
+              20.980196419999857,
+              20.784663967999677
+            ]
+          },
+          "full_runtime_seconds": {
+            "median": 27.6939,
+            "min": 27.4179,
+            "max": 28.2249,
+            "values": [
+              28.2249,
+              27.6939,
+              27.4179
+            ]
+          },
+          "full_interval_samples_per_second": {
+            "median": 57.77445574657235,
+            "min": 56.68753476540218,
+            "max": 58.356037479165074,
+            "values": [
+              56.68753476540218,
+              57.77445574657235,
+              58.356037479165074
+            ]
+          }
+        },
+        "loader-and-proxy": {
+          "steady_samples_per_second": {
+            "median": 67.4917532019223,
+            "min": 65.78049030609576,
+            "max": 67.53923370033874,
+            "values": [
+              67.53923370033874,
+              65.78049030609576,
+              67.4917532019223
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 138223.11055753686,
+            "min": 134718.4441468841,
+            "max": 138320.35061829374,
+            "values": [
+              138320.35061829374,
+              134718.4441468841,
+              138223.11055753686
+            ]
+          },
+          "steady_runtime_seconds": {
+            "median": 18.965280041999904,
+            "min": 18.95194733300002,
+            "max": 19.45865702800006,
+            "values": [
+              18.95194733300002,
+              19.45865702800006,
+              18.965280041999904
+            ]
+          },
+          "full_runtime_seconds": {
+            "median": 25.4133,
+            "min": 25.3756,
+            "max": 25.9802,
+            "values": [
+              25.3756,
+              25.9802,
+              25.4133
+            ]
+          },
+          "full_interval_samples_per_second": {
+            "median": 62.95915918042915,
+            "min": 61.58536115965235,
+            "max": 63.05269629092514,
+            "values": [
+              63.05269629092514,
+              61.58536115965235,
+              62.95915918042915
+            ]
+          }
+        }
+      },
+      "steady_gains_from_variant_medians_percent": {
+        "loader": 7.916655720233501,
+        "proxy_conditional": 10.624237414569059,
+        "total": 19.381977433814225
+      },
+      "full_interval_gains_from_variant_medians_percent": {
+        "loader": 9.170250488374698,
+        "proxy_conditional": 8.974041151680412,
+        "total": 18.967233692594032
+      },
+      "within_round_steady_gains_percent": {
+        "loader": {
+          "median": 7.225063601355841,
+          "min": 7.044064957330054,
+          "max": 11.668202823650553,
+          "values": [
+            7.225063601355841,
+            7.044064957330054,
+            11.668202823650553
+          ]
+        },
+        "proxy_conditional": {
+          "median": 9.593235227587593,
+          "min": 7.819344314514498,
+          "max": 11.416080094485492,
+          "values": [
+            11.416080094485492,
+            7.819344314514498,
+            9.593235227587593
+          ]
+        },
+        "total": {
+          "median": 19.465962743449627,
+          "min": 15.414208964596243,
+          "max": 22.380796194942953,
+          "values": [
+            19.465962743449627,
+            15.414208964596243,
+            22.380796194942953
+          ]
+        }
+      },
+      "numerical_checks_within_lifetime": {
+        "max_train_loss_abs_difference": 2.8953552246413494e-05,
+        "max_policy_weight_abs_difference": 0.0002650152491808222,
+        "max_score_abs_difference": 0.0009791923489406162,
+        "max_average_weight_abs_difference": 8.74378472126569e-05
+      }
+    },
+    "50": {
+      "groups": {
+        "no-reuse": {
+          "steady_samples_per_second": {
+            "median": 62.98916066411825,
+            "min": 62.29119282568388,
+            "max": 63.236079232366976,
+            "values": [
+              62.29119282568388,
+              63.236079232366976,
+              62.98916066411825
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 129001.80104011418,
+            "min": 127572.36290700058,
+            "max": 129507.49026788757,
+            "values": [
+              127572.36290700058,
+              129507.49026788757,
+              129001.80104011418
+            ]
+          },
+          "steady_runtime_seconds": {
+            "median": 20.320956598000066,
+            "min": 20.24160914999993,
+            "max": 20.548651292999978,
+            "values": [
+              20.548651292999978,
+              20.24160914999993,
+              20.320956598000066
+            ]
+          },
+          "full_runtime_seconds": {
+            "median": 26.9766,
+            "min": 26.9261,
+            "max": 27.6504,
+            "values": [
+              27.6504,
+              26.9766,
+              26.9261
+            ]
+          },
+          "full_interval_samples_per_second": {
+            "median": 59.31066183284772,
+            "min": 57.865347336747384,
+            "max": 59.421899198175744,
+            "values": [
+              57.865347336747384,
+              59.31066183284772,
+              59.421899198175744
+            ]
+          }
+        },
+        "loader-only": {
+          "steady_samples_per_second": {
+            "median": 63.33372685332231,
+            "min": 62.16872676030563,
+            "max": 63.80783064556934,
+            "values": [
+              63.80783064556934,
+              62.16872676030563,
+              63.33372685332231
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 129707.4725956041,
+            "min": 127321.55240510593,
+            "max": 130678.437162126,
+            "values": [
+              130678.437162126,
+              127321.55240510593,
+              129707.4725956041
+            ]
+          },
+          "steady_runtime_seconds": {
+            "median": 20.21040073899985,
+            "min": 20.06023378399999,
+            "max": 20.589130044999933,
+            "values": [
+              20.06023378399999,
+              20.589130044999933,
+              20.21040073899985
+            ]
+          },
+          "full_runtime_seconds": {
+            "median": 26.8914,
+            "min": 26.6907,
+            "max": 27.3082,
+            "values": [
+              26.6907,
+              27.3082,
+              26.8914
+            ]
+          },
+          "full_interval_samples_per_second": {
+            "median": 59.49857575284292,
+            "min": 58.59046000834914,
+            "max": 59.945973691210796,
+            "values": [
+              59.945973691210796,
+              58.59046000834914,
+              59.49857575284292
+            ]
+          }
+        },
+        "loader-and-proxy": {
+          "steady_samples_per_second": {
+            "median": 67.91523836023524,
+            "min": 53.92888510489374,
+            "max": 68.63713636796659,
+            "values": [
+              67.91523836023524,
+              68.63713636796659,
+              53.92888510489374
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 139090.40816176176,
+            "min": 110446.35669482237,
+            "max": 140568.85528159558,
+            "values": [
+              139090.40816176176,
+              140568.85528159558,
+              110446.35669482237
+            ]
+          },
+          "steady_runtime_seconds": {
+            "median": 18.847022124999967,
+            "min": 18.648796668000045,
+            "max": 23.734961282999848,
+            "values": [
+              18.847022124999967,
+              18.648796668000045,
+              23.734961282999848
+            ]
+          },
+          "full_runtime_seconds": {
+            "median": 25.2402,
+            "min": 25.0198,
+            "max": 30.0638,
+            "values": [
+              25.2402,
+              25.0198,
+              30.0638
+            ]
+          },
+          "full_interval_samples_per_second": {
+            "median": 63.39093984992195,
+            "min": 53.22015181048304,
+            "max": 63.9493521131264,
+            "values": [
+              63.39093984992195,
+              63.9493521131264,
+              53.22015181048304
+            ]
+          }
+        }
+      },
+      "steady_gains_from_variant_medians_percent": {
+        "loader": 0.5470245762464021,
+        "proxy_conditional": 7.233920589456977,
+        "total": 7.82051648915385
+      },
+      "full_interval_gains_from_variant_medians_percent": {
+        "loader": 0.3168299158839094,
+        "proxy_conditional": 6.54194499251195,
+        "total": 6.879501747212791
+      },
+      "within_round_steady_gains_percent": {
+        "loader": {
+          "median": 0.5470245762464021,
+          "min": -1.6878852784962484,
+          "max": 2.4347548202032776,
+          "values": [
+            2.4347548202032776,
+            -1.6878852784962484,
+            0.5470245762464021
+          ]
+        },
+        "proxy_conditional": {
+          "median": 6.437153047062738,
+          "min": -14.849657861141996,
+          "max": 10.40460364034832,
+          "values": [
+            6.437153047062738,
+            10.40460364034832,
+            -14.849657861141996
+          ]
+        },
+        "total": {
+          "median": 8.541100588720752,
+          "min": -14.38386456288454,
+          "max": 9.028636761363252,
+          "values": [
+            9.028636761363252,
+            8.541100588720752,
+            -14.38386456288454
+          ]
+        }
+      },
+      "numerical_checks_within_lifetime": {
+        "max_train_loss_abs_difference": 2.368927001938914e-05,
+        "max_policy_weight_abs_difference": 0.00011180032517976723,
+        "max_score_abs_difference": 0.00024721176378550425,
+        "max_average_weight_abs_difference": 5.32312503658261e-05
+      }
+    },
+    "full": {
+      "groups": {
+        "no-reuse": {
+          "steady_samples_per_second": {
+            "median": 63.18155809773894,
+            "min": 62.33079108535638,
+            "max": 64.88454352270628,
+            "values": [
+              64.88454352270628,
+              63.18155809773894,
+              62.33079108535638
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 129395.83098416936,
+            "min": 127653.46014280987,
+            "max": 132883.54513450246,
+            "values": [
+              132883.54513450246,
+              129395.83098416936,
+              127653.46014280987
+            ]
+          },
+          "steady_runtime_seconds": {
+            "median": 20.25907620099997,
+            "min": 19.727348463999988,
+            "max": 20.535596897000005,
+            "values": [
+              19.727348463999988,
+              20.25907620099997,
+              20.535596897000005
+            ]
+          },
+          "full_runtime_seconds": {
+            "median": 26.8282,
+            "min": 26.3934,
+            "max": 27.3057,
+            "values": [
+              26.3934,
+              26.8282,
+              27.3057
+            ]
+          },
+          "full_interval_samples_per_second": {
+            "median": 59.63873834249037,
+            "min": 58.59582431506974,
+            "max": 60.62121591003812,
+            "values": [
+              60.62121591003812,
+              59.63873834249037,
+              58.59582431506974
+            ]
+          }
+        },
+        "loader-only": {
+          "steady_samples_per_second": {
+            "median": 63.08478013760029,
+            "min": 62.52128141994041,
+            "max": 63.709825067797695,
+            "values": [
+              63.08478013760029,
+              63.709825067797695,
+              62.52128141994041
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 129197.6297218054,
+            "min": 128043.58434803796,
+            "max": 130477.72173884968,
+            "values": [
+              129197.6297218054,
+              130477.72173884968,
+              128043.58434803796
+            ]
+          },
+          "steady_runtime_seconds": {
+            "median": 20.290155520999974,
+            "min": 20.091092678999985,
+            "max": 20.473028877999923,
+            "values": [
+              20.290155520999974,
+              20.091092678999985,
+              20.473028877999923
+            ]
+          },
+          "full_runtime_seconds": {
+            "median": 27.1802,
+            "min": 27.0729,
+            "max": 27.2859,
+            "values": [
+              27.0729,
+              27.1802,
+              27.2859
+            ]
+          },
+          "full_interval_samples_per_second": {
+            "median": 58.866380674167225,
+            "min": 58.638344346347374,
+            "max": 59.09969009600006,
+            "values": [
+              59.09969009600006,
+              58.866380674167225,
+              58.638344346347374
+            ]
+          }
+        },
+        "loader-and-proxy": {
+          "steady_samples_per_second": {
+            "median": 66.43155154163432,
+            "min": 66.40232443938869,
+            "max": 68.87429475573337,
+            "values": [
+              68.87429475573337,
+              66.43155154163432,
+              66.40232443938869
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 136051.8175572671,
+            "min": 135991.96045186804,
+            "max": 141054.55565974195,
+            "values": [
+              141054.55565974195,
+              136051.8175572671,
+              135991.96045186804
+            ]
+          },
+          "steady_runtime_seconds": {
+            "median": 19.26795280700003,
+            "min": 18.584582310999963,
+            "max": 19.276433630999918,
+            "values": [
+              18.584582310999963,
+              19.26795280700003,
+              19.276433630999918
+            ]
+          },
+          "full_runtime_seconds": {
+            "median": 25.7797,
+            "min": 24.9747,
+            "max": 25.791,
+            "values": [
+              24.9747,
+              25.7797,
+              25.791
+            ]
+          },
+          "full_interval_samples_per_second": {
+            "median": 62.064337443802685,
+            "min": 62.037144740413325,
+            "max": 64.06483361161496,
+            "values": [
+              64.06483361161496,
+              62.064337443802685,
+              62.037144740413325
+            ]
+          }
+        }
+      },
+      "steady_gains_from_variant_medians_percent": {
+        "loader": -0.15317438039268438,
+        "proxy_conditional": 5.3051962719598444,
+        "total": 5.143895690048961
+      },
+      "full_interval_gains_from_variant_medians_percent": {
+        "loader": -1.2950603748316913,
+        "proxy_conditional": 5.4325690368778545,
+        "total": 4.067153613114183
+      },
+      "within_round_steady_gains_percent": {
+        "loader": {
+          "median": 0.3056119315462791,
+          "min": -2.773793707088601,
+          "max": 0.8361094375696654,
+          "values": [
+            -2.773793707088601,
+            0.8361094375696654,
+            0.3056119315462791
+          ]
+        },
+        "proxy_conditional": {
+          "median": 6.207555141712873,
+          "min": 4.272067096307763,
+          "max": 9.177355624454918,
+          "values": [
+            9.177355624454918,
+            4.272067096307763,
+            6.207555141712873
+          ]
+        },
+        "total": {
+          "median": 6.149001004578047,
+          "min": 5.143895690048961,
+          "max": 6.532138102429519,
+          "values": [
+            6.149001004578047,
+            5.143895690048961,
+            6.532138102429519
+          ]
+        }
+      },
+      "numerical_checks_within_lifetime": {
+        "max_train_loss_abs_difference": 2.2811889648366446e-05,
+        "max_policy_weight_abs_difference": 0.00018566112834428328,
+        "max_score_abs_difference": 0.00047067736321443343,
+        "max_average_weight_abs_difference": 6.999405247037904e-05
+      }
+    }
+  },
+  "records": [
+    {
+      "window": "10",
+      "round": 1,
+      "variant": "no-reuse",
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.624364776611328,
+        "train_runtime": 33.2463,
+        "train_samples_per_second": 48.126,
+        "train_steps_per_second": 3.008
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 22.64112634,
+        "samples_per_second": 56.534289892576076,
+        "nominal_tokens_per_second": 115782.2256999958,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 48.12565608804589,
+      "average_weights": [
+        0.5869899993304368,
+        0.41301000066956317
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r1-no-reuse"
+    },
+    {
+      "window": "10",
+      "round": 1,
+      "variant": "loader-only",
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.624379234313965,
+        "train_runtime": 28.2249,
+        "train_samples_per_second": 56.688,
+        "train_steps_per_second": 3.543
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 21.11551682000001,
+        "samples_per_second": 60.61892829388958,
+        "nominal_tokens_per_second": 124147.56514588586,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 56.68753476540218,
+      "average_weights": [
+        0.5869218023807157,
+        0.41307819761928427
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r1-loader-only"
+    },
+    {
+      "window": "10",
+      "round": 1,
+      "variant": "loader-and-proxy",
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.624368019104004,
+        "train_runtime": 25.3756,
+        "train_samples_per_second": 63.053,
+        "train_steps_per_second": 3.941
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 18.95194733300002,
+        "samples_per_second": 67.53923370033874,
+        "nominal_tokens_per_second": 138320.35061829374,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 100,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 63.05269629092514,
+      "average_weights": [
+        0.5869299768349321,
+        0.413070023165068
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r1-loader-and-proxy"
+    },
+    {
+      "window": "10",
+      "round": 2,
+      "variant": "no-reuse",
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.624369926452637,
+        "train_runtime": 29.5378,
+        "train_samples_per_second": 54.168,
+        "train_steps_per_second": 3.385
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 22.45805508400008,
+        "samples_per_second": 56.99514028318141,
+        "nominal_tokens_per_second": 116726.04729995552,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 54.16787980147472,
+      "average_weights": [
+        0.5869025614832243,
+        0.41309743851677583
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r2-no-reuse"
+    },
+    {
+      "window": "10",
+      "round": 2,
+      "variant": "loader-only",
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.624383125305176,
+        "train_runtime": 27.6939,
+        "train_samples_per_second": 57.774,
+        "train_steps_per_second": 3.611
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 20.980196419999857,
+        "samples_per_second": 61.00991498725009,
+        "nominal_tokens_per_second": 124948.30589388819,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 57.77445574657235,
+      "average_weights": [
+        0.5869338304434132,
+        0.4130661695565869
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r2-loader-only"
+    },
+    {
+      "window": "10",
+      "round": 2,
+      "variant": "loader-and-proxy",
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.624378395080567,
+        "train_runtime": 25.9802,
+        "train_samples_per_second": 61.585,
+        "train_steps_per_second": 3.849
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 19.45865702800006,
+        "samples_per_second": 65.78049030609576,
+        "nominal_tokens_per_second": 134718.4441468841,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 100,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 61.58536115965235,
+      "average_weights": [
+        0.5869641537971525,
+        0.41303584620284756
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r2-loader-and-proxy"
+    },
+    {
+      "window": "10",
+      "round": 3,
+      "variant": "no-reuse",
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.624375686645508,
+        "train_runtime": 30.2335,
+        "train_samples_per_second": 52.921,
+        "train_steps_per_second": 3.308
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 23.209860716000094,
+        "samples_per_second": 55.14897377723647,
+        "nominal_tokens_per_second": 112945.09829578029,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 52.92142821704401,
+      "average_weights": [
+        0.5869504389084936,
+        0.41304956109150637
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r3-no-reuse"
+    },
+    {
+      "window": "10",
+      "round": 3,
+      "variant": "loader-only",
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.6243541717529295,
+        "train_runtime": 27.4179,
+        "train_samples_per_second": 58.356,
+        "train_steps_per_second": 3.647
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 20.784663967999677,
+        "samples_per_second": 61.583867892726275,
+        "nominal_tokens_per_second": 126123.76144430341,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 58.356037479165074,
+      "average_weights": [
+        0.5869152038475512,
+        0.4130847961524488
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r3-loader-only"
+    },
+    {
+      "window": "10",
+      "round": 3,
+      "variant": "loader-and-proxy",
+      "metrics": {
+        "epoch": 10.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.624361228942871,
+        "train_runtime": 25.4133,
+        "train_samples_per_second": 62.959,
+        "train_steps_per_second": 3.935
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 18.965280041999904,
+        "samples_per_second": 67.4917532019223,
+        "nominal_tokens_per_second": 138223.11055753686,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "10",
+        "sampling_plan_builds": 10,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 100,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 62.95915918042915,
+      "average_weights": [
+        0.5869096066123528,
+        0.41309039338764725
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r3-loader-and-proxy"
+    },
+    {
+      "window": "50",
+      "round": 1,
+      "variant": "no-reuse",
+      "metrics": {
+        "epoch": 2.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.637182121276855,
+        "train_runtime": 27.6504,
+        "train_samples_per_second": 57.865,
+        "train_steps_per_second": 3.617
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 20.548651292999978,
+        "samples_per_second": 62.29119282568388,
+        "nominal_tokens_per_second": 127572.36290700058,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "50",
+        "sampling_plan_builds": 2,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 57.865347336747384,
+      "average_weights": [
+        0.5723000142977418,
+        0.42769998570225815
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r1-no-reuse"
+    },
+    {
+      "window": "50",
+      "round": 1,
+      "variant": "loader-only",
+      "metrics": {
+        "epoch": 2.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.637174415588379,
+        "train_runtime": 26.6907,
+        "train_samples_per_second": 59.946,
+        "train_steps_per_second": 3.747
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 20.06023378399999,
+        "samples_per_second": 63.80783064556934,
+        "nominal_tokens_per_second": 130678.437162126,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "50",
+        "sampling_plan_builds": 2,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 59.945973691210796,
+      "average_weights": [
+        0.5722946718703108,
+        0.42770532812968926
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r1-loader-only"
+    },
+    {
+      "window": "50",
+      "round": 1,
+      "variant": "loader-and-proxy",
+      "metrics": {
+        "epoch": 2.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.637164306640625,
+        "train_runtime": 25.2402,
+        "train_samples_per_second": 63.391,
+        "train_steps_per_second": 3.962
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 18.847022124999967,
+        "samples_per_second": 67.91523836023524,
+        "nominal_tokens_per_second": 139090.40816176176,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "50",
+        "sampling_plan_builds": 2,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 100,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 63.39093984992195,
+      "average_weights": [
+        0.5722935169685569,
+        0.42770648303144315
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r1-loader-and-proxy"
+    },
+    {
+      "window": "50",
+      "round": 2,
+      "variant": "no-reuse",
+      "metrics": {
+        "epoch": 2.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.6371856307983395,
+        "train_runtime": 26.9766,
+        "train_samples_per_second": 59.311,
+        "train_steps_per_second": 3.707
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 20.24160914999993,
+        "samples_per_second": 63.236079232366976,
+        "nominal_tokens_per_second": 129507.49026788757,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "50",
+        "sampling_plan_builds": 2,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 59.31066183284772,
+      "average_weights": [
+        0.5722845509667698,
+        0.4277154490332303
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r2-no-reuse"
+    },
+    {
+      "window": "50",
+      "round": 2,
+      "variant": "loader-only",
+      "metrics": {
+        "epoch": 2.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.637172508239746,
+        "train_runtime": 27.3082,
+        "train_samples_per_second": 58.591,
+        "train_steps_per_second": 3.662
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 20.589130044999933,
+        "samples_per_second": 62.16872676030563,
+        "nominal_tokens_per_second": 127321.55240510593,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "50",
+        "sampling_plan_builds": 2,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 58.59046000834914,
+      "average_weights": [
+        0.5723123131677164,
+        0.42768768683228364
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r2-loader-only"
+    },
+    {
+      "window": "50",
+      "round": 2,
+      "variant": "loader-and-proxy",
+      "metrics": {
+        "epoch": 2.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.637173156738282,
+        "train_runtime": 25.0198,
+        "train_samples_per_second": 63.949,
+        "train_steps_per_second": 3.997
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 18.648796668000045,
+        "samples_per_second": 68.63713636796659,
+        "nominal_tokens_per_second": 140568.85528159558,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "50",
+        "sampling_plan_builds": 2,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 100,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 63.9493521131264,
+      "average_weights": [
+        0.5723325576187931,
+        0.427667442381207
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r2-loader-and-proxy"
+    },
+    {
+      "window": "50",
+      "round": 3,
+      "variant": "no-reuse",
+      "metrics": {
+        "epoch": 2.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.63717056274414,
+        "train_runtime": 26.9261,
+        "train_samples_per_second": 59.422,
+        "train_steps_per_second": 3.714
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 20.320956598000066,
+        "samples_per_second": 62.98916066411825,
+        "nominal_tokens_per_second": 129001.80104011418,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "50",
+        "sampling_plan_builds": 2,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 59.421899198175744,
+      "average_weights": [
+        0.5722793263684273,
+        0.42772067363157285
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r3-no-reuse"
+    },
+    {
+      "window": "50",
+      "round": 3,
+      "variant": "loader-only",
+      "metrics": {
+        "epoch": 2.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.637165336608887,
+        "train_runtime": 26.8914,
+        "train_samples_per_second": 59.498,
+        "train_steps_per_second": 3.719
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 20.21040073899985,
+        "samples_per_second": 63.33372685332231,
+        "nominal_tokens_per_second": 129707.4725956041,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "50",
+        "sampling_plan_builds": 2,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 59.49857575284292,
+      "average_weights": [
+        0.5722842581823824,
+        0.4277157418176177
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r3-loader-only"
+    },
+    {
+      "window": "50",
+      "round": 3,
+      "variant": "loader-and-proxy",
+      "metrics": {
+        "epoch": 2.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.63716194152832,
+        "train_runtime": 30.0638,
+        "train_samples_per_second": 53.22,
+        "train_steps_per_second": 3.326
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 23.734961282999848,
+        "samples_per_second": 53.92888510489374,
+        "nominal_tokens_per_second": 110446.35669482237,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "50",
+        "sampling_plan_builds": 2,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 100,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 53.22015181048304,
+      "average_weights": [
+        0.5722909602973498,
+        0.42770903970265023
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r3-loader-and-proxy"
+    },
+    {
+      "window": "full",
+      "round": 1,
+      "variant": "no-reuse",
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.641154556274414,
+        "train_runtime": 26.3934,
+        "train_samples_per_second": 60.621,
+        "train_steps_per_second": 3.789
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 19.727348463999988,
+        "samples_per_second": 64.88454352270628,
+        "nominal_tokens_per_second": 132883.54513450246,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 60.62121591003812,
+      "average_weights": [
+        0.5410838639375664,
+        0.45891613606243353
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r1-no-reuse"
+    },
+    {
+      "window": "full",
+      "round": 1,
+      "variant": "loader-only",
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.6411503982543945,
+        "train_runtime": 27.0729,
+        "train_samples_per_second": 59.1,
+        "train_steps_per_second": 3.694
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 20.290155520999974,
+        "samples_per_second": 63.08478013760029,
+        "nominal_tokens_per_second": 129197.6297218054,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 59.09969009600006,
+      "average_weights": [
+        0.5410476818741626,
+        0.4589523181258375
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r1-loader-only"
+    },
+    {
+      "window": "full",
+      "round": 1,
+      "variant": "loader-and-proxy",
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.64115608215332,
+        "train_runtime": 24.9747,
+        "train_samples_per_second": 64.065,
+        "train_steps_per_second": 4.004
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 18.584582310999963,
+        "samples_per_second": 68.87429475573337,
+        "nominal_tokens_per_second": 141054.55565974195,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 100,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 64.06483361161496,
+      "average_weights": [
+        0.5410845367486451,
+        0.45891546325135496
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r1-loader-and-proxy"
+    },
+    {
+      "window": "full",
+      "round": 2,
+      "variant": "no-reuse",
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.641153831481933,
+        "train_runtime": 26.8282,
+        "train_samples_per_second": 59.639,
+        "train_steps_per_second": 3.727
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 20.25907620099997,
+        "samples_per_second": 63.18155809773894,
+        "nominal_tokens_per_second": 129395.83098416936,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 59.63873834249037,
+      "average_weights": [
+        0.541091624678083,
+        0.4589083753219169
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r2-no-reuse"
+    },
+    {
+      "window": "full",
+      "round": 2,
+      "variant": "loader-only",
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.641148796081543,
+        "train_runtime": 27.1802,
+        "train_samples_per_second": 58.866,
+        "train_steps_per_second": 3.679
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 20.091092678999985,
+        "samples_per_second": 63.709825067797695,
+        "nominal_tokens_per_second": 130477.72173884968,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 58.866380674167225,
+      "average_weights": [
+        0.5410860540332022,
+        0.4589139459667978
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r2-loader-only"
+    },
+    {
+      "window": "full",
+      "round": 2,
+      "variant": "loader-and-proxy",
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.6411518859863286,
+        "train_runtime": 25.7797,
+        "train_samples_per_second": 62.064,
+        "train_steps_per_second": 3.879
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 19.26795280700003,
+        "samples_per_second": 66.43155154163432,
+        "nominal_tokens_per_second": 136051.8175572671,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 100,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 62.064337443802685,
+      "average_weights": [
+        0.54108805098537,
+        0.45891194901462995
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r2-loader-and-proxy"
+    },
+    {
+      "window": "full",
+      "round": 3,
+      "variant": "no-reuse",
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.641151084899902,
+        "train_runtime": 27.3057,
+        "train_samples_per_second": 58.596,
+        "train_steps_per_second": 3.662
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 20.535596897000005,
+        "samples_per_second": 62.33079108535638,
+        "nominal_tokens_per_second": 127653.46014280987,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 58.59582431506974,
+      "average_weights": [
+        0.5410957953325568,
+        0.45890420466744314
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r3-no-reuse"
+    },
+    {
+      "window": "full",
+      "round": 3,
+      "variant": "loader-only",
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.6411663436889645,
+        "train_runtime": 27.2859,
+        "train_samples_per_second": 58.638,
+        "train_steps_per_second": 3.665
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 20.473028877999923,
+        "samples_per_second": 62.52128141994041,
+        "nominal_tokens_per_second": 128043.58434803796,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 58.638344346347374,
+      "average_weights": [
+        0.54108664360284,
+        0.4589133563971601
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r3-loader-only"
+    },
+    {
+      "window": "full",
+      "round": 3,
+      "variant": "loader-and-proxy",
+      "metrics": {
+        "epoch": 1.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.641143531799316,
+        "train_runtime": 25.791,
+        "train_samples_per_second": 62.037,
+        "train_steps_per_second": 3.877
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 16,
+        "world_size": 16,
+        "max_rank_elapsed_seconds": 19.276433630999918,
+        "samples_per_second": 66.40232443938869,
+        "nominal_tokens_per_second": 135991.96045186804,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "full",
+        "sampling_plan_builds": 1,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 100,
+        "weight_updates": 100,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1
+      },
+      "full_interval_samples_per_second": 62.037144740413325,
+      "average_weights": [
+        0.5410258012800865,
+        0.4589741987199135
+      ],
+      "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r3-loader-and-proxy"
+    }
+  ],
+  "allocation": {
+    "status": "Succeeded",
+    "wall_seconds": 2477,
+    "world_size": 16,
+    "pods": 4,
+    "gpus_per_pod": 4,
+    "physical_hosts": [
+      "e01-cn-bd84pdd8f01",
+      "e01-cn-qiz4pdd8t01"
+    ],
+    "scheduler_pod_node_mapping": {
+      "dlc1kubrpnx8jzvu-master-0": "e01-cn-bd84pdd8f01",
+      "dlc1kubrpnx8jzvu-worker-0": "e01-cn-bd84pdd8f01",
+      "dlc1kubrpnx8jzvu-worker-1": "e01-cn-qiz4pdd8t01",
+      "dlc1kubrpnx8jzvu-worker-2": "e01-cn-qiz4pdd8t01"
+    }
+  },
+  "evidence": {
+    "job": "reports/evidence/doremi-plan-v20-job.json",
+    "logs": "reports/evidence/doremi-plan-v20-logs.json",
+    "pod_events": "reports/evidence/doremi-plan-v20-pod-events.json",
+    "independent_check": "reports/evidence/doremi-plan-v20-independent-check.json",
+    "paper_protocol": "reports/evidence/official-doremi-plan-protocol.json",
+    "reproduce": "reports/reproduce_doremi_plan_sweep.sh"
+  },
+  "final_activity": {
+    "active_own_jobs": [],
+    "query_evidence": "doremi-plan-v20-own-jobs-final.json",
+    "own_query_complete": true
+  }
+}

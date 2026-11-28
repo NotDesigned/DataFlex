@@ -1,0 +1,8 @@
+{
+  "bundle": "v15",
+  "oss_key": "users/liangluocheng/dataflex-pai-smoke-v15/dataflex-bundle.tgz",
+  "sha256": "14e13bcbe08956c6a657a8c74f218ff6185623c1f63a9af1011e2f4dcf6299cb",
+  "bytes": 9080391,
+  "tokenized_path": "/mnt/workspace/dataflex-4x4-speed-v10/tokenized/speed-qwen25-0.5b-c2048",
+  "model_name_or_path": "/mnt/workspace/dataflex-4x4-speed-v10/models/qwen25-0.5b-from-scratch"
+}

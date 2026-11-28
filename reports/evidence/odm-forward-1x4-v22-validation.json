@@ -1,0 +1,57 @@
+{
+  "job_id": "dlcn13x8rzr75yzo",
+  "status": "Succeeded",
+  "job_created_utc": "2026-11-08T07:59:16Z",
+  "job_finished_utc": "2026-11-08T08:16:39Z",
+  "job_elapsed_seconds": 1043,
+  "active_quota_workloads": [],
+  "resources_released": true,
+  "completed_runs": 12,
+  "artifact_verification": {
+    "source": "oss://ai-oss-h200-1020/users/liangluocheng/dataflex-odm-forward-1x4-artifacts-v22/dlcn13x8rzr75yzo/manifest.json",
+    "archive_bytes": 55986,
+    "verified_files": 60,
+    "archive_sha256": "340299d0b5ded81e92cea11e2878f166dca401087ec9af0b486b10e24e32fe40",
+    "destination": "/home/luocheng/work/CSCI5540-Project/DataFlex/reports/benchmarks/odm-forward-1x4-v22"
+  },
+  "assertions_passed": [
+    "100 steps per run",
+    "80 timed steps per run",
+    "4 ranks and global batch 4",
+    "matching feedback domain counts",
+    "matching policy update boundaries",
+    "matching plan-build and policy-sync counts",
+    "expected early-prefetch counts",
+    "finite losses, rewards, feedback, and probabilities"
+  ],
+  "windows": {
+    "1": {
+      "median_throughput_ratio_gain_percent": 8.557296094412937,
+      "median_paired_gain_percent": 6.031754781745202,
+      "paired_gain_percent": [
+        11.132942688666736,
+        3.868841625273789,
+        6.031754781745202
+      ],
+      "train_loss_abs_difference": 6.805419921818157e-05,
+      "max_abs_domain_weights_difference": 0.0006527225220550603,
+      "max_abs_estimated_rewards_difference": 0.1433459919758775,
+      "max_abs_feedback_loss_means_difference": 0.0005307197570800781,
+      "max_abs_feedback_counts_difference": 0.0
+    },
+    "10": {
+      "median_throughput_ratio_gain_percent": 1.4756401678082343,
+      "median_paired_gain_percent": 2.2965092762984085,
+      "paired_gain_percent": [
+        2.2965092762984085,
+        0.24188215112945777,
+        4.705461495861063
+      ],
+      "train_loss_abs_difference": 4.020690917982961e-05,
+      "max_abs_domain_weights_difference": 0.0002477922819603684,
+      "max_abs_estimated_rewards_difference": 0.01905362886338935,
+      "max_abs_feedback_loss_means_difference": 0.00023651123046875,
+      "max_abs_feedback_counts_difference": 0.0
+    }
+  }
+}

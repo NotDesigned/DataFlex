@@ -1,0 +1,19 @@
+{
+  "effective_paths": {
+    "model_name_or_path": "/mnt/workspace/dataflex-4x4-speed-v10/models/qwen25-0.5b-from-scratch",
+    "dataset_dir": "/mnt/workspace/dataflex-4x4-speed-v10/raw",
+    "tokenized_path": "/mnt/workspace/dataflex-4x4-speed-v10/tokenized/speed-qwen25-0.5b-c2048"
+  },
+  "expected_snapshot_signature": {
+    "stage": "pt",
+    "dataset": [
+      "wiki_demo",
+      "c4_demo"
+    ],
+    "template": "qwen",
+    "cutoff_len": 2048,
+    "packing": true,
+    "max_samples": null,
+    "tokenizer": "/mnt/workspace/dataflex-4x4-speed-v10/models/qwen25-0.5b-from-scratch"
+  }
+}

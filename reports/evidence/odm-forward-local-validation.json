@@ -1,0 +1,83 @@
+{
+  "unit_tests": 23,
+  "unit_tests_passed": true,
+  "two_rank_ddp_passed": true,
+  "exact_equal": [
+    "sample sequence",
+    "loss sequence",
+    "final model parameters",
+    "torch RNG state",
+    "ODM rewards",
+    "ODM policy",
+    "plan build count",
+    "policy synchronization count"
+  ],
+  "windows_tested": [
+    1,
+    3
+  ],
+  "worker_launch_before_consumption": true,
+  "qwen25_0_5b_gpu_smoke": {
+    "gpu": "RTX 5090",
+    "ranks": 1,
+    "steps": 10,
+    "sequence_length": 2048,
+    "workers": 4,
+    "global_batch": 1,
+    "prefetch_enabled": true,
+    "completed": true,
+    "model_serialization": false,
+    "results": {
+      "epoch": 2.0,
+      "total_flos": 43978518953984.0,
+      "train_loss": 11.666550445556641,
+      "train_runtime": 5.6122,
+      "train_samples_per_second": 1.782,
+      "train_steps_per_second": 1.782
+    }
+  },
+  "qwen25_0_5b_gpu_ddp_smoke": {
+    "gpu": "2 x RTX 5090",
+    "ranks": 2,
+    "steps": 10,
+    "sequence_length": 2048,
+    "workers_per_rank": 4,
+    "completed": true,
+    "timing": {
+      "start_completed_step": 0,
+      "end_completed_step": 10,
+      "measured_optimizer_steps": 10,
+      "global_batch_size": 2,
+      "world_size": 2,
+      "max_rank_elapsed_seconds": 11.224542296025902,
+      "samples_per_second": 1.781809847790505,
+      "nominal_tokens_per_second": 3649.1465682749545,
+      "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+      "sampling_plan_steps": "legacy",
+      "sampling_plan_builds": 6,
+      "reuse_loader": true,
+      "reuse_proxy_loss": false,
+      "proxy_loss_reuse_count": 0,
+      "weight_updates": 0,
+      "policy_warmup_steps": 5,
+      "policy_update_steps": 1,
+      "odm_forward_prefetch": true,
+      "odm_forward_prefetch_count": 5,
+      "odm_policy_sync_count": 4
+    },
+    "results": {
+      "epoch": 2.0,
+      "total_flos": 87957037907968.0,
+      "train_loss": 11.394285583496094,
+      "train_runtime": 11.6567,
+      "train_samples_per_second": 1.716,
+      "train_steps_per_second": 0.858
+    }
+  },
+  "final_validation": {
+    "all_unit_tests": 23,
+    "all_passed": true,
+    "two_rank_ddp_exact_equivalence_passed": true,
+    "loader_type_compatibility_checked": true
+  }
+}

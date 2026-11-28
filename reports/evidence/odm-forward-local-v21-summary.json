@@ -1,0 +1,746 @@
+{
+  "schema_version": 1,
+  "job_id": null,
+  "protocol": {
+    "optimizer_steps": 100,
+    "timing_excluded_steps": 20,
+    "global_batch": 1,
+    "world_size": 1,
+    "per_gpu_batch": 1,
+    "gradient_accumulation": 1,
+    "sequence_length": 2048,
+    "domains": [
+      "wiki_demo",
+      "c4_demo"
+    ],
+    "update_windows": [
+      1,
+      10
+    ],
+    "repetitions": 3,
+    "order": "AB/BA/AB; windows rotated between rounds",
+    "preserved": [
+      "last-batch first-domain feedback",
+      "global feedback mean",
+      "policy effective window",
+      "finite plan counts and rounding",
+      "boundary barriers and cache clearing",
+      "worker reuse"
+    ],
+    "model": "Qwen2.5-0.5B from scratch",
+    "parameters": 494032768,
+    "gpu": "RTX 5090",
+    "precision": "bf16 autocast, trainable parameters float32",
+    "dataloader_workers": 4,
+    "source_note": "Two demo domains, locally repacked from the existing c128 snapshot to c2048 before timing; repeated sampling, not quality evaluation.",
+    "sample_plan_note": "With global batch 1 and U=1, finite rounding assigns the only sample to the last domain; this is retained in both paths. These single-GPU timings do not predict a 16-GPU speedup."
+  },
+  "windows": {
+    "1": {
+      "groups": {
+        "late": {
+          "steady_samples_per_second": {
+            "median": 8.531613903283514,
+            "min": 8.512225716482693,
+            "max": 8.579386080668991,
+            "values": [
+              8.579386080668991,
+              8.531613903283514,
+              8.512225716482693
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 17472.745273924636,
+            "min": 17433.038267356555,
+            "max": 17570.582693210094,
+            "values": [
+              17570.582693210094,
+              17472.745273924636,
+              17433.038267356555
+            ]
+          },
+          "steady_seconds": {
+            "median": 9.376889402978122,
+            "min": 9.324676526710391,
+            "max": 9.398247023113072,
+            "values": [
+              9.324676526710391,
+              9.376889402978122,
+              9.398247023113072
+            ]
+          },
+          "full_train_seconds": {
+            "median": 12.1692,
+            "min": 12.1008,
+            "max": 12.1924,
+            "values": [
+              12.1008,
+              12.1692,
+              12.1924
+            ]
+          }
+        },
+        "early": {
+          "steady_samples_per_second": {
+            "median": 8.98356320494157,
+            "min": 8.980088826724243,
+            "max": 8.98360301223607,
+            "values": [
+              8.98356320494157,
+              8.980088826724243,
+              8.98360301223607
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 18398.337443720335,
+            "min": 18391.22191713125,
+            "max": 18398.418969059472,
+            "values": [
+              18398.337443720335,
+              18391.22191713125,
+              18398.418969059472
+            ]
+          },
+          "steady_seconds": {
+            "median": 8.905152462888509,
+            "min": 8.905113003216684,
+            "max": 8.908597848378122,
+            "values": [
+              8.905152462888509,
+              8.908597848378122,
+              8.905113003216684
+            ]
+          },
+          "full_train_seconds": {
+            "median": 11.6095,
+            "min": 11.5912,
+            "max": 11.6367,
+            "values": [
+              11.6095,
+              11.6367,
+              11.5912
+            ]
+          }
+        }
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "steady_throughput_gain_percent": 4.711026179172273,
+          "train_loss_abs_difference": 0.001190185546875,
+          "max_abs_domain_weights_difference": 0.0,
+          "max_abs_estimated_rewards_difference": 0.044350479885807204,
+          "max_abs_feedback_loss_means_difference": 0.008671760559082031,
+          "max_abs_feedback_counts_difference": 0.0
+        },
+        {
+          "round": 2,
+          "steady_throughput_gain_percent": 5.256624696390988,
+          "train_loss_abs_difference": 0.0001544952392578125,
+          "max_abs_domain_weights_difference": 0.0,
+          "max_abs_estimated_rewards_difference": 0.06950030356800596,
+          "max_abs_feedback_loss_means_difference": 0.032654762268066406,
+          "max_abs_feedback_counts_difference": 0.0
+        },
+        {
+          "round": 3,
+          "steady_throughput_gain_percent": 5.5376503332216,
+          "train_loss_abs_difference": 0.0013650512695306816,
+          "max_abs_domain_weights_difference": 0.0,
+          "max_abs_estimated_rewards_difference": 0.12559693563628116,
+          "max_abs_feedback_loss_means_difference": 0.058442115783691406,
+          "max_abs_feedback_counts_difference": 0.0
+        }
+      ],
+      "median_throughput_gain_percent": 5.29734827175099
+    },
+    "10": {
+      "groups": {
+        "late": {
+          "steady_samples_per_second": {
+            "median": 9.400027642222849,
+            "min": 9.397909946307351,
+            "max": 9.401764091668277,
+            "values": [
+              9.401764091668277,
+              9.397909946307351,
+              9.400027642222849
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 19251.256611272394,
+            "min": 19246.919570037455,
+            "max": 19254.81285973663,
+            "values": [
+              19254.81285973663,
+              19246.919570037455,
+              19251.256611272394
+            ]
+          },
+          "steady_seconds": {
+            "median": 8.510613271035254,
+            "min": 8.509041411802173,
+            "max": 8.512531026266515,
+            "values": [
+              8.509041411802173,
+              8.512531026266515,
+              8.510613271035254
+            ]
+          },
+          "full_train_seconds": {
+            "median": 11.137,
+            "min": 11.1191,
+            "max": 11.1606,
+            "values": [
+              11.1191,
+              11.1606,
+              11.137
+            ]
+          }
+        },
+        "early": {
+          "steady_samples_per_second": {
+            "median": 9.486827328517569,
+            "min": 9.481089182002172,
+            "max": 9.500287251335289,
+            "values": [
+              9.481089182002172,
+              9.486827328517569,
+              9.500287251335289
+            ]
+          },
+          "steady_nominal_tokens_per_second": {
+            "median": 19429.02236880398,
+            "min": 19417.27064474045,
+            "max": 19456.58829073467,
+            "values": [
+              19417.27064474045,
+              19429.02236880398,
+              19456.58829073467
+            ]
+          },
+          "steady_seconds": {
+            "median": 8.432745451107621,
+            "min": 8.420798012055457,
+            "max": 8.43784911883995,
+            "values": [
+              8.43784911883995,
+              8.432745451107621,
+              8.420798012055457
+            ]
+          },
+          "full_train_seconds": {
+            "median": 11.0566,
+            "min": 11.0279,
+            "max": 11.1823,
+            "values": [
+              11.0566,
+              11.1823,
+              11.0279
+            ]
+          }
+        }
+      },
+      "pairs": [
+        {
+          "round": 1,
+          "steady_throughput_gain_percent": 0.8437255983075875,
+          "train_loss_abs_difference": 3.211975097627828e-05,
+          "max_abs_domain_weights_difference": 3.06813388695204e-07,
+          "max_abs_estimated_rewards_difference": 0.0009618612888289135,
+          "max_abs_feedback_loss_means_difference": 0.00021457672119140625,
+          "max_abs_feedback_counts_difference": 0.0
+        },
+        {
+          "round": 2,
+          "steady_throughput_gain_percent": 0.9461399685485983,
+          "train_loss_abs_difference": 5.4702758788494066e-05,
+          "max_abs_domain_weights_difference": 6.348430166974728e-07,
+          "max_abs_estimated_rewards_difference": 0.0019800002683041384,
+          "max_abs_feedback_loss_means_difference": 0.00017261505126953125,
+          "max_abs_feedback_counts_difference": 0.0
+        },
+        {
+          "round": 3,
+          "steady_throughput_gain_percent": 1.0665884498264333,
+          "train_loss_abs_difference": 2.929687500063949e-05,
+          "max_abs_domain_weights_difference": 5.641099738440403e-07,
+          "max_abs_estimated_rewards_difference": 0.0007426402663952558,
+          "max_abs_feedback_loss_means_difference": 0.00014495849609375,
+          "max_abs_feedback_counts_difference": 0.0
+        }
+      ],
+      "median_throughput_gain_percent": 0.9233982026269238
+    }
+  },
+  "records": [
+    {
+      "window": 1,
+      "round": 1,
+      "variant": "late",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 439785189539840.0,
+        "train_loss": 8.766312942504882,
+        "train_runtime": 12.1008,
+        "train_samples_per_second": 8.264,
+        "train_steps_per_second": 8.264
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 9.324676526710391,
+        "samples_per_second": 8.579386080668991,
+        "nominal_tokens_per_second": 17570.582693210094,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 94
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-local-v21/root-0/checkpoints/odm/w1/r1-late"
+    },
+    {
+      "window": 1,
+      "round": 1,
+      "variant": "early",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 439785189539840.0,
+        "train_loss": 8.767503128051757,
+        "train_runtime": 11.6095,
+        "train_samples_per_second": 8.614,
+        "train_steps_per_second": 8.614
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 8.905152462888509,
+        "samples_per_second": 8.98356320494157,
+        "nominal_tokens_per_second": 18398.337443720335,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 95,
+        "odm_policy_sync_count": 94
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-local-v21/root-0/checkpoints/odm/w1/r1-early"
+    },
+    {
+      "window": 1,
+      "round": 2,
+      "variant": "late",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 439785189539840.0,
+        "train_loss": 8.765978546142579,
+        "train_runtime": 12.1692,
+        "train_samples_per_second": 8.217,
+        "train_steps_per_second": 8.217
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 9.376889402978122,
+        "samples_per_second": 8.531613903283514,
+        "nominal_tokens_per_second": 17472.745273924636,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 94
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-local-v21/root-0/checkpoints/odm/w1/r2-late"
+    },
+    {
+      "window": 1,
+      "round": 2,
+      "variant": "early",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 439785189539840.0,
+        "train_loss": 8.765824050903321,
+        "train_runtime": 11.6367,
+        "train_samples_per_second": 8.593,
+        "train_steps_per_second": 8.593
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 8.908597848378122,
+        "samples_per_second": 8.980088826724243,
+        "nominal_tokens_per_second": 18391.22191713125,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 95,
+        "odm_policy_sync_count": 94
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-local-v21/root-0/checkpoints/odm/w1/r2-early"
+    },
+    {
+      "window": 1,
+      "round": 3,
+      "variant": "late",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 439785189539840.0,
+        "train_loss": 8.76569076538086,
+        "train_runtime": 12.1924,
+        "train_samples_per_second": 8.202,
+        "train_steps_per_second": 8.202
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 9.398247023113072,
+        "samples_per_second": 8.512225716482693,
+        "nominal_tokens_per_second": 17433.038267356555,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 94
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-local-v21/root-0/checkpoints/odm/w1/r3-late"
+    },
+    {
+      "window": 1,
+      "round": 3,
+      "variant": "early",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 439785189539840.0,
+        "train_loss": 8.767055816650391,
+        "train_runtime": 11.5912,
+        "train_samples_per_second": 8.627,
+        "train_steps_per_second": 8.627
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 8.905113003216684,
+        "samples_per_second": 8.98360301223607,
+        "nominal_tokens_per_second": 18398.418969059472,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 96,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 95,
+        "odm_policy_sync_count": 94
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-local-v21/root-0/checkpoints/odm/w1/r3-early"
+    },
+    {
+      "window": 10,
+      "round": 1,
+      "variant": "late",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 439785189539840.0,
+        "train_loss": 9.459176483154296,
+        "train_runtime": 11.1191,
+        "train_samples_per_second": 8.994,
+        "train_steps_per_second": 8.994
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 8.509041411802173,
+        "samples_per_second": 9.401764091668277,
+        "nominal_tokens_per_second": 19254.81285973663,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 9
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-local-v21/root-0/checkpoints/odm/w10/r1-late"
+    },
+    {
+      "window": 10,
+      "round": 1,
+      "variant": "early",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 439785189539840.0,
+        "train_loss": 9.45914436340332,
+        "train_runtime": 11.0566,
+        "train_samples_per_second": 9.044,
+        "train_steps_per_second": 9.044
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 8.43784911883995,
+        "samples_per_second": 9.481089182002172,
+        "nominal_tokens_per_second": 19417.27064474045,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 10,
+        "odm_policy_sync_count": 9
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-local-v21/root-0/checkpoints/odm/w10/r1-early"
+    },
+    {
+      "window": 10,
+      "round": 2,
+      "variant": "late",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 439785189539840.0,
+        "train_loss": 9.459225311279297,
+        "train_runtime": 11.1606,
+        "train_samples_per_second": 8.96,
+        "train_steps_per_second": 8.96
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 8.512531026266515,
+        "samples_per_second": 9.397909946307351,
+        "nominal_tokens_per_second": 19246.919570037455,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 9
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-local-v21/root-0/checkpoints/odm/w10/r2-late"
+    },
+    {
+      "window": 10,
+      "round": 2,
+      "variant": "early",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 439785189539840.0,
+        "train_loss": 9.459280014038086,
+        "train_runtime": 11.1823,
+        "train_samples_per_second": 8.943,
+        "train_steps_per_second": 8.943
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 8.432745451107621,
+        "samples_per_second": 9.486827328517569,
+        "nominal_tokens_per_second": 19429.02236880398,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 10,
+        "odm_policy_sync_count": 9
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-local-v21/root-0/checkpoints/odm/w10/r2-early"
+    },
+    {
+      "window": 10,
+      "round": 3,
+      "variant": "late",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 439785189539840.0,
+        "train_loss": 9.459089126586914,
+        "train_runtime": 11.137,
+        "train_samples_per_second": 8.979,
+        "train_steps_per_second": 8.979
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 8.510613271035254,
+        "samples_per_second": 9.400027642222849,
+        "nominal_tokens_per_second": 19251.256611272394,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 9
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-local-v21/root-0/checkpoints/odm/w10/r3-late"
+    },
+    {
+      "window": 10,
+      "round": 3,
+      "variant": "early",
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 439785189539840.0,
+        "train_loss": 9.459118423461915,
+        "train_runtime": 11.0279,
+        "train_samples_per_second": 9.068,
+        "train_steps_per_second": 9.068
+      },
+      "timing": {
+        "start_completed_step": 20,
+        "end_completed_step": 100,
+        "measured_optimizer_steps": 80,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 8.420798012055457,
+        "samples_per_second": 9.500287251335289,
+        "nominal_tokens_per_second": 19456.58829073467,
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 11,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 10,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 10,
+        "odm_policy_sync_count": 9
+      },
+      "artifact_dir": "reports/benchmarks/odm-forward-local-v21/root-0/checkpoints/odm/w10/r3-early"
+    }
+  ],
+  "cloud_attempts": {
+    "accept_idle": {
+      "job_id": "dlc8utq1778d1ct4",
+      "status": "Stopped",
+      "allocated_pods": 0,
+      "queue_reason": "roleMaximumResource: GPU 8, CPU 200, memory1600Gi"
+    },
+    "force_idle": {
+      "job_id": "dlcsa43yjole2nas",
+      "last_observed_status": "Stopped",
+      "oversold_type": "ForceQuotaOverSold",
+      "enable_tide_resource": true,
+      "quota_idle_sharing_disabled": false,
+      "priority": 5,
+      "pods_requested": 4,
+      "gpus_per_pod": 4,
+      "last_observed_queue_reason": "OverSoldCheckSelfFail, limited quotaName:quota6ansazrfpce, limited resKey:alibabacloud.com/gpu-card-ratio,",
+      "stopped_reason": "Replaced at user request with AcceptQuotaOverSold"
+    },
+    "accept_idle_replacement": {
+      "job_id": "dlc1e7t3pnn7ttrx",
+      "status": "Queuing",
+      "priority": 5,
+      "oversold_type": "AcceptQuotaOverSold",
+      "enable_tide_resource": true,
+      "pods": 4,
+      "gpus_per_pod": 4,
+      "replaces": "dlcsa43yjole2nas",
+      "replaced_job_status": "Stopped",
+      "queue_reason": "{\"CodeType\":\"ConfigRule\",\"Code\":\"roleMaximumResource\",\"Reason\":\"Current Limit is CPU: 200 limited by Role PAI.AlgoDeveloper.Memory: 1600 limited by Role PAI.AlgoDeveloper.GPU: 8 limited by Role PAI.AlgoDeveloper.\"}",
+      "requested_change": "User requested acceptable idle resources instead of idle-only"
+    }
+  },
+  "local_validation": "reports/evidence/odm-forward-local-validation.json",
+  "source_note": "Measured v21 worker-prefetch implementation. Final source additionally preserves the DataLoader isinstance contract and clears the training-only guard if validation raises; both changes were checked by the full CPU/DDP suite and real two-GPU Qwen smoke.",
+  "active_cloud_job_id": "dlc1e7t3pnn7ttrx"
+}

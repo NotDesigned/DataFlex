@@ -1,0 +1,20 @@
+{
+  "unit_tests_passed": 24,
+  "doremi_prefetch_cpu_exact": true,
+  "doremi_prefetch_two_rank_ddp_exact": true,
+  "exact_checks": [
+    "samples",
+    "losses",
+    "final parameters",
+    "RNG",
+    "alpha trajectory",
+    "plan count"
+  ],
+  "plan_windows_tested": [
+    1,
+    3,
+    "full"
+  ],
+  "asynchronous_work": "CPU loader requests, never a CUDA/distributed thread",
+  "cloud_gpu_preflight": "configured inside unified benchmark before measured runs"
+}

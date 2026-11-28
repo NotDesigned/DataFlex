@@ -1,0 +1,49 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  x=1cm,y=1cm,font=\footnotesize,
+  box/.style={draw=black!65,rounded corners=2pt,align=center,
+    text width=3.6cm,minimum height=1.15cm,inner sep=5pt},
+  model/.style={box,fill=blue!6},
+  rule/.style={box,fill=orange!10},
+  flow/.style={-{Stealth[length=2mm]},thick},
+  note/.style={font=\footnotesize,align=center,text=black!75}
+]
+\node[model] (reftrain) at (0,0)
+  {Stage 1: reference\\Train reference\\with chosen mixture};
+\node[model] (proxytrain) at (4.75,0)
+  {Stage 2: proxy\\Train proxy; evaluate\\frozen reference};
+\node[model] (finaltrain) at (9.5,0)
+  {Stage 3: final model\\Train from scratch\\with fixed $\bar\alpha$};
+\draw[flow] (reftrain) -- (proxytrain);
+\draw[flow] (proxytrain) -- node[above,note]{$\bar\alpha$} (finaltrain);
+
+\node[rule,text width=7.8cm,minimum height=1.35cm] (score) at (4.75,-1.95)
+  {Same batch: proxy loss and frozen reference loss\\
+   $\lambda_i=\operatorname{mean}_{i}[(\ell_{\theta}-\ell_{\rm ref})_+]$\\
+   Update $\alpha$; weight the proxy training loss};
+\draw[flow] (proxytrain) -- (score);
+\node[note,text width=12.9cm] at (4.75,-3.2)
+  {Reference: forward only. Proxy: \mbox{forward and backward}. Stage 2 samples
+   uniformly; $\alpha$ weights the loss.};
+
+\node[model] (odmtrain) at (0,-4.7)
+  {ODM: one training run\\Sample with $p_t$;\\update model};
+\node[rule] (odmreward) at (4.75,-4.7)
+  {Latest batch loss\\importance correction\\and reward EMA};
+\node[rule] (odmprob) at (9.5,-4.7)
+  {Exp3-style update\\with exploration\\gives $p_{t+1}$};
+\draw[flow] (odmtrain) -- (odmreward);
+\draw[flow] (odmreward) -- (odmprob);
+\draw[flow] (odmprob.south) -- ++(0,-0.55) -| (odmtrain.south);
+\node[note,text width=12.9cm] at (4.75,-6.5)
+  {The feedback changes future sampling. ODM has no reference model and no
+   separate final-model stage.};
+\end{tikzpicture}
+\caption{Algorithm-level workflows. DoReMi learns a reusable mixture through
+a proxy/reference stage; ODM changes its mixture during the target model's
+training. The reference mixture is uniform in this study. DataFlex's original
+boundary scoring and the same-step experiments differ in when proxy parameters
+are evaluated; same-step ordering follows DoReMi Algorithm~1.}
+\label{fig:algorithms}
+\end{figure}

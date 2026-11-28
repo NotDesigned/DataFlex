@@ -5,3 +5,14 @@ output.txt
 /examples/train_lora/develop/
 /examples/zzytest/
 /wandb/*
+
+# Local training environment and generated checkpoints
+.venv/
+models/
+runs/
+.assets/
+.simulated_workspace/
+/tmp/
+.codex-ppt-build/
+.chart-data-*/
+reports/profiles/**/trace.json

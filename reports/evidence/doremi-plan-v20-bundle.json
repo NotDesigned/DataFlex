@@ -1,0 +1,8 @@
+{
+  "bundle": "v20",
+  "archive": "/tmp/dataflex-pai-dynamic-v20.tgz",
+  "source_stage": "/tmp/dataflex-pai-v20.lvoqspze",
+  "bytes": 8997478,
+  "sha256": "bc7e53f43477e66d1e627597a70b5683162cbbbce572e671abb415bb6886acb6",
+  "purpose": "Independent uniform DoReMi plan lifetimes 10/50/full; alpha updated every step; three variants, three rotating repeats; post-warmup max-rank timing"
+}

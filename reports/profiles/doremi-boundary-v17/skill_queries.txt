@@ -1,0 +1,190 @@
+
+## aten_hotspots
+
+| name | calls | total_dur_ms | avg_dur_ms | max_dur_ms |
+|---|---|---|---|---|
+| aten::linear | 3203 | 184.070516 | 0.0574681598501405 | 0.495718 |
+| aten::item | 2339 | 142.587496 | 0.06096087900812313 | 38.421966 |
+| aten::_local_scalar_dense | 2339 | 141.159246 | 0.060350254809747754 | 38.418943 |
+| aten::is_nonzero | 14 | 141.011304 | 10.072236 | 38.423803 |
+| aten::to | 9149 | 106.344997 | 0.011623674390643785 | 4.490081 |
+| aten::_to_copy | 5956 | 101.801307 | 0.017092227501678978 | 4.487671 |
+| aten::copy_ | 8192 | 94.28302 | 0.011509157714843749 | 4.460315 |
+| aten::mul | 5989 | 72.129807 | 0.012043714643513108 | 1.659215 |
+| aten::mm | 2318 | 59.988604 | 0.025879466781708368 | 1.556628 |
+| aten::scaled_dot_product_attention | 456 | 39.888736 | 0.087475298245614036 | 0.509409 |
+| aten::matmul | 1020 | 36.563076 | 0.035846152941176469 | 0.400503 |
+| aten::empty_strided | 7631 | 27.12886 | 0.0035550858340977591 | 0.342439 |
+| aten::pow | 1315 | 26.747451 | 0.020340266920152093 | 0.092284 |
+| aten::addmm | 720 | 25.147382 | 0.034926919444444447 | 0.233461 |
+| aten::add | 1556 | 21.574727 | 0.013865505784061698 | 0.341138 |
+
+(15 rows)
+
+## category_duration
+
+| category | event_count | total_dur_ms | avg_dur_ms | max_dur_ms |
+|---|---|---|---|---|
+| cpu_op | 137310 | 3004.019783 | 0.021877647534775325 | 38.423803 |
+| user_annotation | 195 | 2542.0944 | 13.036381538461539 | 478.480191 |
+| Trace | 1 | 1133.737005 | 1133.737005 | 1133.737005 |
+| gpu_user_annotation | 182 | 1046.274734 | 5.7487622747252747 | 111.844214 |
+| kernel | 24543 | 884.606171 | 0.03604311498186856 | 32.118987 |
+| cuda_runtime | 27650 | 335.15199 | 0.012121229294755877 | 38.386387 |
+| cuda_driver | 3034 | 16.805695 | 0.0055391216216216215 | 0.050772 |
+| gpu_memcpy | 1427 | 11.689096 | 0.0081913777154870356 | 0.591778 |
+| overhead | 5 | 4.344292 | 0.8688584 | 1.611175 |
+| gpu_memset | 591 | 0.593282 | 0.0010038612521150593 | 0.002784 |
+
+(10 rows)
+
+## gpu_kernels
+
+| name | dur_ms | ts_ms |
+|---|---|---|
+| ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 32.118987 | 2690992148.6493 |
+| ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 31.603722 | 2690991939.9483161 |
+| ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 31.555721 | 2690992348.80216 |
+| ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 31.236392 | 2690991464.0330968 |
+| ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 9.476031 | 2690991302.643023 |
+| ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 4.748913 | 2690992242.9507022 |
+| ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 4.644336 | 2690991888.4483042 |
+| ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 4.640304 | 2690992125.8945041 |
+| ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 4.367758 | 2690992075.9603219 |
+| ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 4.30587 | 2690991404.5103712 |
+| ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 4.263375 | 2690992280.55294 |
+| ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 4.226319 | 2690991861.49359 |
+| ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 4.22587 | 2690992284.8177228 |
+| ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 4.186638 | 2690991865.7216368 |
+| ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 3.764525 | 2690991823.8535929 |
+
+(15 rows)
+
+## memory_copies
+
+| name | dur_ms | ts_ms |
+|---|---|---|
+| Memcpy DtoD (Device -> Device) | 0.591778 | 2690992029.81556 |
+| Memcpy DtoD (Device -> Device) | 0.591522 | 2690992235.3917651 |
+| Memcpy DtoD (Device -> Device) | 0.589698 | 2690991351.0532961 |
+| Memcpy DtoD (Device -> Device) | 0.589122 | 2690991807.8445158 |
+| Memcpy DtoD (Device -> Device) | 0.586434 | 2690992234.5380988 |
+| Memcpy DtoD (Device -> Device) | 0.586306 | 2690992028.9593329 |
+| Memcpy DtoD (Device -> Device) | 0.584706 | 2690991808.7027912 |
+| Memcpy DtoD (Device -> Device) | 0.584258 | 2690991350.2001729 |
+| Memcpy DtoD (Device -> Device) | 0.2592 | 2690991971.5966778 |
+| Memcpy DtoD (Device -> Device) | 0.258657 | 2690992180.8143678 |
+| Memcpy DtoD (Device -> Device) | 0.258081 | 2690992380.4045048 |
+| Memcpy DtoD (Device -> Device) | 0.256769 | 2690991495.3164968 |
+| cudaMemcpyAsync | 0.106032 | 2690991742.244348 |
+| cudaMemcpyAsync | 0.094364 | 2690991757.6002369 |
+| cudaMemcpyAsync | 0.035049 | 2690991987.3943648 |
+
+(15 rows)
+
+## operator_hotspots
+
+| name | calls | total_dur_ms | avg_dur_ms | max_dur_ms |
+|---|---|---|---|---|
+| aten::linear | 3203 | 184.070516 | 0.0574681598501405 | 0.495718 |
+| aten::item | 2339 | 142.587496 | 0.06096087900812313 | 38.421966 |
+| aten::_local_scalar_dense | 2339 | 141.159246 | 0.060350254809747754 | 38.418943 |
+| aten::is_nonzero | 14 | 141.011304 | 10.072236 | 38.423803 |
+| aten::to | 9149 | 106.344997 | 0.011623674390643785 | 4.490081 |
+| aten::_to_copy | 5956 | 101.801307 | 0.017092227501678978 | 4.487671 |
+| aten::copy_ | 8192 | 94.28302 | 0.011509157714843749 | 4.460315 |
+| aten::mul | 5989 | 72.129807 | 0.012043714643513108 | 1.659215 |
+| aten::mm | 2318 | 59.988604 | 0.025879466781708368 | 1.556628 |
+| aten::scaled_dot_product_attention | 456 | 39.888736 | 0.087475298245614036 | 0.509409 |
+| aten::matmul | 1020 | 36.563076 | 0.035846152941176469 | 0.400503 |
+| aten::empty_strided | 7631 | 27.12886 | 0.0035550858340977591 | 0.342439 |
+| aten::pow | 1315 | 26.747451 | 0.020340266920152093 | 0.092284 |
+| aten::addmm | 720 | 25.147382 | 0.034926919444444447 | 0.233461 |
+| aten::add | 1556 | 21.574727 | 0.013865505784061698 | 0.341138 |
+
+(15 rows)
+
+## rank_activity
+
+| rank | event_count | total_dur_ms | max_dur_ms |
+|---|---|---|---|
+| NULL | 194938 | 8979.316448 | 1133.737005 |
+
+## rank_longest_slices
+
+| rank | name | dur_ms | ts_ms |
+|---|---|---|---|
+| NULL | PyTorch Profiler (0) | 1133.737005 | 2690991261.7592049 |
+| NULL | ProfilerStep#15 | 478.480191 | 2690991508.6647868 |
+| NULL | ProfilerStep#14 | 246.36904 | 2690991262.2617722 |
+| NULL | ProfilerStep#16 | 205.327359 | 2690991987.233706 |
+| NULL | ProfilerStep#17 | 199.020918 | 2690992192.6069288 |
+| NULL | dataflex/train_microbatch | 189.902209 | 2690991752.976181 |
+| NULL | dataflex/train_microbatch | 159.378117 | 2690991989.4212952 |
+| NULL | dataflex/train_microbatch | 158.002638 | 2690991302.940064 |
+| NULL | dataflex/mixture_update | 146.480918 | 2690991508.7813568 |
+| NULL | dataflex/train_microbatch | 145.08676 | 2690992197.117352 |
+| NULL | dataflex/mixture_update | 111.844214 | 2690991511.8898 |
+| NULL | dataflex/data_wait | 93.596819 | 2690991659.06394 |
+| NULL | dataflex/proxy_train_forward | 46.441339 | 2690991754.876915 |
+| NULL | DistributedDataParallel.forward | 46.339553 | 2690991754.9600968 |
+| NULL | DistributedDataParallel.forward | 46.264412 | 2690991755.774837 |
+
+(15 rows)
+
+## sync_waits
+
+| name | dur_ms | ts_ms |
+|---|---|---|
+| dataflex/data_wait | 93.596819 | 2690991659.06394 |
+| dataflex/data_wait | 45.257401 | 2690991266.8654618 |
+| dataflex/data_wait | 40.523247 | 2690991262.3405042 |
+| cudaStreamSynchronize | 38.386387 | 2690992342.2975988 |
+| cudaStreamSynchronize | 34.45075 | 2690991461.1419291 |
+| cudaStreamSynchronize | 32.176846 | 2690992148.916574 |
+| cudaStreamSynchronize | 28.772305 | 2690991943.10163 |
+| dataflex/data_wait | 10.211684 | 2690991742.3388562 |
+| cudaStreamSynchronize | 6.650017 | 2690991305.5320659 |
+| cudaStreamSynchronize | 4.422635 | 2690991262.4525962 |
+| dataflex/data_wait | 4.375395 | 2690992192.6726012 |
+| cudaDeviceSynchronize | 3.689211 | 2690992391.7808232 |
+| cudaStreamSynchronize | 3.621111 | 2690992192.767437 |
+| cudaStreamSynchronize | 3.331374 | 2690991620.0373869 |
+| cudaStreamSynchronize | 2.770279 | 2690991509.1351442 |
+
+(15 rows)
+
+## timeline_gaps
+
+| name | dur_ms | ts_ms |
+|---|---|---|
+
+(0 rows)
+
+## top_slices
+
+| name | dur_ms | ts_ms |
+|---|---|---|
+| PyTorch Profiler (0) | 1133.737005 | 2690991261.7592049 |
+| ProfilerStep#15 | 478.480191 | 2690991508.6647868 |
+| ProfilerStep#14 | 246.36904 | 2690991262.2617722 |
+| ProfilerStep#16 | 205.327359 | 2690991987.233706 |
+| ProfilerStep#17 | 199.020918 | 2690992192.6069288 |
+| dataflex/train_microbatch | 189.902209 | 2690991752.976181 |
+| dataflex/train_microbatch | 159.378117 | 2690991989.4212952 |
+| dataflex/train_microbatch | 158.002638 | 2690991302.940064 |
+| dataflex/mixture_update | 146.480918 | 2690991508.7813568 |
+| dataflex/train_microbatch | 145.08676 | 2690992197.117352 |
+| dataflex/mixture_update | 111.844214 | 2690991511.8898 |
+| dataflex/data_wait | 93.596819 | 2690991659.06394 |
+| dataflex/proxy_train_forward | 46.441339 | 2690991754.876915 |
+| DistributedDataParallel.forward | 46.339553 | 2690991754.9600968 |
+| DistributedDataParallel.forward | 46.264412 | 2690991755.774837 |
+
+(15 rows)
+
+## trace_overview
+
+| slice_count | thread_track_count | process_count | sched_count |
+|---|---|---|---|
+| 194940 | 8 | 21 | 0 |

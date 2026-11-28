@@ -1,0 +1,80 @@
+{
+  "job_id": "dlc1mlm4ujv30awz",
+  "source_roots": [
+    "/mnt/workspace/dataflex-seven-short-v17"
+  ],
+  "files": [
+    {
+      "path": "root-0/checkpoints/baseline/all_results.json",
+      "bytes": 201,
+      "sha256": "b068c1f6a9e1fa254712b019a20dc55355ea4e4b2b6735f4f5ac7e02ad760425"
+    },
+    {
+      "path": "root-0/checkpoints/baseline/train_results.json",
+      "bytes": 201,
+      "sha256": "b068c1f6a9e1fa254712b019a20dc55355ea4e4b2b6735f4f5ac7e02ad760425"
+    },
+    {
+      "path": "root-0/checkpoints/baseline/trainer_state.json",
+      "bytes": 2696,
+      "sha256": "9332bd2492310dad6fd284041b57517deda1a48aa8410d0622d05f658f42064c"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/all_results.json",
+      "bytes": 204,
+      "sha256": "62b7b2e1cf23f2f6c5169da0c4f79a6956aa7aab272fa513585264a73968384f"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/doremi_average_weights.json",
+      "bytes": 502,
+      "sha256": "406726beda9701945c753aa044f50d1432166993a2ce1344a96c902fc356f830"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/doremi_weights.jsonl",
+      "bytes": 6275,
+      "sha256": "63b6264df34c2ae79c758fc89377cec4412c97dcabd30a2107c4e4ee7d432b87"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/train_results.json",
+      "bytes": 204,
+      "sha256": "62b7b2e1cf23f2f6c5169da0c4f79a6956aa7aab272fa513585264a73968384f"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/trainer_state.json",
+      "bytes": 2726,
+      "sha256": "7d9b3304de4cb6f10c69c6e1f27cce184b7193cbcb4e51665bc9e02260c5ee22"
+    },
+    {
+      "path": "root-0/checkpoints/odm/all_results.json",
+      "bytes": 202,
+      "sha256": "f1c40b58d0ba4ad3d052d002b04da1032cba9ab27c102281f04de4334da64570"
+    },
+    {
+      "path": "root-0/checkpoints/odm/odm_weights.jsonl",
+      "bytes": 8952,
+      "sha256": "b995c836c6a1a730bc7d00f4717cf9a8733d9ec9bd022420409fdb277810b1da"
+    },
+    {
+      "path": "root-0/checkpoints/odm/train_results.json",
+      "bytes": 202,
+      "sha256": "f1c40b58d0ba4ad3d052d002b04da1032cba9ab27c102281f04de4334da64570"
+    },
+    {
+      "path": "root-0/checkpoints/odm/trainer_state.json",
+      "bytes": 2711,
+      "sha256": "e3610b58b639a4318df5c3561eab265e9ccd4a33d9bfc84fe720b3564b35dca7"
+    },
+    {
+      "path": "root-0/results/input_manifest.json",
+      "bytes": 10364,
+      "sha256": "c20ff20578a6e842b5e6a7043a9c5170a4ad4a0c1392f733ef2c511563f7feec"
+    },
+    {
+      "path": "root-0/tokenized/slimpajama-short-v1-qwen25-c2048/dataflex_tokenized.json",
+      "bytes": 723,
+      "sha256": "c911a561dc5c49d2e1f5612e50b0da84ebe4a2fd94154f77e2a3f24afbc5fa9a"
+    }
+  ],
+  "archive_sha256": "ef834212e07024bdccb96be443f6150db84530fdeb9704a915a9c19d18de1d59",
+  "archive_bytes": 9808
+}

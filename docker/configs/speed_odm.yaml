@@ -1,0 +1,47 @@
+model_name_or_path: /mnt/workspace/models/qwen25-0.5b-from-scratch
+trust_remote_code: true
+train_from_scratch: true
+stage: pt
+do_train: true
+finetuning_type: full
+
+dataset: wiki_demo,c4_demo
+dataset_dir: /mnt/workspace/raw
+tokenized_path: /mnt/workspace/tokenized/speed-qwen25-0.5b-c2048
+data_shared_file_system: true
+template: qwen
+cutoff_len: 2048
+max_samples: null
+overwrite_cache: false
+preprocessing_num_workers: 1
+dataloader_num_workers: 4
+seed: 42
+
+output_dir: /mnt/workspace/checkpoints/odm
+logging_steps: 10
+save_steps: 1000000
+save_strategy: "no"
+save_only_model: true
+save_on_each_node: false
+overwrite_output_dir: true
+report_to: none
+
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 1
+learning_rate: 5.0e-5
+num_train_epochs: 1.0
+train_step: 100
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+bf16: true
+tf32: true
+ddp_timeout: 180000000
+
+train_type: dynamic_mix
+components_cfg_file: /mnt/workspace/configs/components_runtime.yaml
+component_name: odm
+mixture_sample_rule: mixture
+init_mixture_proportions: [0.5, 0.5]
+warmup_step: 5
+update_step: 10
+update_times: -1

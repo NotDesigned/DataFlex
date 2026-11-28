@@ -1,0 +1,47 @@
+{
+  "job_id": "dlc1c1ox6zb5wq4o",
+  "status": "Succeeded",
+  "bundle_uri": "oss://ai-oss-h200-1020/users/liangluocheng/dataflex-pai-smoke-v11/dataflex-bundle.tgz",
+  "bundle_sha256": "ddb0ab6acaeec70eef5152883068dbe802c024c160c2c929dff22cb83eed7ede",
+  "method": "ODM",
+  "stage": "online training",
+  "train_steps": 100,
+  "cutoff_len": 2048,
+  "global_batch": 16,
+  "world_size": 16,
+  "pods": 4,
+  "gpus_per_pod": 4,
+  "data": [
+    "wiki_demo",
+    "c4_demo"
+  ],
+  "training_config": "docker/configs/speed_odm.yaml",
+  "components_config": "configs/components_smoke.yaml",
+  "warmup_step": 5,
+  "update_step": 10,
+  "component_warmup_steps": 2,
+  "dynamic_update_steps": [
+    5,
+    15,
+    25,
+    35,
+    45,
+    55,
+    65,
+    75,
+    85,
+    95
+  ],
+  "train_runtime_seconds": 21.88,
+  "train_samples_per_second": 73.124,
+  "train_steps_per_second": 4.57,
+  "nominal_tokens_per_second": 149757.952,
+  "train_loss": 9.2086,
+  "job_wall_seconds": 193,
+  "model_serialization": false,
+  "limitations": [
+    "demo dataset; not real SlimPajama IO",
+    "current ODM uses rank-local reward/weights, so not validated algorithm-quality run",
+    "nominal throughput uses cutoff_len=2048; per-token mask counts were not separately instrumented"
+  ]
+}

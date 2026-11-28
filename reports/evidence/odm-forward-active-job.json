@@ -1,0 +1,19 @@
+{
+  "job_id": "dlcn13x8rzr75yzo",
+  "status": "Succeeded",
+  "priority": 5,
+  "oversold_type": "AcceptQuotaOverSold",
+  "enable_tide_resource": true,
+  "pods": 1,
+  "gpus_per_pod": 4,
+  "replaces": "dlc12ag6q3ycm6xc",
+  "replaced_job_status": "Stopped",
+  "workspace_root": "/mnt/workspace/dataflex-odm-forward-1x4-v22",
+  "bundle": "v22",
+  "requested_change": "User selected single-node four-GPU speed experiment after eight-GPU request exceeded current aggregate usage limit",
+  "node_name": "lingj1tl5xcbhxxr-mg1q2crnvsq803oc-0",
+  "resources_released": true,
+  "finished_utc": "2026-11-08T08:16:39Z",
+  "summary": "reports/evidence/odm-forward-1x4-v22-summary.json",
+  "validation": "reports/evidence/odm-forward-1x4-v22-validation.json"
+}

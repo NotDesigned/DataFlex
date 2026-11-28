@@ -1,0 +1,37 @@
+{
+  "format": "dataflex-domains-v1",
+  "stage": "pt",
+  "dataset": [
+    "slimpajama_common_crawl",
+    "slimpajama_c4",
+    "slimpajama_stackexchange",
+    "slimpajama_wikipedia",
+    "slimpajama_github",
+    "slimpajama_arxiv",
+    "slimpajama_book"
+  ],
+  "template": "qwen",
+  "cutoff_len": 2048,
+  "packing": true,
+  "max_samples": null,
+  "tokenizer": "/mnt/workspace/dataflex-4x4-speed-v10/models/qwen25-0.5b-from-scratch",
+  "domains": [
+    "slimpajama_common_crawl",
+    "slimpajama_c4",
+    "slimpajama_stackexchange",
+    "slimpajama_wikipedia",
+    "slimpajama_github",
+    "slimpajama_arxiv",
+    "slimpajama_book"
+  ],
+  "sizes": [
+    32,
+    32,
+    33,
+    32,
+    33,
+    37,
+    45
+  ],
+  "eval": null
+}

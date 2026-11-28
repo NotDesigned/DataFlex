@@ -1,0 +1,60 @@
+{
+  "old_bundle_sha256": "14e13bcbe08956c6a657a8c74f218ff6185623c1f63a9af1011e2f4dcf6299cb",
+  "new_bundle_sha256": "a1ca45f38a3f843c5ae440392eb1ecb89be545de8a59fd6debaf1b0cb82f6a68",
+  "changed_dataflex_source_files": [
+    "dataflex-bundle/src/dataflex/train/data/reusable_mixture.py",
+    "dataflex-bundle/src/dataflex/train/trainer/mix_trainer.py"
+  ],
+  "byte_identical_dataflex_source_files_count": 82,
+  "important_identical_files": [
+    "src/dataflex/train/mixer/doremi_mixer.py",
+    "src/dataflex/train/hooks.py",
+    "docker/configs/speed_doremi_step2.yaml",
+    "docker/configs/components_speed.yaml",
+    "docker/train.sh"
+  ],
+  "source_change_effect": "Only loader fallback for explicitly false use_seedable_sampler; warning absent in v18 logs. No scoring/CE path changes.",
+  "runtime_install_log_lists_identical": true,
+  "runtime_install_log_lists": {
+    "15": [
+      "Successfully installed accelerate-1.11.0 av-19.0.2 datasets-4.0.0 fastapi-0.162.0 fire-0.7.1 huggingface-hub-1.5.0 multiprocess-0.70.19 omegaconf-2.4.0 peft-0.18.0 regex-2026.9.29 sentencepiece-0.2.2 sse-starlette-3.6.0 tiktoken-0.14.0 tokenizers-0.22.2 torchdata-0.11.0 transformers-5.6.0 trl-0.24.0 tyro-0.8.14 uvicorn-0.54.0 xxhash-4.0.2",
+      "Successfully installed llamafactory-0.9.5",
+      "Successfully installed dataflex-1.1.0"
+    ],
+    "18": [
+      "Successfully installed accelerate-1.11.0 av-19.0.2 datasets-4.0.0 fastapi-0.162.0 fire-0.7.1 huggingface-hub-1.5.0 multiprocess-0.70.19 omegaconf-2.4.0 peft-0.18.0 regex-2026.9.29 sentencepiece-0.2.2 sse-starlette-3.6.0 tiktoken-0.14.0 tokenizers-0.22.2 torchdata-0.11.0 transformers-5.6.0 trl-0.24.0 tyro-0.8.14 uvicorn-0.54.0 xxhash-4.0.2",
+      "Successfully installed llamafactory-0.9.5",
+      "Successfully installed dataflex-1.1.0"
+    ]
+  },
+  "verified_execution_parity": [
+    "torch SDPA",
+    "BF16 compute",
+    "FP32 trainable parameter storage",
+    "FP32 reference storage",
+    "gradient checkpointing enabled",
+    "494032768 trainable parameters",
+    "world_size16",
+    "microbatch1",
+    "gradient_accumulation1",
+    "100 optimizer steps",
+    "same-step scoring",
+    "warmup5/update1",
+    "same model/data/reference paths",
+    "same pinned public PyTorch image and NCCL env"
+  ],
+  "known_differences": [
+    "New triple executes no-reuse before loader-only and loader-and-proxy; old pair starts directly with loader-only.",
+    "First physical host changed (old IP11.1.16.240; new11.1.18.18); second host IP11.1.18.23 shared.",
+    "New artifact upload installs extra packages after all training; outside measured intervals."
+  ],
+  "not_measured": [
+    "co-tenant load",
+    "GPU clocks/power/thermal throttling",
+    "per-rank CPU scheduling stalls",
+    "per-collective exposed wait",
+    "reference lazy-loading wall time separated from training",
+    "repeated or counterbalanced runs"
+  ],
+  "conclusion": "No discovered code or executed-config drift explains the gain change. Different resource placement/order and unmeasured runtime variation remain plausible confounders, not proven root causes. Two single pairs do not establish stable2.30 or14.85 percent gains."
+}

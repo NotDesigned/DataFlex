@@ -1,0 +1,602 @@
+                     Online Data Mixing in DataFlex:
+              Workflow, Profiling, and Systems Optimizations
+
+                                           CSCI5540 Project
+
+                                             November 2026
+
+
+                                                 Abstract
+         Online data policies add work to language-model training beyond the model’s ordinary for-
+     ward and backward passes. This report examines that work in DataFlex, a framework that
+     integrates data selection, mixture, and loss reweighting with LlamaFactory. We explain its
+     original execution flow and the different roles of sampling probabilities in Online Data Mixing
+     (ODM) and loss weights in DoReMi. A distributed training trace identifies separate proxy and
+     reference scoring passes, along with a large first-batch wait after a mixture update. We im-
+     plement two general optimizations: preserve DataLoader workers while replacing the sampling
+     plan, and reuse proxy token losses when scoring and training use the same batch and parameter
+     state. In controlled 100-step tests of a 494M-parameter model on 16 H200 GPUs, worker reuse
+     increases observed ODM throughput by 5.83%. A DoReMi follow-up updates loss weights every
+     step while varying input-plan lifetime, with three repetitions per configuration. Post-startup
+     worker-reuse gains are 7.92% for 10-step plans and 0.55% for 50-step plans. A complete-run
+     plan has no inter-step loader reconstruction; the observed worker-reuse difference is −0.15%. In
+     that case, proxy-loss reuse adds 5.31% over worker reuse alone, or 5.14% over neither mechanism.
+     The initial 55.38% worker-reuse result is a one-step-plan stress test, rather than a representative
+     DoReMi benefit. A seven-domain short benchmark compares the three training paths. These
+     are short systems comparisons on small inputs, with numerical differences and reference-model
+     limitations; they do not establish model quality or four-physical-node scaling.
+
+
+1   Introduction
+The data presented to a language model can change as training proceeds. A data policy may
+increase the share of a useful domain, reduce the influence of another, or assign different weights to
+their losses. DataFlex provides a common training interface for these policies [1]. Its abstractions
+make algorithms easier to compare, but a policy update also creates a systems boundary: training
+feedback must become a new policy, and the input pipeline must apply that policy without changing
+the intended sample order.
+    This report asks where those boundaries spend time and which work can be removed while
+preserving the chosen protocol. The study focuses on a fixed mixture baseline, DoReMi [2], and
+Online Data Mixing (ODM) [3]. We first reconstruct DataFlex’s original mixture-training flow,
+then connect profiler observations to two implemented optimizations and controlled measurements.
+Every training result is a short speed test. The longer training and quality evaluation associated
+with learning a useful data mixture are outside this study.
+
+
+
+
+                                                     1
+2   How DataFlex executes a data policy
+DataFlex extends the LlamaFactory training workflow with registered data-policy components. A
+selector chooses examples, a mixer controls domain sampling, and a weighter changes contributions
+to the training loss. This study uses the mixture path. Figure 1 shows the original path before
+worker reuse and proxy-loss reuse.
+
+                 Configuration selects a Trainer and registered mixer. The CLI
+                  starts one training process per GPU through torchrun; each
+                   process enters the patched LlamaFactory training workflow.
+
+                                                      DataLoader                 Training step
+ Tokenized sources       Mixture manager
+                                                     collation and            forward, gradients,
+   D1 , . . . , D K      p → index plan
+                                                     rank sharding             optimizer update
+                                                                                                         no:
+                                                                                        batch / loss   continue
+
+                          Next data stage            Mixer update       yes   Before next step:
+                          with updated p            from last batch             update due?
+
+          Baseline keeps p fixed and skips the feedback path. ODM updates sampling
+          p. DoReMi Stage 2 updates loss weights α while retaining uniform sampling.
+
+
+Figure 1: DataFlex mixture-training flow before the optimizations studied here. Solid arrows show
+training; dashed arrows show a dynamic update between optimizer steps. Each update creates a
+new loader, so its worker pool does not survive across updates merely because persistent workers
+are enabled. Worker reuse changes this lifecycle in the optimized implementation. The original
+default DoReMi loss path skipped domain weighting; the correctness repair is described in the text.
+
+
+Initialization and distributed execution. The configuration chooses a specialized Trainer and
+a mixer. At process startup, DataFlex replaces LlamaFactory’s Trainer references with the chosen
+implementation, so the ordinary training workflow constructs the DataFlex Trainer. A distributed
+launcher starts one training process per GPU. Each process owns its model replica, optimizer state,
+and input iterator; distributed data parallelism synchronizes trainable gradients. A mixture update
+changes the input source of this ongoing training loop. It does not create a fresh Trainer or reset
+the optimizer and learning-rate schedule.
+
+A finite sampling plan over immutable domains. The mixture manager holds pretokenized
+domain datasets D1 , . . . , DK . For a window of U optimizer steps and global batch B, it creates a
+plan of BU source keys, each identifying a domain and a row within that domain. The original
+implementation assigns per-domain counts from the current probability vector p, rounds the first
+K −1 counts down, and assigns the remainder to the final domain. It samples rows with replacement
+and shuffles the resulting keys. Short windows can therefore deviate from the configured proportions.
+The new dataset is an index view over existing sources; rebuilding this view does not retokenize or
+copy the full corpus. Workers read this finite snapshot; they do not consult a new probability vector
+on every item access. A DataLoader then handles sampling order, collation, worker processes, and
+distributed sharding. Domain identifiers remain attached to batches for feedback and loss weighting.
+
+
+
+
+                                                     2
+The update boundary. The Trainer first consumes an initial warmup plan. At configured
+boundaries before the next optimizer step, the original dynamic path synchronizes ranks, asks the
+mixer for a policy decision using the latest batch feedback, constructs the next plan, and opens a
+new DataLoader and iterator. The model then resumes training. Even if each DataLoader enables
+persistent workers, constructing a different loader at every boundary loses the previous loader’s
+worker pool. Worker startup and prefetch refill can therefore recur throughout training.
+
+The three paths differ at this boundary. The baseline builds one static plan and keeps its
+mixture fixed. ODM updates the sampling probabilities p from training feedback. In DataFlex’s
+DoReMi Stage 2, sampling is configured uniformly over domains: the learned vector α weights the
+proxy’s training loss. Treating α as a replacement for Stage-2 sampling probabilities would describe
+a different procedure.
+
+
+3     DoReMi and ODM
+Both algorithms use domain-level feedback, but their training structures and costs differ. Figure 2
+contrasts DoReMi’s three stages with ODM’s single online training run.
+
+             Stage 1: reference               Stage 2: proxy         ᾱ      Stage 3: final model
+              Train reference              Train proxy; evaluate              Train from scratch
+            with chosen mixture              frozen reference                    with fixed ᾱ
+
+
+                              Same batch: proxy loss and frozen reference loss
+                                      λi = meani [(ℓθ − ℓref )+ ]
+                                 Update α; weight the proxy training loss
+
+                          Reference: forward only. Proxy: forward and backward.
+                              Stage 2 samples uniformly; α weights the loss.
+
+           ODM: one training run             Latest batch loss                   Exp3-style update
+             Sample with pt ;              importance correction                  with exploration
+              update model                   and reward EMA                          gives pt+1
+
+
+                            The feedback changes future sampling. ODM has no
+                             reference model and no separate final-model stage.
+
+
+Figure 2: Algorithm-level workflows. DoReMi learns a reusable mixture through a proxy/reference
+stage; ODM changes its mixture during the target model’s training. The reference mixture is
+uniform in this study. DataFlex’s original boundary scoring and the same-step experiments differ
+in when proxy parameters are evaluated; same-step ordering follows DoReMi Algorithm 1.
+
+
+3.1    DoReMi: learn a mixture through a proxy
+DoReMi separates learning the data mixture from training the final model:
+
+    1. Train a reference model with an explicitly chosen mixture, then freeze it. The intended
+       seven-domain setup uses a uniform reference mixture.
+
+
+
+                                                     3
+  2. Train a proxy while comparing its token losses with those of the frozen reference. Update
+     domain weights from the excess losses and use those weights in the proxy’s objective.
+  3. Average the learned weights and train a fresh final model with that fixed sampling mixture.
+     Neither temporary model is needed in this stage.
+   For domain i, the implementation’s score is the mean positive token-level excess loss over valid
+next-token targets:
+                      P      P
+                        x∈Bi   j∈V (x) [ℓθ,j (x) − ℓref,j (x)]+
+                 λi =           P                               , [z]+ = max(z, 0).
+                                   x∈Bi |V (x)|
+
+Here Bi is the batch subset from domain i, and V (x) excludes masked targets. An exponentiated
+update emphasizes domains on which the proxy still lags behind the reference:
+                                                                α′    ϵ
+                        αi′ = αi exp(ηλi ),    αinew = (1 − ϵ) P i ′ + .
+                                                                k αk  K
+The reference performs forward evaluation only; the proxy receives gradients and optimizer updates.
+They participate in the same stage but need not run as two concurrent training jobs. In an unbiased
+domain objective, samples drawn with domain probability qi receive weight αi /qi in the proxy loss.
+The averaged ᾱ becomes the fixed mixture for Stage 3.
+
+Scoring timing matters. The original DataFlex boundary protocol scores the preceding batch
+using proxy parameters after that batch’s optimizer update. Its update adds one proxy scoring
+forward and one reference forward. In contrast, Algorithm 1 of the original DoReMi paper scores
+the incoming batch with θt−1 , updates the domain weights to αt , and then updates the proxy
+for L(θt−1 , αt ) [2]. Our same-step path follows this order: score before backward and apply the
+new weights to the current batch. Detached token losses supply the domain-weight update; their
+gradient-bearing versions remain available for the weighted backward pass. A second proxy forward
+is therefore not required by the algorithm. The positive clipping is used for the domain score; the
+proxy objective uses unclipped excess loss, whose frozen-reference term has zero proxy gradient.
+Comparing boundary timing directly with same-step timing would confound a systems change with
+changed update semantics. All three controlled DoReMi variants therefore hold same-step timing
+fixed.
+
+3.2   ODM: update the current model’s sampling mixture
+ODM trains one model throughout. A domain is selected according to pt , training produces feed-
+back, and a bandit-style update changes future domain sampling. There is no reference model or
+separate final-model stage. The DataFlex implementation uses a loss-derived, importance-corrected
+reward and an exponential moving average. For an observed domain i,
+                                                                             bi,t )
+            R       bi,t−1 + (1 − a) cLi,t ,
+            bi,t = aR                           pi,t = (1 − Kϵt ) P
+                                                                   exp(ϵt−1 R
+                                                                                      + ϵt .
+                                    pi,t−1                                     b
+                                                                    j exp(ϵt−1 Rj,t )
+
+The exploration floor keeps every domain eligible for future sampling. Here a smooths rewards
+and c scales them. Unobserved domain rewards retain their previous values. The evaluated im-
+plementation uses the last batch at an update boundary, rather than accumulating feedback over
+the entire interval. Its practical choices should be distinguished from a claim to reproduce every
+hyperparameter of the original ODM paper.
+
+                                                 4
+4     Profiling the update boundary
+We collected a separate PyTorch trace for DataFlex’s boundary-scoring DoReMi path with loader
+reconstruction. It records rank zero for four optimizer steps on the small two-domain input, in-
+cluding update step 15. Throughput tests exclude profiling overhead. Table 1 reports CPU range
+durations from this trace; GPU ranges with the same names are excluded.
+
+Table 1: The profiled update step is longer than adjacent steps. Scoring ranges are nested inside
+the mixture update and must not be added to its total. Loader construction alone misses the
+subsequent first-batch wait.
+                           CPU scope                         Duration (ms)
+                           Optimizer step 14                       246.369
+                           Optimizer step 15, with update          478.480
+                           Optimizer step 16                       205.327
+                           Optimizer step 17                       199.021
+                           Mixture update at step 15               146.481
+                             Proxy scoring forward, nested          44.672
+                             Reference forward, nested              32.702
+                           Open new loader                           3.724
+                           First-batch wait after update            93.597
+
+
+
+Two different sources of boundary cost. The separate proxy and reference forwards are
+directly visible in the 146.481 ms mixture-update range. Input switching also extends the step:
+opening the new loader takes only 3.724 ms, but the subsequent batch wait is 93.597 ms, compared
+with 2.021 and 4.375 ms on later steps. This motivates preserving workers and their input machinery.
+Worker lifecycle and prefetch refill are plausible contributors; a tiny, likely cached input cannot
+identify CPFS bandwidth as the cause of that wait.
+
+Communication and recomputation remain relevant. The 1,133.737 ms trace contains 148
+NCCL AllReduce kernel calls, totaling 568.475 ms of summed kernel duration. All kernels sum to
+884.606 ms, while their interval union is 755.011 ms over a 1,133.623 ms kernel span (66.602%).
+That activity includes NCCL polling and is not arithmetic utilization. There are also 41 host
+stream-synchronization calls totaling 166.263 ms. These overlapping durations cannot be added
+into a wall-time decomposition. The trace contains 96 activation-checkpoint backward calls across
+four steps, consistent with checkpointing the model’s 24 transformer blocks. Rank-zero evidence
+alone cannot establish rank imbalance or a network-bandwidth limit.
+
+
+5     Systems improvements and their correctness conditions
+5.1   Preserve workers while replacing the sampling plan
+The redundant work is recreating worker processes and input state whenever the mixer changes
+a finite plan. The optimization keeps immutable domain sources and one DataLoader alive. The
+main process maps the usual sampler’s order into explicit (domain, row) keys and sends those keys
+to workers. Updating a plan therefore does not depend on mutating a worker’s private dataset
+
+
+                                                  5
+copy. A new finite iterator resets the boundary and drains or discards prefetched work from the
+preceding plan.
+    Preserving worker lifetime is useful only if sampling semantics survive. The implementation
+retains the seedable sampler protocol and distributed sharding, handles changes in plan length, and
+falls back to the ordinary loader when its random-generator synchronization cannot be preserved.
+This design applies to windowed online sampling across model and cluster sizes; its speed benefit
+depends on the balance of update frequency, input cost, and model computation. The ODM A/B
+test changes loader lifetime while holding its policy-update protocol fixed. DoReMi uses the same
+input path and also benefits from worker reuse: its fixed configured-uniform sampling does not
+require a new worker pool when loss weights change. We retain fresh finite plans to preserve
+DataFlex’s sample-order protocol, rather than repeating the initial plan indefinitely.
+
+5.2   Reuse the proxy’s existing token losses
+The proxy’s training forward already produces the token predictions needed for excess-loss scoring.
+Under same-step timing, these losses correspond to the same batch and parameter state as a
+separate proxy scoring pass. The optimization passes detached token losses to the mixer, retaining
+their gradient-bearing version for the proxy’s weighted backward pass. The frozen reference still
+performs its forward evaluation.
+    This optimization cannot reuse the preceding training forward for the original post-update
+boundary score: those parameters differ. Training and evaluation modes can also differ when
+dropout or batch normalization is present. The implementation checks these known cases and
+recomputes when needed; custom mode-dependent layers still require explicit validation. Qwen’s
+zero-dropout configuration permits the controlled comparison here. All controlled DoReMi variants
+use same-step timing, the same update frequency, initialization, reference checkpoint, and sampling
+protocol.
+
+5.3   Correct feedback before comparing speed
+The original ODM path can maintain a separate policy on each rank. We reduce per-domain loss
+sums and observation counts before applying its deterministic update, so all ranks use the same
+policy. DoReMi similarly reduces excess-loss sums and valid-token counts. This is a distributed
+correctness repair, not an equivalent speedup against rank-local policies; all compared variants
+include the correction. The present ODM feedback assumes one domain per local batch. Larger
+mixed-domain local batches need per-domain attribution.
+    The original DoReMi loss path also skipped domain reweighting when label smoothing was
+absent. We repaired this before measurement. A remaining normalization difference is held fixed
+across the DoReMi comparison: with uniform domain sampling, the implementation weights by
+αi rather than Kαi . Its expected loss is therefore scaled by 1/K relative to the paper-normalized
+domain objective. Optimizer epsilon and clipping can respond to that scale, so these experiments
+validate this implementation rather than full paper-algorithm equivalence.
+
+
+6     Experimental method
+Table 2 summarizes the configuration needed to interpret the results. Four worker pods each
+use four GPUs; they were placed on two physical hosts, two pods per host. NCCL collectives
+use RDMA/RoCE. The results therefore exercise 16-GPU distributed execution, without testing
+four-physical-node scaling.
+
+
+                                                6
+Table 2: Common performance-test configuration. The two input workloads serve different purposes
+and are analyzed separately.
+ Model                       Qwen2.5-0.5B, approximately 494M parameters, random initialization
+ Workloads                   Seven-domain short SlimPajama export; separate two-domain demo input
+                             for A/B and profiling
+ Sequence length             2,048 tokens
+ Hardware                    16 H200 GPUs; four worker pods on two physical hosts
+ Training compute            DDP; BF16 mixed precision with TF32; activation checkpointing enabled
+ Frozen reference            FP32 parameter storage; operator precision depends on scoring context
+ Budget and timing           100 optimizer steps per measurement; three repetitions per controlled
+                             DoReMi variant; complete interval and post-startup window
+
+
+    Each GPU processes one sequence per microbatch with gradient accumulation of one, yielding
+a global batch of 16 sequences. All variants use full-parameter causal language modeling, learning
+rate 5 × 10−5 , a cosine schedule, 5% learning-rate warmup, seed 42, and four DataLoader workers
+per rank. The runtime uses PyTorch 2.7.0, Transformers 5.6.0, and Accelerate 1.11.0. Pretokenized
+inputs are prepared once and read from shared storage during training. Data preparation, reference
+training, and model checkpoint writing are outside the reported training interval; DoReMi’s lazy
+reference loading and initial training warmup are inside it. Nominal tokens/s is the trainer’s
+samples/s multiplied by 2,048. It counts processed input slots, including repeated samples, rather
+than unique corpus tokens or valid next-token targets. For the repeated DoReMi comparison,
+throughput is computed as 1,600 samples divided by the full-precision runtime before rounding or
+taking ratios.
+
+6.1   A small seven-domain workload
+The seven-domain input is a fixed export from the public iankur/SlimPajama-100M subset [4]. It
+takes the first whole documents in each domain until at least 65,536 tokenizer tokens, including the
+pretraining end-of-document token, have been selected. This yields 381 documents. Packing with
+one preprocessing worker, batch size 1000, and cutoff 2,048 produces 244 sequences, 499,712 input
+tokens, and 499,468 valid next-token targets. The cloud-prepared domain sizes match Table 3.
+
+Table 3: The short seven-domain input. Baseline proportions describe this approximately balanced
+export, not the original SlimPajama corpus.
+                  Domain           Sequences   Packed tokens   Baseline proportion
+                  Common Crawl            32          65,536            13.1148%
+                  C4                      32          65,536            13.1148%
+                  StackExchange           33          67,584            13.5246%
+                  Wikipedia               32          65,536            13.1148%
+                  GitHub                  33          67,584            13.5246%
+                  ArXiv                   37          75,776            15.1639%
+                  Book                    45          92,160            18.4426%
+                  Total                  244         499,712                100%
+
+   The baseline fixes the exported packed-token proportions. ODM starts uniformly, uses reward
+smoothing a = 0.9, reward scale c = 1, mixer warmup 2, and minimum exploration 0.03. Ten
+
+                                                 7
+planning boundaries, at steps 5, 15, . . ., 95, all perform feedback updates. DoReMi configures
+uniform sampling and uses boundary scoring with the same 10-step interval, η = 0.5, ϵ = 0.01, and
+no proxy-loss reuse. This short systems run reuses a 100-step reference trained on the separate two-
+domain demo input. It does not execute a matched seven-domain reference stage or train a final
+Stage-3 model. The unmodified quota rounding turns a configured-uniform 160-sample window
+into 22 samples from each of the first six domains and 28 from the final domain. The two-domain
+A/B plan sizes are divisible by two and avoid this discrepancy.
+
+6.2   Controlled optimization comparisons
+The controlled comparisons use the same two-domain input (Wikipedia demo and C4 demo). The
+ODM control–treatment pair runs sequentially on one allocation and changes only loader reuse.
+It uses a 10-step planning interval, mixer warmup 5, and minimum exploration 0.05. The first
+boundary returns during warmup, leaving nine global feedback updates at steps 15 through 95.
+DoReMi uses configurations A (neither reuse mechanism), B (worker reuse alone), and C (worker
+plus proxy-loss reuse). On a separate allocation, three rounds execute in orders A–B–C, B–C–
+A, and C–A–B. Each configuration appears once in each position, although predecessor effects
+are not fully balanced. Each measurement starts a fresh proxy with the same initialization and
+frozen reference checkpoint, uses same-step scoring at every step after warmup, and performs 95
+weight updates. This initial experiment is a high-frequency input-replacement stress test. The first
+column is a same-step recomputation control, not the unmodified boundary-scoring implementation.
+The different update frequencies preclude using the ODM and DoReMi comparisons as a direct
+algorithm-to-algorithm overhead comparison.
+
+Independent input-plan lifetimes. Algorithm 1 of the DoReMi paper samples from a fixed
+uniform domain distribution while updating loss weights on every training step [2]. It does not
+require input-pipeline reconstruction when those weights change. The paper’s main experiments use
+280M-parameter proxy/reference models, a global batch of 512, maximum sequence length 1,024,
+weight-update step size η = 1, and smoothing c = 10−3 . Our controlled DoReMi comparisons
+retain η = 0.5 and smoothing 0.01. We retain this report’s 494M model, global batch of 16, and
+length 2,048 for controlled systems comparisons; the follow-up follows the paper’s update/sampling
+separation rather than reproducing its model, optimizer, data, or compute budget.
+    The follow-up keeps same-step excess-loss scoring and alpha updates on every optimizer step,
+starting at the first step with no policy warmup. The input plan instead lasts 10 steps, 50 steps, or
+the complete 100-step run. These produce 10, 2, and 1 plans respectively, including initialization.
+The 10- and 50-step lifetimes are systems sensitivity points selected for this study, not hyperpa-
+rameters prescribed by the paper. The complete-run case most directly tests the consequence of a
+fixed-uniform Stage-2 distribution: there is no inter-step loader replacement to optimize. For this
+bounded test, one complete-run finite plan contains only 1,600 keys. A long production run can
+instead use a lazy uniform sampler or refillable key buffer with the same long-lived loader, avoiding
+a job-sized index table.
+    Each lifetime compares A, B, and C three times on one allocation. The plan order rotates
+10–50–complete, 50–complete–10, and complete–10–50 across rounds; the variant order rotates A–
+B–C, B–C–A, and C–A–B. Within a given lifetime, the compared variants use the same input-plan
+construction and random seed. Across lifetimes, finite-plan allocation and sample order can differ,
+so their loss trajectories are not expected to match. Our finite plans retain DataFlex’s quota
+allocation, rather than reproducing independent categorical domain draws from the paper.
+
+
+
+                                                 8
+    Alongside total Trainer runtime, a separate wall-clock measurement excludes the first 20 op-
+timizer steps and covers the remaining 80. CUDA synchronization and a rank barrier precede
+the start; CUDA synchronization ends the window, and a maximum reduction selects the slowest
+rank duration. Intermediate steps have no timing synchronizations. The interval includes data
+waits, any plan replacement, reference/proxy scoring, backward, optimizer work, and inter-step
+logging. Samples/s is 80 × 16 divided by that duration. This endpoint protocol reduces sensitivity
+to lazy reference loading and startup, but a short post-startup window does not establish long-run
+stationarity.
+    Reference parameters are stored in FP32. Same-step scoring runs within the Trainer loss au-
+tocast context, whereas original boundary planning runs outside that context without explicit au-
+tocast. Storage dtype alone does not specify every operator’s execution precision. This is another
+reason to compare reuse against recomputation within the same scoring protocol.
+
+
+7     Results
+7.1   Three training paths on seven domains
+All three seven-domain variants complete 100 steps on the same allocation. Table 4 reports their
+complete training intervals. The baseline has no online feedback work; ODM and boundary-scoring
+DoReMi include their respective updates. These are measured execution paths, rather than a
+decomposition of pure sampling overhead: the methods use different mixture policies, and DoReMi
+adds reference scoring and loading.
+
+Table 4: Completed seven-domain speed tests. The baseline reaches 163,793 nominal tokens/s;
+online policy and scoring work increase the training interval. This table does not measure the reuse
+optimizations or model quality.
+         Training path                Runtime (s)       Samples/s   Nominal tokens/s   Updates
+         Fixed-mixture baseline           20.0058          79.977            163,793         0
+         ODM, global feedback             22.6804          70.545            144,476        10
+         DoReMi, boundary scoring         26.9984          59.263            121,371        10
+
+
+
+7.2   Throughput after removing repeated work
+The two-domain comparisons separate worker lifetime from proxy-loss reuse. Table 5 shows that
+keeping workers alive increases ODM throughput from 73.234 to 77.503 samples/s (5.83%).
+
+Table 5: Controlled two-domain ODM measurements. Worker reuse improves throughput by 5.83%
+in one sequential control-first pair.
+                Variant               Runtime (s)       Samples/s   Training loss   Gain
+                ODM, rebuild loader       21.8479          73.234       9.237595        –
+                ODM, reuse loader         20.6444          77.503       9.237563    5.83%
+
+
+
+DoReMi with longer-lived input plans. Table 6 separates the every-step loss-weight update
+from the lifetime of a uniform input plan. Worker reuse raises median post-startup throughput
+
+                                                    9
+by 7.92% with 10-step plans and 0.55% with 50-step plans. The 80-step timed intervals contain
+eight, one, and zero plan replacements for 10-step, 50-step, and complete-run plans respectively.
+The complete-run case already has a long-lived input pipeline, and its −0.15% B/A difference
+comes with overlapping repetition ranges. It provides no evidence of a worker-lifecycle saving after
+startup. In this case, proxy-loss reuse adds 5.31% over B, with a combined 5.14% gain over A. All
+27 measurements perform 100 weight updates; proxy reuse counts are zero for A/B and 100 for C.
+Plan counts are 10, 2, and 1 as configured.
+
+Table 6: DoReMi input-plan lifetime sensitivity with every-step alpha updates. A is neither reuse, B
+is loader/worker reuse, and C adds proxy-loss reuse. Runtime covers all 100 steps; throughput covers
+steps 21–100 using the maximum rank wall duration. Each cell summarizes three rotating-order
+measurements. Ranges are minimum–maximum; gains are ratios of variant median throughputs.
+A complete-run plan has no inter-step replacement.
+         Metric                              A: Neither   B: Loader only   C: Loader + proxy
+         10-step plans
+         Median full runtime (s)                30.2335          27.6939              25.4133
+         Median post-startup samples/s           56.534           61.010               67.492
+         Samples/s range                  55.149–56.995    60.619–61.584        65.780–67.539
+         Throughput gain vs A                         –           7.92%               19.38%
+         Gain vs preceding column                     –           7.92%               10.62%
+         50-step plans
+         Median full runtime (s)                26.9766          26.8914              25.2402
+         Median post-startup samples/s           62.989           63.334               67.915
+         Samples/s range                  62.291–63.236    62.169–63.808        53.929–68.637
+         Throughput gain vs A                         –           0.55%                7.82%
+         Gain vs preceding column                     –           0.55%                7.23%
+         One plan for the complete run
+         Median full runtime (s)                26.8282          27.1802              25.7797
+         Median post-startup samples/s           63.182           63.085               66.432
+         Samples/s range                  62.331–64.885    62.521–63.710        66.402–68.874
+         Throughput gain vs A                         –          −0.15%                5.14%
+         Gain vs preceding column                     –          −0.15%                5.31%
+
+
+     The 50-step C column includes one post-startup slowdown: 53.929 samples/s, compared with
+67.915 and 68.637 in its other repetitions. The slowdown remains after excluding the first 20 steps;
+the available measurements do not identify its cause. These three-run ranges describe variation
+without establishing a fixed speedup or statistical significance. Larger plan lifetimes amortize worker
+lifecycle work, while an unchanged uniform distribution permits avoiding inter-step replacement
+entirely. The 10- and 50-step settings are sensitivity points, and the complete-run lifecycle follows
+the paper’s fixed-uniform Stage-2 sampling rationale. Across-lifetime loss differences reflect different
+sample plans and are not quality comparisons.
+
+High-frequency DoReMi stress test. Table 7 reports the median and range of three measure-
+ments per DoReMi configuration on one allocation. Worker reuse raises median throughput from
+32.097 to 49.871 samples/s (55.38%). Adding proxy-loss reuse raises it to 52.853 samples/s, an addi-
+tional 5.98% based on the variant medians. The combined gain is 64.66% over the no-reuse control,
+
+                                                  10
+calculated directly from the first and last columns. This is a 39.27% reduction in median runtime;
+throughput increase and runtime reduction have different denominators. Incremental throughput
+gains multiply rather than add: (1 + gloader )(1 + gproxy|loader ) − 1. The proxy-loss reuse counters are
+zero, zero, and 95 in each round, matching the intended configuration and 95 scoring updates per
+measurement.
+
+Table 7: High-frequency DoReMi stress test on the two-domain input. Each column has three 100-
+step measurements with same-step scoring and a one-step update interval. Ranges are minimum–
+maximum. Gains are ratios of variant median throughputs, computed from full-precision runtimes;
+they are not medians of within-round paired gains.
+                                                                                     Loader +
+         Metric                                  Neither reuse     Loader only       proxy loss
+         Loader/worker reuse                               Off             On              On
+         Proxy-loss reuse                                  Off             Off             On
+         Median runtime (s)                            49.8486         32.0827         30.2728
+         Runtime range (s)                         48.77–50.95     32.05–32.97     29.53–30.65
+         Median samples/s                               32.097          49.871          52.853
+         Samples/s range                         31.403–32.806   48.525–49.918   52.204–54.183
+         Median training loss                         4.621126        4.621124        4.621129
+         Throughput gain vs first column                     –          55.38%          64.66%
+         Throughput gain vs preceding column                 –          55.38%           5.98%
+         Runtime reduction vs first column                   –          35.64%          39.27%
+
+
+    These are within-method observations, separate from the seven-domain table and from
+boundary-scoring timing. The frequent DoReMi planning boundaries make worker lifecycle costs
+especially visible; the ODM comparison uses a different update interval. Within-round paired
+proxy gains are 4.68%, 5.88%, and 11.66%, with a median of 5.88%. Paired total gains range
+from 64.66% to 66.24% (median 65.16%). These paired summaries differ from the table’s ratios of
+variant medians. Middle-configuration variation cancels from the direct A-to-C comparison. Three
+measurements describe this allocation’s variation, without establishing a fixed speedup.
+
+Sensitivity to startup. Two earlier DoReMi comparisons observed proxy-reuse gains of 14.85%
+and 2.30% with matching scoring code, configuration, and runtime package versions. Coarse
+progress logs place roughly three seconds of the first comparison’s 4.40-second gap before step
+ten; the second includes a transient slowdown in the reuse run. The first scoring update includes
+reference initialization. Integer-second logs cannot separate loading, CUDA initialization, commu-
+nication, and scheduling, or replace high-resolution step measurements. This sensitivity motivates
+rotating-order repetitions; neither earlier percentage establishes a stable effect size.
+
+Numerical checks. ODM’s absolute training-loss difference is 3.2196 × 10−5 and its maximum
+policy-weight difference is 9.3410 × 10−5 . In the plan-lifetime follow-up, comparing runs within the
+same lifetime gives maximum absolute differences of 2.8954 × 10−5 in training loss, 2.6502 × 10−4
+in policy weights, 9.7919 × 10−4 in excess scores, and 8.7438 × 10−5 in average weights. Across
+all pairwise comparisons of the nine initial DoReMi stress measurements, the largest training-loss
+difference is 1.1635 × 10−5 , maximum policy-weight difference 1.2416 × 10−4 , maximum excess-score
+difference 4.8704 × 10−4 , and maximum averaged-weight difference 4.5330 × 10−5 . These values
+
+
+                                                   11
+establish numerical closeness, not bitwise equivalence. CPU checks cover loss reuse, synchronized
+feedback, profiling, independent plan schedules, endpoint timing, and loader behavior. A separate
+two-rank test with workers verifies sample order and distributed coverage after the sampling-plan
+length changes. Training losses across ODM and DoReMi have different scales and should not be
+used to compare model quality.
+
+
+8   What these measurements establish
+The experiments show that policy boundaries can contain removable systems work: worker lifetime
+can be separated from sampling-plan lifetime, and proxy scoring can reuse an existing forward when
+batch, parameter state, and mode semantics align. Neither mechanism depends on a particular GPU
+count. Their measured benefit, however, is limited to the workloads and update schedules tested
+here. The longer-lived DoReMi plans reduce the measured worker-reuse opportunity from 7.92%
+at ten steps to 0.55% at fifty steps; a complete-run plan has no inter-step worker reconstruction.
+Under that lifecycle, the measured combined throughput gain is 5.14%, coming from proxy-loss
+reuse with a small B/A fluctuation.
+    ODM has one pair; each DoReMi study uses three position-balanced rounds on one allocation.
+Cache state, warmup, reference loading, and run-to-run variation remain relevant. The ranges are
+descriptive, without confidence intervals or significance claims. The missing fourth, proxy-only
+configuration prevents estimating interaction. The initial one-step plan lifetime makes worker costs
+especially frequent; the follow-up separates that lifetime from per-step alpha updates. The small
+seven-domain export is repeatedly sampled: each run processes 3,276,800 nominal input tokens,
+testing update overhead rather than full-corpus bandwidth. The short two-domain reference and
+objective scaling limit comparison with the original DoReMi recipe. No model-quality, four-host-
+scaling, DeepSpeed, or FSDP result is established.
+    Further systems work can examine reference-scoring precision, the cost of activation recomputa-
+tion, communication, and host synchronization using multi-rank profiles. Lowering policy-feedback
+frequency is a separate algorithmic ablation because it changes the learned policy trajectory. In
+fixed-uniform DoReMi Stage 2, changing the input-plan lifetime can instead leave the every-step
+weight-update schedule intact. A persistent streaming sampler is the natural lifecycle for that fixed
+distribution.
+
+
+References
+[1] H. Liang et al. DataFlex: A Unified Framework for Data-Centric Dynamic Training of Large Language
+    Models. arXiv:2603.26164, 2026.
+
+[2] S. M. Xie et al. DoReMi:     Optimizing Data Mixtures Speeds Up Language Model Pretraining.
+    arXiv:2305.10429, 2023.
+
+[3] A. Albalak, L. Pan, C. Raffel, and W. Y. Wang. Eﬀicient Online Data Mixing For Language Model
+    Pre-Training. arXiv:2312.02406, 2023.
+
+[4] iankur/SlimPajama-100M. Public dataset subset, Hugging Face Datasets.
+
+
+
+
+                                                 12
+

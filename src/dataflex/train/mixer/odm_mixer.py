@@ -9,7 +9,7 @@ import os
 @register_mixer("odm")
 class ODMMixer(Mixer):
     def __init__(self, mixture_manager, alpha=0.90, warmup_steps=2000, output_dir=None, 
-                 accelerator=None, initial_proportions=None, **kwargs):
+                 accelerator=None, initial_proportions=None, sync_policy=True, **kwargs):
         """
         Initialize Online Data Mixing (ODM) Mixer based on Multi-Armed Bandits (Exp3).
         
@@ -25,12 +25,17 @@ class ODMMixer(Mixer):
             initial_proportions: Initial domain proportions. If None, uses uniform distribution.
             reward_scale: Scale factor for loss values to amplify signal
             min_exploration_rate: Minimum exploration rate to maintain algorithm sensitivity
+            sync_policy: Average per-domain feedback across ranks before the
+                EMA/policy update. False preserves legacy rank-local policies.
         """
         super().__init__(mixture_manager)
         self.alpha = float(alpha)
         self.warmup_steps = int(warmup_steps)
         self.output_dir = output_dir
         self.accelerator = accelerator
+        self.sync_policy = bool(sync_policy)
+        self.feedback_sync_mode = "global_last_batch_mean" if self.sync_policy else "local_last_batch"
+        self.policy_sync_count = 0
         
         # Reward scaling to amplify loss signal for better differentiation
         self.reward_scale = float(kwargs.get('reward_scale', 15.0))
@@ -72,10 +77,13 @@ class ODMMixer(Mixer):
         
         # Track previous batch info for reward computation
         self.prev_batch_info = None
+        self.last_feedback_counts = np.zeros(self.k, dtype=np.float64)
+        self.last_feedback_loss_means = np.zeros(self.k, dtype=np.float64)
         
         logger.info(f"[ODMMixer] Initialized: K={self.k}, alpha={self.alpha}, warmup={self.warmup_steps}")
         logger.info(f"[ODMMixer] Scaling: reward_scale={self.reward_scale}, min_eps={self.min_exploration_rate}")
         logger.info(f"[ODMMixer] Domain names: {self.mixture_manager.names}")
+        logger.info(f"[ODMMixer] Feedback: {self.feedback_sync_mode}")
     
     def _compute_exploration_rate(self, t):
         """
@@ -172,6 +180,45 @@ class ODMMixer(Mixer):
         else:
             logger.warning(f"[ODMMixer] Invalid new_estimate for domain {domain_id}, keeping old value")
     
+    def _last_batch_domain_feedback(self):
+        """Return global domain means from each rank's most recent feedback.
+
+        This deliberately keeps the existing *last batch* protocol: calling
+        update_batch_info overwrites the previous sample; it does not accumulate
+        a whole interval.  A rank with no valid feedback still joins the same
+        collective, preventing missing/invalid local data from deadlocking peers.
+        """
+        distributed = torch.distributed.is_available() and torch.distributed.is_initialized()
+        synchronize = self.sync_policy and distributed
+        device = torch.device("cpu")
+        if synchronize and torch.distributed.get_backend() == "nccl":
+            device = torch.device("cuda", torch.cuda.current_device())
+
+        # One tiny 2*K collective: loss sums and observed-batch counts.
+        packed = torch.zeros((2, self.k), dtype=torch.float64, device=device)
+        if self.prev_batch_info is not None:
+            loss = self.prev_batch_info.get("loss")
+            domain_id = self.prev_batch_info.get("domain_id")
+            if loss is not None and domain_id is not None:
+                domain_id = int(domain_id)
+                if np.isfinite(loss) and 0 <= domain_id < self.k:
+                    packed[0, domain_id] = float(loss)
+                    packed[1, domain_id] = 1.0
+
+        if synchronize:
+            torch.distributed.all_reduce(packed, op=torch.distributed.ReduceOp.SUM)
+            self.policy_sync_count += 1
+        self.feedback_sync_mode = (
+            "global_last_batch_mean" if synchronize else
+            "single_process_last_batch" if self.sync_policy else "local_last_batch"
+        )
+        loss_sums, counts = packed.cpu().numpy()
+        observed = counts > 0
+        means = np.divide(loss_sums, counts, out=np.zeros_like(loss_sums), where=observed)
+        self.last_feedback_counts = counts.copy()
+        self.last_feedback_loss_means = means.copy()
+        return means, observed
+
     def mix(self, model, step_id: int, **kwargs) -> np.ndarray:
         """
         Compute new domain weights using ODM algorithm.
@@ -193,17 +240,16 @@ class ODMMixer(Mixer):
         
         logger.info(f"[ODMMixer] Step {step_id}: Updating domain weights with ODM")
         
-        # Update reward from previous training batch
-        if self.prev_batch_info is not None:
-            prev_loss = self.prev_batch_info.get('loss')
-            prev_domain_id = self.prev_batch_info.get('domain_id')
-            
-            if prev_loss is not None and prev_domain_id is not None:
-                # Update reward using moving average (ODM's key innovation)
-                self._update_reward_from_batch(prev_loss, prev_domain_id)
-                domain_name = self.mixture_manager.names[prev_domain_id]
-                logger.info(f"[ODMMixer] Updated reward for '{domain_name}': "
-                           f"loss={prev_loss:.4f}, R̂={self.estimated_rewards[prev_domain_id]:.4f}")
+        # Every rank observes the same global feedback vector, then applies the
+        # same deterministic EMA and policy update.  Domain means (rather than
+        # rank means) allow different ranks to have sampled different domains.
+        feedback_means, observed = self._last_batch_domain_feedback()
+        for domain_id in np.flatnonzero(observed):
+            self._update_reward_from_batch(feedback_means[domain_id], domain_id)
+            domain_name = self.mixture_manager.names[domain_id]
+            logger.info(f"[ODMMixer] Updated reward for '{domain_name}': "
+                        f"loss={feedback_means[domain_id]:.4f}, "
+                        f"R̂={self.estimated_rewards[domain_id]:.4f}")
         
         # Update policy using Exp3
         self._update_policy(step_id - self.warmup_steps)
@@ -244,6 +290,9 @@ class ODMMixer(Mixer):
     
     def save_weights_to_jsonl(self, output_dir, step_id):
         """Save domain weights to JSONL file (append mode, one line per update)."""
+        if torch.distributed.is_available() and torch.distributed.is_initialized():
+            if torch.distributed.get_rank() != 0:
+                return
         if self.accelerator is not None and not self.accelerator.is_main_process:
             return
         
@@ -265,6 +314,11 @@ class ODMMixer(Mixer):
                 "estimated_rewards": self.estimated_rewards.tolist(),
                 "exploration_rate": float(self.exploration_rate),
                 "alpha": self.alpha,
+                "sync_policy": self.sync_policy,
+                "feedback_sync_mode": self.feedback_sync_mode,
+                "policy_sync_count": self.policy_sync_count,
+                "feedback_counts": self.last_feedback_counts.tolist(),
+                "feedback_loss_means": self.last_feedback_loss_means.tolist(),
             }
             
             with open(weights_file, 'a') as f:

@@ -1,0 +1,1121 @@
+{
+  "schema_version": 1,
+  "purpose": "Read-only diagnostic comparison of the v15 and v18 complete-interval proxy-loss-reuse gains. This is not a replacement benchmark or a formal steady-state timing estimate.",
+  "extraction_method": {
+    "pod_filter": "Only rows whose pod name ends in master-0; that pod contains the rank-zero tqdm progress bar.",
+    "stage_delimiter": "A log row starting with [train] stage=doremi-step2; the final output path component identifies the variant.",
+    "progress_regex": "(\\d+)/100 \\[(\\d+):(\\d+)(?::(\\d+))?<[^,\\]]+,\\s*([\\d.]+)(it/s|s/it)\\]",
+    "duplicate_handling": "Keep the first matching progress record for each completed step within a stage; the terminal tqdm record replaces the smoothing rate with a total-interval average and is therefore not used to overwrite the first record.",
+    "elapsed_resolution": "The tqdm elapsed field is displayed in whole seconds; sub-second information is unavailable.",
+    "rate_semantics": "tqdm rate is an exponentially smoothed display estimate, rounded by tqdm; it is not the raw duration of that step.",
+    "ols_formula": "For each inclusive step interval, fit displayed cumulative elapsed seconds = intercept + slope * completed optimizer step by ordinary least squares.",
+    "complete_interval_gain": "Because all variants process the same 100 steps and 1600 sequences, control train_runtime / treatment train_runtime - 1 computes the full-interval throughput gain without relying on rounded samples/s."
+  },
+  "observations": [
+    {
+      "finding": "v15 has a large early-time difference",
+      "details": "At completed step 5 both variants display about 1 second elapsed. At step 6 recompute displays 5 seconds while reuse displays 2 seconds; at step 10 they display 6 and 3 seconds. This approximately 3-second early gap is a large portion of the final 4.3955-second runtime gap."
+    },
+    {
+      "finding": "The first adaptive scoring update includes lazy reference initialization",
+      "details": "Reference-loaded messages occur before the step-6 completion progress record. The logs do not isolate checkpoint I/O, model/device initialization, CUDA lazy initialization, collective waiting, and other components of that first-update delay."
+    },
+    {
+      "finding": "v18 early B/C times are closer, but C has a transient slowdown",
+      "details": "Both loader-only and loader-and-proxy display about 4 seconds at step 10. In loader-and-proxy the displayed smoothing rate changes from 3.37 it/s at step17 to 2.70 at18, 2.10 at19, 2.39 at20, and 2.15 at21, recovering afterward. At step30 its cumulative display is 11 seconds versus 10 seconds for loader-only."
+    },
+    {
+      "finding": "Late progress behavior is more similar across the two experiments than the full-interval percentages suggest",
+      "details": "Diagnostic 20-100 slope fits imply approximately 6.7% and 6.8% proxy-reuse throughput gains in v15 and v18, respectively. End-of-run smoothed rates are 3.42 to3.60 it/s for v15 and3.32 to3.50 it/s for v18. These are coarse display-based diagnostics, not formal measurements."
+    }
+  ],
+  "variants": [
+    {
+      "version": "v15",
+      "variant": "same-step-recompute",
+      "log_source": "reports/evidence/doremi-proxy-ab-v15-logs.json",
+      "metrics_source": "reports/profiles/doremi-boundary-v17/root-2/checkpoints/doremi/step2/same-step-recompute/train_results.json",
+      "complete_interval_metrics": {
+        "train_runtime": 34.0033,
+        "train_samples_per_second": 47.054,
+        "train_steps_per_second": 2.941,
+        "train_loss": 4.621121978759765
+      },
+      "progress_point_count": 100,
+      "selected_progress_points": [
+        {
+          "optimizer_step_completed": 1,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 0.970873786407767
+        },
+        {
+          "optimizer_step_completed": 2,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 1.85
+        },
+        {
+          "optimizer_step_completed": 3,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 2.64
+        },
+        {
+          "optimizer_step_completed": 4,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 3.32
+        },
+        {
+          "optimizer_step_completed": 5,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 3.85
+        },
+        {
+          "optimizer_step_completed": 6,
+          "elapsed_seconds_displayed": 5,
+          "tqdm_smoothed_steps_per_second_displayed": 0.6756756756756757
+        },
+        {
+          "optimizer_step_completed": 7,
+          "elapsed_seconds_displayed": 5,
+          "tqdm_smoothed_steps_per_second_displayed": 0.9174311926605504
+        },
+        {
+          "optimizer_step_completed": 8,
+          "elapsed_seconds_displayed": 6,
+          "tqdm_smoothed_steps_per_second_displayed": 1.13
+        },
+        {
+          "optimizer_step_completed": 9,
+          "elapsed_seconds_displayed": 6,
+          "tqdm_smoothed_steps_per_second_displayed": 1.43
+        },
+        {
+          "optimizer_step_completed": 10,
+          "elapsed_seconds_displayed": 6,
+          "tqdm_smoothed_steps_per_second_displayed": 1.72
+        },
+        {
+          "optimizer_step_completed": 14,
+          "elapsed_seconds_displayed": 8,
+          "tqdm_smoothed_steps_per_second_displayed": 2.79
+        },
+        {
+          "optimizer_step_completed": 15,
+          "elapsed_seconds_displayed": 8,
+          "tqdm_smoothed_steps_per_second_displayed": 2.93
+        },
+        {
+          "optimizer_step_completed": 16,
+          "elapsed_seconds_displayed": 8,
+          "tqdm_smoothed_steps_per_second_displayed": 3.07
+        },
+        {
+          "optimizer_step_completed": 17,
+          "elapsed_seconds_displayed": 9,
+          "tqdm_smoothed_steps_per_second_displayed": 3.15
+        },
+        {
+          "optimizer_step_completed": 18,
+          "elapsed_seconds_displayed": 9,
+          "tqdm_smoothed_steps_per_second_displayed": 3.23
+        },
+        {
+          "optimizer_step_completed": 19,
+          "elapsed_seconds_displayed": 9,
+          "tqdm_smoothed_steps_per_second_displayed": 3.27
+        },
+        {
+          "optimizer_step_completed": 20,
+          "elapsed_seconds_displayed": 9,
+          "tqdm_smoothed_steps_per_second_displayed": 3.25
+        },
+        {
+          "optimizer_step_completed": 21,
+          "elapsed_seconds_displayed": 10,
+          "tqdm_smoothed_steps_per_second_displayed": 3.31
+        },
+        {
+          "optimizer_step_completed": 22,
+          "elapsed_seconds_displayed": 10,
+          "tqdm_smoothed_steps_per_second_displayed": 3.37
+        },
+        {
+          "optimizer_step_completed": 23,
+          "elapsed_seconds_displayed": 10,
+          "tqdm_smoothed_steps_per_second_displayed": 3.41
+        },
+        {
+          "optimizer_step_completed": 24,
+          "elapsed_seconds_displayed": 11,
+          "tqdm_smoothed_steps_per_second_displayed": 3.43
+        },
+        {
+          "optimizer_step_completed": 25,
+          "elapsed_seconds_displayed": 11,
+          "tqdm_smoothed_steps_per_second_displayed": 3.41
+        },
+        {
+          "optimizer_step_completed": 30,
+          "elapsed_seconds_displayed": 12,
+          "tqdm_smoothed_steps_per_second_displayed": 3.44
+        },
+        {
+          "optimizer_step_completed": 40,
+          "elapsed_seconds_displayed": 15,
+          "tqdm_smoothed_steps_per_second_displayed": 3.43
+        },
+        {
+          "optimizer_step_completed": 50,
+          "elapsed_seconds_displayed": 18,
+          "tqdm_smoothed_steps_per_second_displayed": 3.41
+        },
+        {
+          "optimizer_step_completed": 60,
+          "elapsed_seconds_displayed": 21,
+          "tqdm_smoothed_steps_per_second_displayed": 3.42
+        },
+        {
+          "optimizer_step_completed": 70,
+          "elapsed_seconds_displayed": 25,
+          "tqdm_smoothed_steps_per_second_displayed": 3.13
+        },
+        {
+          "optimizer_step_completed": 80,
+          "elapsed_seconds_displayed": 28,
+          "tqdm_smoothed_steps_per_second_displayed": 3.45
+        },
+        {
+          "optimizer_step_completed": 90,
+          "elapsed_seconds_displayed": 31,
+          "tqdm_smoothed_steps_per_second_displayed": 3.42
+        },
+        {
+          "optimizer_step_completed": 95,
+          "elapsed_seconds_displayed": 32,
+          "tqdm_smoothed_steps_per_second_displayed": 3.44
+        },
+        {
+          "optimizer_step_completed": 100,
+          "elapsed_seconds_displayed": 33,
+          "tqdm_smoothed_steps_per_second_displayed": 3.42
+        }
+      ],
+      "coarse_progress_regressions": [
+        {
+          "first_step_inclusive": 10,
+          "last_step_inclusive": 100,
+          "point_count": 91,
+          "ols_slope_seconds_per_step": 0.3017359452142061,
+          "ols_implied_steps_per_second": 3.314156022379394,
+          "median_displayed_smoothed_steps_per_second": 3.37,
+          "min_displayed_smoothed_steps_per_second": 1.72,
+          "max_displayed_smoothed_steps_per_second": 3.45
+        },
+        {
+          "first_step_inclusive": 20,
+          "last_step_inclusive": 100,
+          "point_count": 81,
+          "ols_slope_seconds_per_step": 0.30257452574525745,
+          "ols_implied_steps_per_second": 3.304970891177788,
+          "median_displayed_smoothed_steps_per_second": 3.38,
+          "min_displayed_smoothed_steps_per_second": 2.47,
+          "max_displayed_smoothed_steps_per_second": 3.45
+        },
+        {
+          "first_step_inclusive": 30,
+          "last_step_inclusive": 100,
+          "point_count": 71,
+          "ols_slope_seconds_per_step": 0.3039906103286385,
+          "ols_implied_steps_per_second": 3.2895752895752897,
+          "median_displayed_smoothed_steps_per_second": 3.39,
+          "min_displayed_smoothed_steps_per_second": 2.47,
+          "max_displayed_smoothed_steps_per_second": 3.45
+        },
+        {
+          "first_step_inclusive": 50,
+          "last_step_inclusive": 100,
+          "point_count": 51,
+          "ols_slope_seconds_per_step": 0.30570135746606336,
+          "ols_implied_steps_per_second": 3.271166370633511,
+          "median_displayed_smoothed_steps_per_second": 3.37,
+          "min_displayed_smoothed_steps_per_second": 2.47,
+          "max_displayed_smoothed_steps_per_second": 3.45
+        }
+      ]
+    },
+    {
+      "version": "v15",
+      "variant": "same-step-reuse",
+      "log_source": "reports/evidence/doremi-proxy-ab-v15-logs.json",
+      "metrics_source": "reports/profiles/doremi-boundary-v17/root-2/checkpoints/doremi/step2/same-step-reuse/train_results.json",
+      "complete_interval_metrics": {
+        "train_runtime": 29.6078,
+        "train_samples_per_second": 54.04,
+        "train_steps_per_second": 3.377,
+        "train_loss": 4.621137084960938
+      },
+      "progress_point_count": 100,
+      "selected_progress_points": [
+        {
+          "optimizer_step_completed": 1,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 0.9803921568627451
+        },
+        {
+          "optimizer_step_completed": 2,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 1.86
+        },
+        {
+          "optimizer_step_completed": 3,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 2.61
+        },
+        {
+          "optimizer_step_completed": 4,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 3.22
+        },
+        {
+          "optimizer_step_completed": 5,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 3.71
+        },
+        {
+          "optimizer_step_completed": 6,
+          "elapsed_seconds_displayed": 2,
+          "tqdm_smoothed_steps_per_second_displayed": 2.05
+        },
+        {
+          "optimizer_step_completed": 7,
+          "elapsed_seconds_displayed": 2,
+          "tqdm_smoothed_steps_per_second_displayed": 2.4
+        },
+        {
+          "optimizer_step_completed": 8,
+          "elapsed_seconds_displayed": 3,
+          "tqdm_smoothed_steps_per_second_displayed": 2.7
+        },
+        {
+          "optimizer_step_completed": 9,
+          "elapsed_seconds_displayed": 3,
+          "tqdm_smoothed_steps_per_second_displayed": 2.92
+        },
+        {
+          "optimizer_step_completed": 10,
+          "elapsed_seconds_displayed": 3,
+          "tqdm_smoothed_steps_per_second_displayed": 3.09
+        },
+        {
+          "optimizer_step_completed": 14,
+          "elapsed_seconds_displayed": 5,
+          "tqdm_smoothed_steps_per_second_displayed": 3.03
+        },
+        {
+          "optimizer_step_completed": 15,
+          "elapsed_seconds_displayed": 5,
+          "tqdm_smoothed_steps_per_second_displayed": 3.12
+        },
+        {
+          "optimizer_step_completed": 16,
+          "elapsed_seconds_displayed": 5,
+          "tqdm_smoothed_steps_per_second_displayed": 3.27
+        },
+        {
+          "optimizer_step_completed": 17,
+          "elapsed_seconds_displayed": 6,
+          "tqdm_smoothed_steps_per_second_displayed": 3.3
+        },
+        {
+          "optimizer_step_completed": 18,
+          "elapsed_seconds_displayed": 6,
+          "tqdm_smoothed_steps_per_second_displayed": 3.39
+        },
+        {
+          "optimizer_step_completed": 19,
+          "elapsed_seconds_displayed": 6,
+          "tqdm_smoothed_steps_per_second_displayed": 3.4
+        },
+        {
+          "optimizer_step_completed": 20,
+          "elapsed_seconds_displayed": 6,
+          "tqdm_smoothed_steps_per_second_displayed": 3.46
+        },
+        {
+          "optimizer_step_completed": 21,
+          "elapsed_seconds_displayed": 7,
+          "tqdm_smoothed_steps_per_second_displayed": 3.42
+        },
+        {
+          "optimizer_step_completed": 22,
+          "elapsed_seconds_displayed": 7,
+          "tqdm_smoothed_steps_per_second_displayed": 3.41
+        },
+        {
+          "optimizer_step_completed": 23,
+          "elapsed_seconds_displayed": 7,
+          "tqdm_smoothed_steps_per_second_displayed": 3.38
+        },
+        {
+          "optimizer_step_completed": 24,
+          "elapsed_seconds_displayed": 8,
+          "tqdm_smoothed_steps_per_second_displayed": 3.32
+        },
+        {
+          "optimizer_step_completed": 25,
+          "elapsed_seconds_displayed": 8,
+          "tqdm_smoothed_steps_per_second_displayed": 3.39
+        },
+        {
+          "optimizer_step_completed": 30,
+          "elapsed_seconds_displayed": 9,
+          "tqdm_smoothed_steps_per_second_displayed": 3.47
+        },
+        {
+          "optimizer_step_completed": 40,
+          "elapsed_seconds_displayed": 12,
+          "tqdm_smoothed_steps_per_second_displayed": 3.62
+        },
+        {
+          "optimizer_step_completed": 50,
+          "elapsed_seconds_displayed": 15,
+          "tqdm_smoothed_steps_per_second_displayed": 3.49
+        },
+        {
+          "optimizer_step_completed": 60,
+          "elapsed_seconds_displayed": 18,
+          "tqdm_smoothed_steps_per_second_displayed": 3.5
+        },
+        {
+          "optimizer_step_completed": 70,
+          "elapsed_seconds_displayed": 21,
+          "tqdm_smoothed_steps_per_second_displayed": 3.59
+        },
+        {
+          "optimizer_step_completed": 80,
+          "elapsed_seconds_displayed": 23,
+          "tqdm_smoothed_steps_per_second_displayed": 3.48
+        },
+        {
+          "optimizer_step_completed": 90,
+          "elapsed_seconds_displayed": 26,
+          "tqdm_smoothed_steps_per_second_displayed": 3.6
+        },
+        {
+          "optimizer_step_completed": 95,
+          "elapsed_seconds_displayed": 28,
+          "tqdm_smoothed_steps_per_second_displayed": 3.59
+        },
+        {
+          "optimizer_step_completed": 100,
+          "elapsed_seconds_displayed": 29,
+          "tqdm_smoothed_steps_per_second_displayed": 3.6
+        }
+      ],
+      "coarse_progress_regressions": [
+        {
+          "first_step_inclusive": 10,
+          "last_step_inclusive": 100,
+          "point_count": 91,
+          "ols_slope_seconds_per_step": 0.28420130594043636,
+          "ols_implied_steps_per_second": 3.518632670215747,
+          "median_displayed_smoothed_steps_per_second": 3.52,
+          "min_displayed_smoothed_steps_per_second": 2.64,
+          "max_displayed_smoothed_steps_per_second": 3.63
+        },
+        {
+          "first_step_inclusive": 20,
+          "last_step_inclusive": 100,
+          "point_count": 81,
+          "ols_slope_seconds_per_step": 0.2834688346883469,
+          "ols_implied_steps_per_second": 3.5277246653919696,
+          "median_displayed_smoothed_steps_per_second": 3.55,
+          "min_displayed_smoothed_steps_per_second": 3.32,
+          "max_displayed_smoothed_steps_per_second": 3.63
+        },
+        {
+          "first_step_inclusive": 30,
+          "last_step_inclusive": 100,
+          "point_count": 71,
+          "ols_slope_seconds_per_step": 0.282897384305835,
+          "ols_implied_steps_per_second": 3.534850640113798,
+          "median_displayed_smoothed_steps_per_second": 3.57,
+          "min_displayed_smoothed_steps_per_second": 3.38,
+          "max_displayed_smoothed_steps_per_second": 3.63
+        },
+        {
+          "first_step_inclusive": 50,
+          "last_step_inclusive": 100,
+          "point_count": 51,
+          "ols_slope_seconds_per_step": 0.2819909502262443,
+          "ols_implied_steps_per_second": 3.5462130937098846,
+          "median_displayed_smoothed_steps_per_second": 3.57,
+          "min_displayed_smoothed_steps_per_second": 3.41,
+          "max_displayed_smoothed_steps_per_second": 3.62
+        }
+      ]
+    },
+    {
+      "version": "v18",
+      "variant": "no-reuse",
+      "log_source": "reports/evidence/doremi-threeway-v18-logs.json",
+      "metrics_source": "reports/benchmarks/doremi-threeway-v18/root-0/checkpoints/doremi/step2/no-reuse/train_results.json",
+      "complete_interval_metrics": {
+        "train_runtime": 50.9232,
+        "train_samples_per_second": 31.42,
+        "train_steps_per_second": 1.964,
+        "train_loss": 4.621119194030761
+      },
+      "progress_point_count": 100,
+      "selected_progress_points": [
+        {
+          "optimizer_step_completed": 1,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 0.8474576271186441
+        },
+        {
+          "optimizer_step_completed": 2,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 1.67
+        },
+        {
+          "optimizer_step_completed": 3,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 2.45
+        },
+        {
+          "optimizer_step_completed": 4,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 3.11
+        },
+        {
+          "optimizer_step_completed": 5,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 3.49
+        },
+        {
+          "optimizer_step_completed": 6,
+          "elapsed_seconds_displayed": 6,
+          "tqdm_smoothed_steps_per_second_displayed": 0.5847953216374269
+        },
+        {
+          "optimizer_step_completed": 7,
+          "elapsed_seconds_displayed": 6,
+          "tqdm_smoothed_steps_per_second_displayed": 0.7575757575757576
+        },
+        {
+          "optimizer_step_completed": 8,
+          "elapsed_seconds_displayed": 7,
+          "tqdm_smoothed_steps_per_second_displayed": 0.9523809523809523
+        },
+        {
+          "optimizer_step_completed": 9,
+          "elapsed_seconds_displayed": 7,
+          "tqdm_smoothed_steps_per_second_displayed": 1.17
+        },
+        {
+          "optimizer_step_completed": 10,
+          "elapsed_seconds_displayed": 8,
+          "tqdm_smoothed_steps_per_second_displayed": 1.34
+        },
+        {
+          "optimizer_step_completed": 14,
+          "elapsed_seconds_displayed": 10,
+          "tqdm_smoothed_steps_per_second_displayed": 1.86
+        },
+        {
+          "optimizer_step_completed": 15,
+          "elapsed_seconds_displayed": 10,
+          "tqdm_smoothed_steps_per_second_displayed": 1.92
+        },
+        {
+          "optimizer_step_completed": 16,
+          "elapsed_seconds_displayed": 11,
+          "tqdm_smoothed_steps_per_second_displayed": 2.0
+        },
+        {
+          "optimizer_step_completed": 17,
+          "elapsed_seconds_displayed": 11,
+          "tqdm_smoothed_steps_per_second_displayed": 2.04
+        },
+        {
+          "optimizer_step_completed": 18,
+          "elapsed_seconds_displayed": 12,
+          "tqdm_smoothed_steps_per_second_displayed": 2.1
+        },
+        {
+          "optimizer_step_completed": 19,
+          "elapsed_seconds_displayed": 12,
+          "tqdm_smoothed_steps_per_second_displayed": 2.12
+        },
+        {
+          "optimizer_step_completed": 20,
+          "elapsed_seconds_displayed": 13,
+          "tqdm_smoothed_steps_per_second_displayed": 2.13
+        },
+        {
+          "optimizer_step_completed": 21,
+          "elapsed_seconds_displayed": 13,
+          "tqdm_smoothed_steps_per_second_displayed": 2.15
+        },
+        {
+          "optimizer_step_completed": 22,
+          "elapsed_seconds_displayed": 13,
+          "tqdm_smoothed_steps_per_second_displayed": 2.11
+        },
+        {
+          "optimizer_step_completed": 23,
+          "elapsed_seconds_displayed": 14,
+          "tqdm_smoothed_steps_per_second_displayed": 2.07
+        },
+        {
+          "optimizer_step_completed": 24,
+          "elapsed_seconds_displayed": 14,
+          "tqdm_smoothed_steps_per_second_displayed": 2.13
+        },
+        {
+          "optimizer_step_completed": 25,
+          "elapsed_seconds_displayed": 15,
+          "tqdm_smoothed_steps_per_second_displayed": 2.17
+        },
+        {
+          "optimizer_step_completed": 30,
+          "elapsed_seconds_displayed": 17,
+          "tqdm_smoothed_steps_per_second_displayed": 2.14
+        },
+        {
+          "optimizer_step_completed": 40,
+          "elapsed_seconds_displayed": 22,
+          "tqdm_smoothed_steps_per_second_displayed": 2.12
+        },
+        {
+          "optimizer_step_completed": 50,
+          "elapsed_seconds_displayed": 27,
+          "tqdm_smoothed_steps_per_second_displayed": 2.03
+        },
+        {
+          "optimizer_step_completed": 60,
+          "elapsed_seconds_displayed": 31,
+          "tqdm_smoothed_steps_per_second_displayed": 2.18
+        },
+        {
+          "optimizer_step_completed": 70,
+          "elapsed_seconds_displayed": 36,
+          "tqdm_smoothed_steps_per_second_displayed": 2.06
+        },
+        {
+          "optimizer_step_completed": 80,
+          "elapsed_seconds_displayed": 41,
+          "tqdm_smoothed_steps_per_second_displayed": 2.19
+        },
+        {
+          "optimizer_step_completed": 90,
+          "elapsed_seconds_displayed": 45,
+          "tqdm_smoothed_steps_per_second_displayed": 2.25
+        },
+        {
+          "optimizer_step_completed": 95,
+          "elapsed_seconds_displayed": 48,
+          "tqdm_smoothed_steps_per_second_displayed": 2.13
+        },
+        {
+          "optimizer_step_completed": 100,
+          "elapsed_seconds_displayed": 50,
+          "tqdm_smoothed_steps_per_second_displayed": 1.72
+        }
+      ],
+      "coarse_progress_regressions": [
+        {
+          "first_step_inclusive": 10,
+          "last_step_inclusive": 100,
+          "point_count": 91,
+          "ols_slope_seconds_per_step": 0.4692944736422997,
+          "ols_implied_steps_per_second": 2.130858248209862,
+          "median_displayed_smoothed_steps_per_second": 2.14,
+          "min_displayed_smoothed_steps_per_second": 1.34,
+          "max_displayed_smoothed_steps_per_second": 2.25
+        },
+        {
+          "first_step_inclusive": 20,
+          "last_step_inclusive": 100,
+          "point_count": 81,
+          "ols_slope_seconds_per_step": 0.47012195121951217,
+          "ols_implied_steps_per_second": 2.127107652399481,
+          "median_displayed_smoothed_steps_per_second": 2.15,
+          "min_displayed_smoothed_steps_per_second": 1.72,
+          "max_displayed_smoothed_steps_per_second": 2.25
+        },
+        {
+          "first_step_inclusive": 30,
+          "last_step_inclusive": 100,
+          "point_count": 71,
+          "ols_slope_seconds_per_step": 0.47055667337357476,
+          "ols_implied_steps_per_second": 2.125142531356899,
+          "median_displayed_smoothed_steps_per_second": 2.14,
+          "min_displayed_smoothed_steps_per_second": 1.72,
+          "max_displayed_smoothed_steps_per_second": 2.25
+        },
+        {
+          "first_step_inclusive": 50,
+          "last_step_inclusive": 100,
+          "point_count": 51,
+          "ols_slope_seconds_per_step": 0.4699547511312217,
+          "ols_implied_steps_per_second": 2.1278644328904295,
+          "median_displayed_smoothed_steps_per_second": 2.14,
+          "min_displayed_smoothed_steps_per_second": 1.72,
+          "max_displayed_smoothed_steps_per_second": 2.25
+        }
+      ]
+    },
+    {
+      "version": "v18",
+      "variant": "loader-only",
+      "log_source": "reports/evidence/doremi-threeway-v18-logs.json",
+      "metrics_source": "reports/benchmarks/doremi-threeway-v18/root-0/checkpoints/doremi/step2/loader-only/train_results.json",
+      "complete_interval_metrics": {
+        "train_runtime": 31.9493,
+        "train_samples_per_second": 50.079,
+        "train_steps_per_second": 3.13,
+        "train_loss": 4.621122436523438
+      },
+      "progress_point_count": 100,
+      "selected_progress_points": [
+        {
+          "optimizer_step_completed": 1,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 0.8849557522123894
+        },
+        {
+          "optimizer_step_completed": 2,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 1.74
+        },
+        {
+          "optimizer_step_completed": 3,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 2.5
+        },
+        {
+          "optimizer_step_completed": 4,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 3.16
+        },
+        {
+          "optimizer_step_completed": 5,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 3.68
+        },
+        {
+          "optimizer_step_completed": 6,
+          "elapsed_seconds_displayed": 3,
+          "tqdm_smoothed_steps_per_second_displayed": 1.75
+        },
+        {
+          "optimizer_step_completed": 7,
+          "elapsed_seconds_displayed": 3,
+          "tqdm_smoothed_steps_per_second_displayed": 2.05
+        },
+        {
+          "optimizer_step_completed": 8,
+          "elapsed_seconds_displayed": 3,
+          "tqdm_smoothed_steps_per_second_displayed": 2.32
+        },
+        {
+          "optimizer_step_completed": 9,
+          "elapsed_seconds_displayed": 3,
+          "tqdm_smoothed_steps_per_second_displayed": 2.53
+        },
+        {
+          "optimizer_step_completed": 10,
+          "elapsed_seconds_displayed": 4,
+          "tqdm_smoothed_steps_per_second_displayed": 2.71
+        },
+        {
+          "optimizer_step_completed": 14,
+          "elapsed_seconds_displayed": 5,
+          "tqdm_smoothed_steps_per_second_displayed": 3.13
+        },
+        {
+          "optimizer_step_completed": 15,
+          "elapsed_seconds_displayed": 5,
+          "tqdm_smoothed_steps_per_second_displayed": 3.1
+        },
+        {
+          "optimizer_step_completed": 16,
+          "elapsed_seconds_displayed": 6,
+          "tqdm_smoothed_steps_per_second_displayed": 3.15
+        },
+        {
+          "optimizer_step_completed": 17,
+          "elapsed_seconds_displayed": 6,
+          "tqdm_smoothed_steps_per_second_displayed": 3.16
+        },
+        {
+          "optimizer_step_completed": 18,
+          "elapsed_seconds_displayed": 6,
+          "tqdm_smoothed_steps_per_second_displayed": 3.2
+        },
+        {
+          "optimizer_step_completed": 19,
+          "elapsed_seconds_displayed": 7,
+          "tqdm_smoothed_steps_per_second_displayed": 3.25
+        },
+        {
+          "optimizer_step_completed": 20,
+          "elapsed_seconds_displayed": 7,
+          "tqdm_smoothed_steps_per_second_displayed": 3.29
+        },
+        {
+          "optimizer_step_completed": 21,
+          "elapsed_seconds_displayed": 7,
+          "tqdm_smoothed_steps_per_second_displayed": 3.26
+        },
+        {
+          "optimizer_step_completed": 22,
+          "elapsed_seconds_displayed": 8,
+          "tqdm_smoothed_steps_per_second_displayed": 3.16
+        },
+        {
+          "optimizer_step_completed": 23,
+          "elapsed_seconds_displayed": 8,
+          "tqdm_smoothed_steps_per_second_displayed": 3.19
+        },
+        {
+          "optimizer_step_completed": 24,
+          "elapsed_seconds_displayed": 8,
+          "tqdm_smoothed_steps_per_second_displayed": 3.22
+        },
+        {
+          "optimizer_step_completed": 25,
+          "elapsed_seconds_displayed": 8,
+          "tqdm_smoothed_steps_per_second_displayed": 3.26
+        },
+        {
+          "optimizer_step_completed": 30,
+          "elapsed_seconds_displayed": 10,
+          "tqdm_smoothed_steps_per_second_displayed": 3.32
+        },
+        {
+          "optimizer_step_completed": 40,
+          "elapsed_seconds_displayed": 13,
+          "tqdm_smoothed_steps_per_second_displayed": 3.34
+        },
+        {
+          "optimizer_step_completed": 50,
+          "elapsed_seconds_displayed": 16,
+          "tqdm_smoothed_steps_per_second_displayed": 3.26
+        },
+        {
+          "optimizer_step_completed": 60,
+          "elapsed_seconds_displayed": 19,
+          "tqdm_smoothed_steps_per_second_displayed": 3.36
+        },
+        {
+          "optimizer_step_completed": 70,
+          "elapsed_seconds_displayed": 22,
+          "tqdm_smoothed_steps_per_second_displayed": 3.18
+        },
+        {
+          "optimizer_step_completed": 80,
+          "elapsed_seconds_displayed": 25,
+          "tqdm_smoothed_steps_per_second_displayed": 3.22
+        },
+        {
+          "optimizer_step_completed": 90,
+          "elapsed_seconds_displayed": 28,
+          "tqdm_smoothed_steps_per_second_displayed": 3.23
+        },
+        {
+          "optimizer_step_completed": 95,
+          "elapsed_seconds_displayed": 30,
+          "tqdm_smoothed_steps_per_second_displayed": 3.31
+        },
+        {
+          "optimizer_step_completed": 100,
+          "elapsed_seconds_displayed": 31,
+          "tqdm_smoothed_steps_per_second_displayed": 3.32
+        }
+      ],
+      "coarse_progress_regressions": [
+        {
+          "first_step_inclusive": 10,
+          "last_step_inclusive": 100,
+          "point_count": 91,
+          "ols_slope_seconds_per_step": 0.30689600254817645,
+          "ols_implied_steps_per_second": 3.2584327970939286,
+          "median_displayed_smoothed_steps_per_second": 3.26,
+          "min_displayed_smoothed_steps_per_second": 2.71,
+          "max_displayed_smoothed_steps_per_second": 3.37
+        },
+        {
+          "first_step_inclusive": 20,
+          "last_step_inclusive": 100,
+          "point_count": 81,
+          "ols_slope_seconds_per_step": 0.30700090334236674,
+          "ols_implied_steps_per_second": 3.2573194056201267,
+          "median_displayed_smoothed_steps_per_second": 3.28,
+          "min_displayed_smoothed_steps_per_second": 3.07,
+          "max_displayed_smoothed_steps_per_second": 3.37
+        },
+        {
+          "first_step_inclusive": 30,
+          "last_step_inclusive": 100,
+          "point_count": 71,
+          "ols_slope_seconds_per_step": 0.30771294433266266,
+          "ols_implied_steps_per_second": 3.2497820401046207,
+          "median_displayed_smoothed_steps_per_second": 3.28,
+          "min_displayed_smoothed_steps_per_second": 3.07,
+          "max_displayed_smoothed_steps_per_second": 3.37
+        },
+        {
+          "first_step_inclusive": 50,
+          "last_step_inclusive": 100,
+          "point_count": 51,
+          "ols_slope_seconds_per_step": 0.3090497737556561,
+          "ols_implied_steps_per_second": 3.2357247437774523,
+          "median_displayed_smoothed_steps_per_second": 3.27,
+          "min_displayed_smoothed_steps_per_second": 3.07,
+          "max_displayed_smoothed_steps_per_second": 3.36
+        }
+      ]
+    },
+    {
+      "version": "v18",
+      "variant": "loader-and-proxy",
+      "log_source": "reports/evidence/doremi-threeway-v18-logs.json",
+      "metrics_source": "reports/benchmarks/doremi-threeway-v18/root-0/checkpoints/doremi/step2/loader-and-proxy/train_results.json",
+      "complete_interval_metrics": {
+        "train_runtime": 31.2324,
+        "train_samples_per_second": 51.229,
+        "train_steps_per_second": 3.202,
+        "train_loss": 4.6211200714111325
+      },
+      "progress_point_count": 100,
+      "selected_progress_points": [
+        {
+          "optimizer_step_completed": 1,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 0.7575757575757576
+        },
+        {
+          "optimizer_step_completed": 2,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 1.51
+        },
+        {
+          "optimizer_step_completed": 3,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 2.23
+        },
+        {
+          "optimizer_step_completed": 4,
+          "elapsed_seconds_displayed": 1,
+          "tqdm_smoothed_steps_per_second_displayed": 2.88
+        },
+        {
+          "optimizer_step_completed": 5,
+          "elapsed_seconds_displayed": 2,
+          "tqdm_smoothed_steps_per_second_displayed": 3.43
+        },
+        {
+          "optimizer_step_completed": 6,
+          "elapsed_seconds_displayed": 3,
+          "tqdm_smoothed_steps_per_second_displayed": 1.74
+        },
+        {
+          "optimizer_step_completed": 7,
+          "elapsed_seconds_displayed": 3,
+          "tqdm_smoothed_steps_per_second_displayed": 2.1
+        },
+        {
+          "optimizer_step_completed": 8,
+          "elapsed_seconds_displayed": 3,
+          "tqdm_smoothed_steps_per_second_displayed": 2.4
+        },
+        {
+          "optimizer_step_completed": 9,
+          "elapsed_seconds_displayed": 4,
+          "tqdm_smoothed_steps_per_second_displayed": 2.66
+        },
+        {
+          "optimizer_step_completed": 10,
+          "elapsed_seconds_displayed": 4,
+          "tqdm_smoothed_steps_per_second_displayed": 2.86
+        },
+        {
+          "optimizer_step_completed": 14,
+          "elapsed_seconds_displayed": 5,
+          "tqdm_smoothed_steps_per_second_displayed": 3.22
+        },
+        {
+          "optimizer_step_completed": 15,
+          "elapsed_seconds_displayed": 5,
+          "tqdm_smoothed_steps_per_second_displayed": 3.27
+        },
+        {
+          "optimizer_step_completed": 16,
+          "elapsed_seconds_displayed": 6,
+          "tqdm_smoothed_steps_per_second_displayed": 3.33
+        },
+        {
+          "optimizer_step_completed": 17,
+          "elapsed_seconds_displayed": 6,
+          "tqdm_smoothed_steps_per_second_displayed": 3.37
+        },
+        {
+          "optimizer_step_completed": 18,
+          "elapsed_seconds_displayed": 6,
+          "tqdm_smoothed_steps_per_second_displayed": 2.7
+        },
+        {
+          "optimizer_step_completed": 19,
+          "elapsed_seconds_displayed": 7,
+          "tqdm_smoothed_steps_per_second_displayed": 2.1
+        },
+        {
+          "optimizer_step_completed": 20,
+          "elapsed_seconds_displayed": 7,
+          "tqdm_smoothed_steps_per_second_displayed": 2.39
+        },
+        {
+          "optimizer_step_completed": 21,
+          "elapsed_seconds_displayed": 8,
+          "tqdm_smoothed_steps_per_second_displayed": 2.15
+        },
+        {
+          "optimizer_step_completed": 22,
+          "elapsed_seconds_displayed": 8,
+          "tqdm_smoothed_steps_per_second_displayed": 2.44
+        },
+        {
+          "optimizer_step_completed": 23,
+          "elapsed_seconds_displayed": 9,
+          "tqdm_smoothed_steps_per_second_displayed": 2.68
+        },
+        {
+          "optimizer_step_completed": 24,
+          "elapsed_seconds_displayed": 9,
+          "tqdm_smoothed_steps_per_second_displayed": 2.91
+        },
+        {
+          "optimizer_step_completed": 25,
+          "elapsed_seconds_displayed": 9,
+          "tqdm_smoothed_steps_per_second_displayed": 3.04
+        },
+        {
+          "optimizer_step_completed": 30,
+          "elapsed_seconds_displayed": 11,
+          "tqdm_smoothed_steps_per_second_displayed": 3.4
+        },
+        {
+          "optimizer_step_completed": 40,
+          "elapsed_seconds_displayed": 13,
+          "tqdm_smoothed_steps_per_second_displayed": 3.49
+        },
+        {
+          "optimizer_step_completed": 50,
+          "elapsed_seconds_displayed": 16,
+          "tqdm_smoothed_steps_per_second_displayed": 3.54
+        },
+        {
+          "optimizer_step_completed": 60,
+          "elapsed_seconds_displayed": 19,
+          "tqdm_smoothed_steps_per_second_displayed": 3.44
+        },
+        {
+          "optimizer_step_completed": 70,
+          "elapsed_seconds_displayed": 22,
+          "tqdm_smoothed_steps_per_second_displayed": 3.57
+        },
+        {
+          "optimizer_step_completed": 80,
+          "elapsed_seconds_displayed": 25,
+          "tqdm_smoothed_steps_per_second_displayed": 3.53
+        },
+        {
+          "optimizer_step_completed": 90,
+          "elapsed_seconds_displayed": 28,
+          "tqdm_smoothed_steps_per_second_displayed": 3.42
+        },
+        {
+          "optimizer_step_completed": 95,
+          "elapsed_seconds_displayed": 29,
+          "tqdm_smoothed_steps_per_second_displayed": 3.42
+        },
+        {
+          "optimizer_step_completed": 100,
+          "elapsed_seconds_displayed": 31,
+          "tqdm_smoothed_steps_per_second_displayed": 3.5
+        }
+      ],
+      "coarse_progress_regressions": [
+        {
+          "first_step_inclusive": 10,
+          "last_step_inclusive": 100,
+          "point_count": 91,
+          "ols_slope_seconds_per_step": 0.2931995540691193,
+          "ols_implied_steps_per_second": 3.4106463878326996,
+          "median_displayed_smoothed_steps_per_second": 3.46,
+          "min_displayed_smoothed_steps_per_second": 2.1,
+          "max_displayed_smoothed_steps_per_second": 3.61
+        },
+        {
+          "first_step_inclusive": 20,
+          "last_step_inclusive": 100,
+          "point_count": 81,
+          "ols_slope_seconds_per_step": 0.287353206865402,
+          "ols_implied_steps_per_second": 3.4800377239861677,
+          "median_displayed_smoothed_steps_per_second": 3.47,
+          "min_displayed_smoothed_steps_per_second": 2.15,
+          "max_displayed_smoothed_steps_per_second": 3.61
+        },
+        {
+          "first_step_inclusive": 30,
+          "last_step_inclusive": 100,
+          "point_count": 71,
+          "ols_slope_seconds_per_step": 0.286317907444668,
+          "ols_implied_steps_per_second": 3.4926212227687983,
+          "median_displayed_smoothed_steps_per_second": 3.5,
+          "min_displayed_smoothed_steps_per_second": 3.35,
+          "max_displayed_smoothed_steps_per_second": 3.61
+        },
+        {
+          "first_step_inclusive": 50,
+          "last_step_inclusive": 100,
+          "point_count": 51,
+          "ols_slope_seconds_per_step": 0.28923076923076924,
+          "ols_implied_steps_per_second": 3.4574468085106385,
+          "median_displayed_smoothed_steps_per_second": 3.47,
+          "min_displayed_smoothed_steps_per_second": 3.35,
+          "max_displayed_smoothed_steps_per_second": 3.61
+        }
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "version": "v15",
+      "control": "same-step-recompute",
+      "treatment": "same-step-reuse",
+      "complete_interval_runtime_difference_seconds": 4.395500000000002,
+      "complete_interval_throughput_gain_from_equal_work_fraction": 0.14845750106390887,
+      "diagnostic_20_to_100_ols_throughput_gain_fraction": 0.06739961759082225
+    },
+    {
+      "version": "v18",
+      "control": "loader-only",
+      "treatment": "loader-and-proxy",
+      "complete_interval_runtime_difference_seconds": 0.7169000000000025,
+      "complete_interval_throughput_gain_from_equal_work_fraction": 0.02295372753935032,
+      "diagnostic_20_to_100_ols_throughput_gain_fraction": 0.06837472492926744
+    }
+  ],
+  "limitations": [
+    "The stored trainer_state log_history contains loss and step but no high-resolution step timestamps.",
+    "Cumulative progress elapsed time is quantized to whole seconds and the rate is rounded and exponentially smoothed.",
+    "The 20-100 interval includes some transient behavior and was inspected after observing the result; it is not a preregistered steady-state measurement window.",
+    "Only rank-zero progress is available in this diagnostic; no rank-wide timing attribution or critical-path profile is available.",
+    "The v15 and v18 jobs used different allocations/physical hosts and were single ordered experiments, so they cannot establish a fixed effect size or statistical significance.",
+    "Observed early and transient differences support identifying full-interval timing confounds; they do not prove a specific cause such as cache state, network contention, or host scheduling.",
+    "No raw CUDA-event or synchronized per-step timers were collected for these runs; do not use the OLS diagnostic gain as a replacement published speedup."
+  ]
+}

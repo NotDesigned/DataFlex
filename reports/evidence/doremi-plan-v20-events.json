@@ -1,0 +1,102 @@
+[
+  {
+    "event": "2026-11-02 11:49:38 Restart policy in pod template will be overwritten by restart policy in replica spec",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:49:38 Created pod: dlc1kubrpnx8jzvu-master-0",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:49:38 Created service: dlc1kubrpnx8jzvu-master-0",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:49:38 Restart policy in pod template will be overwritten by restart policy in replica spec",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:49:38 Restart policy in pod template will be overwritten by restart policy in replica spec",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:49:38 Restart policy in pod template will be overwritten by restart policy in replica spec",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:49:38 Created pod: dlc1kubrpnx8jzvu-worker-2",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:49:38 Created pod: dlc1kubrpnx8jzvu-worker-1",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:49:38 Created pod: dlc1kubrpnx8jzvu-worker-0",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:49:38 PyTorchJob dlc1kubrpnx8jzvu has been successfully scheduled and is now entering the preparation phase.",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:50:40 PyTorchJob dlc1kubrpnx8jzvu is running.",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:50:40 PyTorchJob dlc1kubrpnx8jzvu is running.",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:50:41 PyTorchJob dlc1kubrpnx8jzvu is running.",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:50:41 PyTorchJob dlc1kubrpnx8jzvu is running.",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:50:42 PyTorchJob dlc1kubrpnx8jzvu is running.",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:50:49 PyTorchJob dlc1kubrpnx8jzvu is running.",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:50:49 PyTorchJob dlc1kubrpnx8jzvu is running.",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:50:49 PyTorchJob dlc1kubrpnx8jzvu is running.",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:50:50 PyTorchJob dlc1kubrpnx8jzvu is running.",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:50:50 PyTorchJob dlc1kubrpnx8jzvu is running.",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:50:50 PyTorchJob dlc1kubrpnx8jzvu is running.",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:50:50 PyTorchJob dlc1kubrpnx8jzvu is running.",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:50:50 PyTorchJob dlc1kubrpnx8jzvu is running.",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:50:51 PyTorchJob dlc1kubrpnx8jzvu is running.",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-02 11:50:51 PyTorchJob dlc1kubrpnx8jzvu is running.",
+    "pod": ""
+  }
+]

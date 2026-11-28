@@ -1,0 +1,164 @@
+{
+  "job_id": "dlc1m1my2z1x2ctj",
+  "source_roots": [
+    "/mnt/workspace/dataflex-doremi-profile-v17/checkpoints",
+    "/mnt/workspace/dataflex-odm-loader-ab-v15",
+    "/mnt/workspace/dataflex-doremi-proxy-ab-v15",
+    "/mnt/workspace/dataflex-4x4-speed-v10/tokenized/speed-qwen25-0.5b-c2048",
+    "/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1"
+  ],
+  "files": [
+    {
+      "path": "root-0/doremi/step2/all_results.json",
+      "bytes": 203,
+      "sha256": "d97b94768d3c66e78c6beabf2ea3fb95894b657ad1a65778e1834034aedfabae"
+    },
+    {
+      "path": "root-0/doremi/step2/doremi_average_weights.json",
+      "bytes": 223,
+      "sha256": "472f844f26b731a4dc036060b96e3885cbb1af30a8152da9a735e9d0e1ef1a33"
+    },
+    {
+      "path": "root-0/doremi/step2/doremi_weights.jsonl",
+      "bytes": 597,
+      "sha256": "48fc3867a4f3f98e1e4bf731fbda209a53583d92ebcb08820bad0f6b9f0f1a73"
+    },
+    {
+      "path": "root-0/doremi/step2/profile/operators.json",
+      "bytes": 108967,
+      "sha256": "6e6b7cc52acfc24d6a45636a4e4a85f28ce9ec0470dad43742995d9d4f872223"
+    },
+    {
+      "path": "root-0/doremi/step2/profile/trace.json",
+      "bytes": 69950248,
+      "sha256": "e326ffd21765da9b115447e26d230f542c305331e3eacfaa13d8702e263bb87d"
+    },
+    {
+      "path": "root-0/doremi/step2/train_results.json",
+      "bytes": 203,
+      "sha256": "d97b94768d3c66e78c6beabf2ea3fb95894b657ad1a65778e1834034aedfabae"
+    },
+    {
+      "path": "root-0/doremi/step2/trainer_state.json",
+      "bytes": 1354,
+      "sha256": "eef403f1f48d5f18f1c46218fae353485481b60b55260bf8b897976e441680d5"
+    },
+    {
+      "path": "root-1/checkpoints/odm/rebuild/all_results.json",
+      "bytes": 203,
+      "sha256": "7b0ac50dd4f2aae924c4c7f41ee71042585f89449611eb1344520eba15f5c597"
+    },
+    {
+      "path": "root-1/checkpoints/odm/rebuild/odm_weights.jsonl",
+      "bytes": 4092,
+      "sha256": "53635212a679d6471ded90d641ba5e43b35fd6b23d11c1681a2ad1f7191180d2"
+    },
+    {
+      "path": "root-1/checkpoints/odm/rebuild/train_results.json",
+      "bytes": 203,
+      "sha256": "7b0ac50dd4f2aae924c4c7f41ee71042585f89449611eb1344520eba15f5c597"
+    },
+    {
+      "path": "root-1/checkpoints/odm/rebuild/trainer_state.json",
+      "bytes": 2707,
+      "sha256": "6a8712a10f5ba6b93936433a3e09fade5824e56d96bb825f5679da43c32159c7"
+    },
+    {
+      "path": "root-1/checkpoints/odm/reuse/all_results.json",
+      "bytes": 203,
+      "sha256": "9f08da02cb2edf16edf85c73cbfc30e95c7657ed2ed3a955911c062f7b693b43"
+    },
+    {
+      "path": "root-1/checkpoints/odm/reuse/odm_weights.jsonl",
+      "bytes": 4085,
+      "sha256": "dcaadcc29abe80055e7bd095d375cf017958f6f5688347f3f610c8b24d05845e"
+    },
+    {
+      "path": "root-1/checkpoints/odm/reuse/train_results.json",
+      "bytes": 203,
+      "sha256": "9f08da02cb2edf16edf85c73cbfc30e95c7657ed2ed3a955911c062f7b693b43"
+    },
+    {
+      "path": "root-1/checkpoints/odm/reuse/trainer_state.json",
+      "bytes": 2706,
+      "sha256": "c1f3e09c268f85655071321d008ea8cd995a76eae81cd717d8d44e8d8ba9d9e3"
+    },
+    {
+      "path": "root-2/checkpoints/doremi/step2/same-step-recompute/all_results.json",
+      "bytes": 203,
+      "sha256": "6a44b13c42cdd03fb5c60e51d5834a866f9c336c5406d0eee62db22291f577b8"
+    },
+    {
+      "path": "root-2/checkpoints/doremi/step2/same-step-recompute/doremi_average_weights.json",
+      "bytes": 223,
+      "sha256": "adee0fde0a7993baada9b4274efdc8fba30d1db08f5adb1c7f29775093caad7e"
+    },
+    {
+      "path": "root-2/checkpoints/doremi/step2/same-step-recompute/doremi_weights.jsonl",
+      "bytes": 28567,
+      "sha256": "ad6fbe63997017cdf46cd285c35e0270b15535a8adec43f4a07d35aabb78907c"
+    },
+    {
+      "path": "root-2/checkpoints/doremi/step2/same-step-recompute/train_results.json",
+      "bytes": 203,
+      "sha256": "6a44b13c42cdd03fb5c60e51d5834a866f9c336c5406d0eee62db22291f577b8"
+    },
+    {
+      "path": "root-2/checkpoints/doremi/step2/same-step-recompute/trainer_state.json",
+      "bytes": 2712,
+      "sha256": "4c4f70f2ad25a9ffe0d11018f18f51b903f7c9ccd8d4171cd0a76c6cacce4631"
+    },
+    {
+      "path": "root-2/checkpoints/doremi/step2/same-step-reuse/all_results.json",
+      "bytes": 202,
+      "sha256": "87a6b0cc31d51e047b8af845a65f6c3ef30b826f3066c053a63ba7a04a647588"
+    },
+    {
+      "path": "root-2/checkpoints/doremi/step2/same-step-reuse/doremi_average_weights.json",
+      "bytes": 225,
+      "sha256": "7ff681ea0f2a48c33419b4ec8ae557c3950ab84ddefa7d869cc95dd745f2cddb"
+    },
+    {
+      "path": "root-2/checkpoints/doremi/step2/same-step-reuse/doremi_weights.jsonl",
+      "bytes": 28534,
+      "sha256": "1ac21f1458d61377d25191b7988c1be710e39c27cd49bde771cf6c602fb1fc36"
+    },
+    {
+      "path": "root-2/checkpoints/doremi/step2/same-step-reuse/train_results.json",
+      "bytes": 202,
+      "sha256": "87a6b0cc31d51e047b8af845a65f6c3ef30b826f3066c053a63ba7a04a647588"
+    },
+    {
+      "path": "root-2/checkpoints/doremi/step2/same-step-reuse/trainer_state.json",
+      "bytes": 2704,
+      "sha256": "8c586c437c9d7f3455ce79b4c19929317deed601b481d9b8ae52defd7db49a53"
+    },
+    {
+      "path": "root-3/dataflex_tokenized.json",
+      "bytes": 380,
+      "sha256": "c99298c403d5832324b61c1c46750bf469087287fd69b5503474a61d1e45576e"
+    },
+    {
+      "path": "root-4/all_results.json",
+      "bytes": 196,
+      "sha256": "5130c0f63ee6e2e79706534ca48fafffd1c92497d3085682e29eb91429ed33aa"
+    },
+    {
+      "path": "root-4/train_results.json",
+      "bytes": 196,
+      "sha256": "5130c0f63ee6e2e79706534ca48fafffd1c92497d3085682e29eb91429ed33aa"
+    },
+    {
+      "path": "root-4/trainer_state.json",
+      "bytes": 2691,
+      "sha256": "da62a16a01843a69b03d8887e4bc78a2b72f85226e74488ec58c7eff37d66265"
+    },
+    {
+      "path": "root-4/training_args.bin",
+      "bytes": 5763,
+      "sha256": "261719a9c63e2bc8e518379e8e9a1534ecee3f88dcd8b07ba520368167e06255"
+    }
+  ],
+  "archive_sha256": "62224077d1abb189413ec42b5ebda14bc87d8d9bb82bafb73aed901ff574b2a1",
+  "archive_bytes": 4814366
+}

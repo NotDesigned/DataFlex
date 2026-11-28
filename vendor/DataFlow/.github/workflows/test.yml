@@ -1,0 +1,89 @@
+name: Python tests
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "**/*.py"
+      - "requirements*.txt"
+      - ".github/workflows/*.yml"
+      - "pyproject.toml"
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - "**/*.py"
+      - "requirements*.txt"
+      - ".github/workflows/*.yml"
+
+jobs:
+  test:
+    name: Run tests on ${{ matrix.os }} with Python ${{ matrix.python }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+          - os: ubuntu-latest
+            python: "3.11"
+          - os: ubuntu-latest
+            python: "3.12"
+          - os: ubuntu-24.04
+            python: "3.13"
+          - os: windows-latest
+            python: "3.10"
+          - os: windows-latest
+            python: "3.12"
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      # 仅 Linux：清理不需要的预装组件，释放磁盘空间
+      - name: Free up disk space on Linux
+        if: runner.os == 'Linux'
+        run: |
+          df -h
+          sudo rm -rf /usr/local/lib/android || true
+          sudo rm -rf /usr/share/dotnet || true
+          sudo rm -rf /opt/ghc || true
+          sudo rm -rf /opt/hostedtoolcache/CodeQL || true
+          docker system prune -af || true
+          sudo apt-get clean
+          sudo rm -rf /var/lib/apt/lists/*
+          df -h
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        env:
+          UV_SYSTEM_PYTHON: "1"
+          # 避开 Ubuntu 26.04 上 /tmp 的 tmpfs 容量限制
+          TMPDIR: ${{ runner.temp }}
+        run: |
+          uv pip install --no-cache -r requirements.txt
+          uv pip install -e .[test]
+
+      - name: Run tests on Windows
+        if: startsWith(matrix.os, 'windows')
+        env:
+          PYTHONDONTWRITEBYTECODE: 1
+        run: |
+          pytest -m "cpu or api"
+
+      - name: Run tests on Linux / macOS
+        if: ${{ !startsWith(matrix.os, 'windows') }}
+        env:
+          PYTHONDONTWRITEBYTECODE: 1
+        run: |
+          pytest -m "cpu or api"

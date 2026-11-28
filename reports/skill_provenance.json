@@ -1,0 +1,30 @@
+{
+  "skill": "torchprofiler-trace-analysis",
+  "repository": "https://github.com/Shan2L/torchtrace-skill",
+  "commit": "ffd3f25fbaf90f1a6696274f31a5d6dc8291de78",
+  "installed_path": "/home/luocheng/.codex/skills/torchprofiler-trace-analysis",
+  "installer": "/home/luocheng/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py",
+  "reviewed_files": [
+    "SKILL.md",
+    "WORKFLOWS.md",
+    "NOTICE.md",
+    "runner.py",
+    "queries.yaml"
+  ],
+  "purpose": "Read-only PyTorch profiler trace analysis with Perfetto SQL evidence",
+  "scope_limits": [
+    "does not collect training traces",
+    "rank metadata may not exist in exported traces",
+    "inclusive durations overlap; no automatic causal attribution"
+  ],
+  "rejected_candidate": {
+    "repo": "https://github.com/James9Luo/torch-gpu-profiler-skill",
+    "reason": "Inference-only helpers switch model to eval; operation ranking uses self_cpu_time_total and is not suited to distributed training timing"
+  },
+  "trace_processor": {
+    "source": "https://get.perfetto.dev/trace_processor",
+    "version": "Perfetto v59.1-1e9c61e98",
+    "sha256": "2434129a3af4dc9e2034a476f7b76447b490975213e301769310d3bd0d5d6458",
+    "local_tool_smoke": "CPU PyTorch Chrome trace parsed with skill runner trace_overview; focused SQL file also executed successfully"
+  }
+}

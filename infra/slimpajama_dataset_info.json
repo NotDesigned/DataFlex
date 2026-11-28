@@ -1,0 +1,30 @@
+{
+  "slimpajama_common_crawl": {
+    "file_name": "common_crawl",
+    "columns": {"prompt": "text"}
+  },
+  "slimpajama_c4": {
+    "file_name": "c4",
+    "columns": {"prompt": "text"}
+  },
+  "slimpajama_stackexchange": {
+    "file_name": "stackexchange",
+    "columns": {"prompt": "text"}
+  },
+  "slimpajama_wikipedia": {
+    "file_name": "wikipedia",
+    "columns": {"prompt": "text"}
+  },
+  "slimpajama_github": {
+    "file_name": "github",
+    "columns": {"prompt": "text"}
+  },
+  "slimpajama_arxiv": {
+    "file_name": "arxiv",
+    "columns": {"prompt": "text"}
+  },
+  "slimpajama_book": {
+    "file_name": "book",
+    "columns": {"prompt": "text"}
+  }
+}

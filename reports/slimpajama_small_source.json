@@ -1,0 +1,44 @@
+{
+  "readme_source": {
+    "path": "README.md",
+    "line": 152,
+    "repository": "cerebras/SlimPajama-627B",
+    "observed_status": "not found via hf datasets info"
+  },
+  "candidate": {
+    "repository": "iankur/SlimPajama-100M",
+    "revision": "d23efbee7356c0a23cb31038619d951b1dc213a8",
+    "private": false,
+    "gated": false,
+    "split": "train",
+    "path": "data/train-00000-of-00001.parquet",
+    "bytes": 239098908,
+    "sha256": "eaa845f9506289c2b573507bf890d98d1253413a8ae3bc95ad1d8f25230bc098",
+    "rows": 92379,
+    "domain_field": "meta.redpajama_set_name",
+    "text_field": "text"
+  },
+  "domain_document_counts": {
+    "RedPajamaCommonCrawl": 29046,
+    "RedPajamaC4": 50838,
+    "RedPajamaStackExchange": 4576,
+    "RedPajamaWikipedia": 4308,
+    "RedPajamaGithub": 3355,
+    "RedPajamaArXiv": 213,
+    "RedPajamaBook": 43
+  },
+  "verification": {
+    "client": "hf 1.29.0",
+    "method": "hf datasets info/list/parquet and DuckDB SQL over pinned remote Parquet; SQL projected only domain metadata",
+    "sql": "SELECT meta.redpajama_set_name AS domain, COUNT(*) AS documents FROM read_parquet('https://huggingface.co/datasets/iankur/SlimPajama-100M/resolve/d23efbee7356c0a23cb31038619d951b1dc213a8/data/train-00000-of-00001.parquet') GROUP BY domain ORDER BY domain",
+    "date": "2026-11-01"
+  },
+  "caveats": [
+    "Third-party public subset, not verified as the exact DataFlex paper sample",
+    "Dataset name 100M is not a measured token count for the Qwen tokenizer",
+    "Compute natural mixture from valid tokens after per-domain tokenization",
+    "Books has only 43 source documents; repeated sampling is acceptable for speed tests but not evidence of full-corpus IO or quality",
+    "No 100B-token corpus was downloaded for this inspection"
+  ],
+  "download_command": "hf download iankur/SlimPajama-100M data/train-00000-of-00001.parquet --type dataset --revision d23efbee7356c0a23cb31038619d951b1dc213a8 --local-dir <asset_dir>"
+}

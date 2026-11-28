@@ -1,0 +1,820 @@
+{
+  "job_id": "dlc1kubrpnx8jzvu",
+  "source_roots": [
+    "/mnt/workspace/dataflex-doremi-plan-v20"
+  ],
+  "files": [
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-loader-and-proxy/all_results.json",
+      "bytes": 203,
+      "sha256": "98ca11181ddd2e0f72ce3ed90bb0407c3ac9d133b06b6741929f69ff38d846b2"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-loader-and-proxy/doremi_average_weights.json",
+      "bytes": 224,
+      "sha256": "5003cff1c38f96831f0c2651df7bb71142f83626d8a25da68e2ae7f8d401b4e4"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-loader-and-proxy/doremi_weights.jsonl",
+      "bytes": 30023,
+      "sha256": "bbaf70d036af1b3eab68a2a0b997c72729ed802d47f007b14db7c27e2396f8fd"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-loader-and-proxy/steady_state_timing.json",
+      "bytes": 624,
+      "sha256": "83ddc3c28711bd4f0f6b7a55315cc777df4e1d92e462e622bdbbc761481d4839"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-loader-and-proxy/train_results.json",
+      "bytes": 203,
+      "sha256": "98ca11181ddd2e0f72ce3ed90bb0407c3ac9d133b06b6741929f69ff38d846b2"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-loader-and-proxy/trainer_state.json",
+      "bytes": 2704,
+      "sha256": "129cd694e9b295829381e097b4ea638a9c5ea19375188b383de0cb3bf0e433ed"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-loader-only/all_results.json",
+      "bytes": 203,
+      "sha256": "acc1120eaafa996619fdcdadbf647303b54f5575c0fbe86914384c4a1d1f7590"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-loader-only/doremi_average_weights.json",
+      "bytes": 226,
+      "sha256": "7056bd344a488e27028e110fc56a979a9bc40a5aa49a3f12a0ef76e1bd42e404"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-loader-only/doremi_weights.jsonl",
+      "bytes": 30058,
+      "sha256": "d302f44d94e0faa6237b863cb9ac0e53baf521542f2d079c35a3838f0c33b288"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-loader-only/steady_state_timing.json",
+      "bytes": 623,
+      "sha256": "da6f99b73343a7f836eb4de3642762323d826d0dc7c08f96fc4c77ce6d7af134"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-loader-only/train_results.json",
+      "bytes": 203,
+      "sha256": "acc1120eaafa996619fdcdadbf647303b54f5575c0fbe86914384c4a1d1f7590"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-loader-only/trainer_state.json",
+      "bytes": 2706,
+      "sha256": "7faa1291b83a75adc5c6c7814939725997a378badacd15d52aebe7f9323947fc"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-no-reuse/all_results.json",
+      "bytes": 203,
+      "sha256": "f216e4b968e7f3717dff3b7863e80a09933231b0f62cf7d007cfff8d7e1cc680"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-no-reuse/doremi_average_weights.json",
+      "bytes": 226,
+      "sha256": "0502e89c7cb06f660bc57fed52aaa87f784fed6652fc7c874e78bbe40b3a327c"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-no-reuse/doremi_weights.jsonl",
+      "bytes": 30019,
+      "sha256": "5ca1d4996c44eafd1b6cf5cec84d3c2eb468b393b685aa02359e3fd4e6d10b38"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-no-reuse/steady_state_timing.json",
+      "bytes": 618,
+      "sha256": "814b11df3620e1c82d65f7cf872d2d2e31b5c25798bbeca76f3d18dbd7059982"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-no-reuse/train_results.json",
+      "bytes": 203,
+      "sha256": "f216e4b968e7f3717dff3b7863e80a09933231b0f62cf7d007cfff8d7e1cc680"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r1-no-reuse/trainer_state.json",
+      "bytes": 2707,
+      "sha256": "0559ad559f2dce55ea34f09e18dd25e2101a2b9dfe924cd54f9ee47c96673635"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-loader-and-proxy/all_results.json",
+      "bytes": 203,
+      "sha256": "28795d2822770307252d9f9abe7c68b1bdecfad65db96f214a8fd8177f9679a3"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-loader-and-proxy/doremi_average_weights.json",
+      "bytes": 226,
+      "sha256": "943f1f44c179afa8d69d315b43bb2d979d40e8bb3040cf0e90dcda40fe513028"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-loader-and-proxy/doremi_weights.jsonl",
+      "bytes": 30033,
+      "sha256": "a66034e89a6b99f019762d0e56620c86da72afc875531aa5e8b1a5173ac2830d"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-loader-and-proxy/steady_state_timing.json",
+      "bytes": 623,
+      "sha256": "fdd4fd7517bd5273a2d47dc9548c0af80b08fbf948e843b90d23b1a2c58008cb"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-loader-and-proxy/train_results.json",
+      "bytes": 203,
+      "sha256": "28795d2822770307252d9f9abe7c68b1bdecfad65db96f214a8fd8177f9679a3"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-loader-and-proxy/trainer_state.json",
+      "bytes": 2706,
+      "sha256": "b0ef4575d43558b2a8aaf767a6cce29c3705d152e58e16d40f14990face17665"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-loader-only/all_results.json",
+      "bytes": 203,
+      "sha256": "35ed23f6fc513051213ecb26a963d7dccfd580bf6ba4c7a28c3966dde4bc4aea"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-loader-only/doremi_average_weights.json",
+      "bytes": 225,
+      "sha256": "fafebadae0732b11a6045b1533883cc1a427adf9cd28365cc01d21776ce47bf2"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-loader-only/doremi_weights.jsonl",
+      "bytes": 30026,
+      "sha256": "1fc89b2c637ee1bf0d0b1ec319dcf49ffd84a19509e8428c395181a31d71abba"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-loader-only/steady_state_timing.json",
+      "bytes": 624,
+      "sha256": "5b5f6ce3fe51c0d3a82a25b5fb5f9733cb91003c708aeb3c5648bf902968f4b9"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-loader-only/train_results.json",
+      "bytes": 203,
+      "sha256": "35ed23f6fc513051213ecb26a963d7dccfd580bf6ba4c7a28c3966dde4bc4aea"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-loader-only/trainer_state.json",
+      "bytes": 2708,
+      "sha256": "f581ea49c9089369508af726f6861893d9794bcc1f438acb1ddcab99f57b2720"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-no-reuse/all_results.json",
+      "bytes": 203,
+      "sha256": "09e185ed31e8b17db4ec0180a8d25ba220ce5a5159ac4add5f04a14ca9542065"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-no-reuse/doremi_average_weights.json",
+      "bytes": 226,
+      "sha256": "fddc18c24ad31dffc16cadeca00518522868b0393cb17670a4eb596dbd9f2bee"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-no-reuse/doremi_weights.jsonl",
+      "bytes": 30047,
+      "sha256": "141b77a569e03f04057da8a16422f67e7ca2d98af20ba1c22a1b2c2446c285d6"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-no-reuse/steady_state_timing.json",
+      "bytes": 624,
+      "sha256": "7e0a9b19f6c40b1dfe64d384dd667bb007632669c11d0c3aa2105ad6439f2128"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-no-reuse/train_results.json",
+      "bytes": 203,
+      "sha256": "09e185ed31e8b17db4ec0180a8d25ba220ce5a5159ac4add5f04a14ca9542065"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r2-no-reuse/trainer_state.json",
+      "bytes": 2706,
+      "sha256": "964363734ba2cf5b9272549490f3c79e400020ad408fe3bbffd4e7444213fb58"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-loader-and-proxy/all_results.json",
+      "bytes": 203,
+      "sha256": "8fea2ed3a2546e43e9037fc9ecd2d7bb2130229300def94cacfd26969f91b36f"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-loader-and-proxy/doremi_average_weights.json",
+      "bytes": 226,
+      "sha256": "f5f999920cac9511a7b64bd057c2a6b7dedaae322606e25ef8ad6f110d8fee94"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-loader-and-proxy/doremi_weights.jsonl",
+      "bytes": 30021,
+      "sha256": "04bb9f62b9e3fcdad72933269a5d41a151725879da8af6d9592ffe997074a5fa"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-loader-and-proxy/steady_state_timing.json",
+      "bytes": 624,
+      "sha256": "97c0063cbb1d56429e90cd358b41e234dabb07de3be090c440e216f03d7acdec"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-loader-and-proxy/train_results.json",
+      "bytes": 203,
+      "sha256": "8fea2ed3a2546e43e9037fc9ecd2d7bb2130229300def94cacfd26969f91b36f"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-loader-and-proxy/trainer_state.json",
+      "bytes": 2707,
+      "sha256": "b575a8508ccc5bc254b0c7fff0970bef1c544998402c48e98c7ff67c1ad78777"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-loader-only/all_results.json",
+      "bytes": 204,
+      "sha256": "981f2cd4fd024719c48521f4009d6128126d422acda081e15113e69b0c481684"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-loader-only/doremi_average_weights.json",
+      "bytes": 225,
+      "sha256": "a945e79a019e9d738d4dde902ec26629389d6f3a8412cc2ffdd2ad6f205e1dd4"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-loader-only/doremi_weights.jsonl",
+      "bytes": 30038,
+      "sha256": "a621be8af282125b92ec6e3dc4952330465201d1765d3cd24fbf761a49e3f2df"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-loader-only/steady_state_timing.json",
+      "bytes": 625,
+      "sha256": "ffd7583a3203670c4d44b4901d50700d940770b28d5cd19fb9552bb955b2a0a9"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-loader-only/train_results.json",
+      "bytes": 204,
+      "sha256": "981f2cd4fd024719c48521f4009d6128126d422acda081e15113e69b0c481684"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-loader-only/trainer_state.json",
+      "bytes": 2709,
+      "sha256": "5a79eaa63da3e01126cc474b0de18a5e521ba11244ec457528281f37ef481555"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-no-reuse/all_results.json",
+      "bytes": 203,
+      "sha256": "a15ecc6c84e3166e94cebbfbf4294282a12fc097123a8a619aecc4e1a1da55ab"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-no-reuse/doremi_average_weights.json",
+      "bytes": 226,
+      "sha256": "b880722f3f2aa887a3929acaed075a831e6fcd033593e899749efe76c83b4634"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-no-reuse/doremi_weights.jsonl",
+      "bytes": 30024,
+      "sha256": "f6bdc4f7c67fdf61278af0ab4f3d9add16ba3f34649decb9cbe130a7d9931197"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-no-reuse/steady_state_timing.json",
+      "bytes": 625,
+      "sha256": "a9ca0994a7e3cc00f52555b4c34d52f945890a3cb4be7ff1a0d7d3f6efd19359"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-no-reuse/train_results.json",
+      "bytes": 203,
+      "sha256": "a15ecc6c84e3166e94cebbfbf4294282a12fc097123a8a619aecc4e1a1da55ab"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w10/r3-no-reuse/trainer_state.json",
+      "bytes": 2705,
+      "sha256": "1890a7b6613138c5dc63b71b8987bedf7d58ca9797448c8f10842f611cd648e1"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-loader-and-proxy/all_results.json",
+      "bytes": 202,
+      "sha256": "c1b2e2b790830ef2c901e48b68d9f8ea059b00bd70440ae491a5c92e9df2d872"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-loader-and-proxy/doremi_average_weights.json",
+      "bytes": 226,
+      "sha256": "b2faaa51f09e2267c1fba447a9d2f2b3ed120a3cf85cb45d858df72589ca2433"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-loader-and-proxy/doremi_weights.jsonl",
+      "bytes": 30022,
+      "sha256": "dc2d3103d28b34e33c8d8b189539b6ddc6e567adb078ec0e2836fc52881baf46"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-loader-and-proxy/steady_state_timing.json",
+      "bytes": 624,
+      "sha256": "186e2a64a540aba69a3883b79a84a9d28670061e7a7fb9e02caa798d066b69c0"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-loader-and-proxy/train_results.json",
+      "bytes": 202,
+      "sha256": "c1b2e2b790830ef2c901e48b68d9f8ea059b00bd70440ae491a5c92e9df2d872"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-loader-and-proxy/trainer_state.json",
+      "bytes": 2705,
+      "sha256": "36b65ea2c7a8e037647de742cb1b93682610137579ae4877600333bb97f86130"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-loader-only/all_results.json",
+      "bytes": 202,
+      "sha256": "3115c89e09d694f7dd7e6f8c162559dca8414c31244131882c5b5373f0f34f0c"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-loader-only/doremi_average_weights.json",
+      "bytes": 226,
+      "sha256": "1d6511acd5159a832b28321e814579b595cfe09c5a3a52c02143f812a0d81f7c"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-loader-only/doremi_weights.jsonl",
+      "bytes": 30020,
+      "sha256": "66edbb1392c549b6a27fe47f626edff679a063dd2dbc800b2f4fe9e9d2f29139"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-loader-only/steady_state_timing.json",
+      "bytes": 620,
+      "sha256": "025f3b6458bb2e12fbaee2c757717a38a4d9c7355527b48cfb21bda653d77d61"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-loader-only/train_results.json",
+      "bytes": 202,
+      "sha256": "3115c89e09d694f7dd7e6f8c162559dca8414c31244131882c5b5373f0f34f0c"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-loader-only/trainer_state.json",
+      "bytes": 2702,
+      "sha256": "659b360f43119306f55eb8fe07fef1f5587e87ec13132c476cc6b2b071943a29"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-no-reuse/all_results.json",
+      "bytes": 202,
+      "sha256": "6bfd3bb0616091bcd05f2c1dab48e8202d0d6652be38ab16e62a79335cbddd44"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-no-reuse/doremi_average_weights.json",
+      "bytes": 226,
+      "sha256": "3beb6b4e5295b7402307ad0f47e7753926a0508f08ab7dc7c0e9b6719eef3e94"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-no-reuse/doremi_weights.jsonl",
+      "bytes": 30041,
+      "sha256": "bba3391a21fe875aff1860519b7c440acfc9df26ae527d0d8d90430c2d6d77cf"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-no-reuse/steady_state_timing.json",
+      "bytes": 624,
+      "sha256": "3c2940f0be3b61b48adc0e1a0b191cc84fcadeb84eb0d88c4ed97ef98b00692a"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-no-reuse/train_results.json",
+      "bytes": 202,
+      "sha256": "6bfd3bb0616091bcd05f2c1dab48e8202d0d6652be38ab16e62a79335cbddd44"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r1-no-reuse/trainer_state.json",
+      "bytes": 2699,
+      "sha256": "6f3708ffb71178f6db9c72750f1aad623634d25dc2e0832aea661fe79d73fe08"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-loader-and-proxy/all_results.json",
+      "bytes": 202,
+      "sha256": "50e6d8dd35f8ec83eb153f673c2b84558d8d853ed1308701fa33f513c302319b"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-loader-and-proxy/doremi_average_weights.json",
+      "bytes": 224,
+      "sha256": "92233b9d73a5c9ec9eeec1307c5af251d276bb615808759696c164aa29c72c41"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-loader-and-proxy/doremi_weights.jsonl",
+      "bytes": 30022,
+      "sha256": "f7bd5a32442dfda6756d0ee9c32a796af5aedf5fb58716f7d4005b10c31ed355"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-loader-and-proxy/steady_state_timing.json",
+      "bytes": 624,
+      "sha256": "76e62d1c131a8714da1baf4226bc671817f223d5553e116ded3d685269805bb0"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-loader-and-proxy/train_results.json",
+      "bytes": 202,
+      "sha256": "50e6d8dd35f8ec83eb153f673c2b84558d8d853ed1308701fa33f513c302319b"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-loader-and-proxy/trainer_state.json",
+      "bytes": 2703,
+      "sha256": "abd40c70228885f2caa0b07af4358731f182fed706c43aba7cdf0ba983e9ad31"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-loader-only/all_results.json",
+      "bytes": 202,
+      "sha256": "cbe7c283e89d8c0e37f1cf8e29eb3d13baa8c883779db18e3a9f2eb22ffc1c87"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-loader-only/doremi_average_weights.json",
+      "bytes": 226,
+      "sha256": "9b8dae0db86383af2bfd24504eaff9b4fa35958b61649aeeaa4380161767df7b"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-loader-only/doremi_weights.jsonl",
+      "bytes": 30025,
+      "sha256": "1749e117538ab5c5992acf2fa354f08462087a99bbf1645157c32ad473f951bf"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-loader-only/steady_state_timing.json",
+      "bytes": 623,
+      "sha256": "9aff7504f07524d5d10ecf7cd4ed274461a559450d78e16ddad679323a40dc9d"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-loader-only/train_results.json",
+      "bytes": 202,
+      "sha256": "cbe7c283e89d8c0e37f1cf8e29eb3d13baa8c883779db18e3a9f2eb22ffc1c87"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-loader-only/trainer_state.json",
+      "bytes": 2705,
+      "sha256": "7f5eedbe83ea6318e3e60441e9b1d247c585ac46e1a8750ecbfed55cada8c028"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-no-reuse/all_results.json",
+      "bytes": 203,
+      "sha256": "6ca03530a406b2d076a48718cb68e872945b98f04e978fcc40ee3468702b1667"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-no-reuse/doremi_average_weights.json",
+      "bytes": 225,
+      "sha256": "c84c48693267c3ab4e329955a4510f20239ab8b2416638967c7b6b416dd52920"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-no-reuse/doremi_weights.jsonl",
+      "bytes": 30022,
+      "sha256": "d5467b27c8da6807ca5c00890d811ae604df35f57235410675d9b156e4598f6c"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-no-reuse/steady_state_timing.json",
+      "bytes": 624,
+      "sha256": "348493caca10d1aa644dbf911fa659fa402d6f8019f8f3a0fa08dd03e4f15063"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-no-reuse/train_results.json",
+      "bytes": 203,
+      "sha256": "6ca03530a406b2d076a48718cb68e872945b98f04e978fcc40ee3468702b1667"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r2-no-reuse/trainer_state.json",
+      "bytes": 2704,
+      "sha256": "7edf855b938804f2c807eb1057454edcad02a56715ccac8bab1d6a290a84befa"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-loader-and-proxy/all_results.json",
+      "bytes": 200,
+      "sha256": "a9dca5606f805529cd261d3162ad230ec0a8b3afe1e5ba9ce9ceaa7d14bb0fc4"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-loader-and-proxy/doremi_average_weights.json",
+      "bytes": 226,
+      "sha256": "6ca2a45b2109ec44cafe66db3ab89d72a733845e37cae6108f2bdb6480570333"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-loader-and-proxy/doremi_weights.jsonl",
+      "bytes": 30037,
+      "sha256": "64d2121b195b54c24220d07f60241c4a01351fb228c5d68c38241b3acedf6aa7"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-loader-and-proxy/steady_state_timing.json",
+      "bytes": 624,
+      "sha256": "da04ba2edac7bd13fedfb95c6d157562b4c11d6ebf4ddab45dd0f98325c7afcc"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-loader-and-proxy/train_results.json",
+      "bytes": 200,
+      "sha256": "a9dca5606f805529cd261d3162ad230ec0a8b3afe1e5ba9ce9ceaa7d14bb0fc4"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-loader-and-proxy/trainer_state.json",
+      "bytes": 2700,
+      "sha256": "050e974b48a4c973c00933914a480ca51a8426b2c5cd96545344f05ef71faba1"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-loader-only/all_results.json",
+      "bytes": 202,
+      "sha256": "f98e4f5014b8cf08d6a492844dea5d84af57439ff2d7c9a0ad4c9c3bcb771693"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-loader-only/doremi_average_weights.json",
+      "bytes": 225,
+      "sha256": "2a3434a02e808d9b3d6d8a7ec262a6595f853d2ff927ec777ae957f364782baa"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-loader-only/doremi_weights.jsonl",
+      "bytes": 30035,
+      "sha256": "26b0e02537177f0933b9a7dca79641fa9c73e33308ca9072e975aad754fe7aa1"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-loader-only/steady_state_timing.json",
+      "bytes": 621,
+      "sha256": "fa98f5839f0aff8e898deea12f9fbe75684201df4c0a85e0f96997df6998c35d"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-loader-only/train_results.json",
+      "bytes": 202,
+      "sha256": "f98e4f5014b8cf08d6a492844dea5d84af57439ff2d7c9a0ad4c9c3bcb771693"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-loader-only/trainer_state.json",
+      "bytes": 2702,
+      "sha256": "d24ae1547eb9942566f45dfb5613f9eb5f2f5ce214e04f7f1b755b612c967c6a"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-no-reuse/all_results.json",
+      "bytes": 201,
+      "sha256": "fe5426591eca56fc7c86aae755f3dce352467552caa51c66e6cb725069a22760"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-no-reuse/doremi_average_weights.json",
+      "bytes": 226,
+      "sha256": "66bf0cca6ed8a1f50c2924faf7780f4dbf9840db921fb66b068ad85dfce10277"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-no-reuse/doremi_weights.jsonl",
+      "bytes": 30033,
+      "sha256": "114ec513b51fba568014f2e4bc4c9f418ede109d51d45f76b8ce4f8ab9a8cfbb"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-no-reuse/steady_state_timing.json",
+      "bytes": 624,
+      "sha256": "5f726dfb0512fb99ee6c8b7c304a9a6fc7cedf4b15ba10415f105432161ae5cf"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-no-reuse/train_results.json",
+      "bytes": 201,
+      "sha256": "fe5426591eca56fc7c86aae755f3dce352467552caa51c66e6cb725069a22760"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/w50/r3-no-reuse/trainer_state.json",
+      "bytes": 2701,
+      "sha256": "e6c2f78d5a41f1192b0eb962de0fc33d9dbdd80faf7133b604892f825e7009a4"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-loader-and-proxy/all_results.json",
+      "bytes": 201,
+      "sha256": "4f307de823882a2afb6de59e04c2d35998f943482284e522c330d303f5cf6b7f"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-loader-and-proxy/doremi_average_weights.json",
+      "bytes": 226,
+      "sha256": "ff9c2a0df436cec53866c1572d2e85815f9f0b70049c3d26ad186dd5f445b531"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-loader-and-proxy/doremi_weights.jsonl",
+      "bytes": 30041,
+      "sha256": "698c8efd60ded8de17838460b17d7e28f5d4c77a1e0909e879bc4ec563def671"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-loader-and-proxy/steady_state_timing.json",
+      "bytes": 626,
+      "sha256": "c4ef88e821714f0586d90880fd82a2268002c187b9d0032e55b5e0e31ce749e7"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-loader-and-proxy/train_results.json",
+      "bytes": 201,
+      "sha256": "4f307de823882a2afb6de59e04c2d35998f943482284e522c330d303f5cf6b7f"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-loader-and-proxy/trainer_state.json",
+      "bytes": 2699,
+      "sha256": "d484136f6ffc66bf8e335df0f313d4c89fead3652057b18e8e73847a68cecccd"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-loader-only/all_results.json",
+      "bytes": 201,
+      "sha256": "832b869b15e23b43941298bd3c333c4ad5514c549674162e12ef26b2bdad2339"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-loader-only/doremi_average_weights.json",
+      "bytes": 225,
+      "sha256": "5c640421135243dcf46b96d15ff16cb3138163cafc558fc666bdcbe18612fb63"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-loader-only/doremi_weights.jsonl",
+      "bytes": 30045,
+      "sha256": "8167c83ed0f50dd0f8ae5708f1c5c9dbed4208c2da544f268385c83532877438"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-loader-only/steady_state_timing.json",
+      "bytes": 624,
+      "sha256": "ad67d2d87b43ce0a8c2d33ef7f0c5ba814797b040794bd8879d783ea7daf8672"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-loader-only/train_results.json",
+      "bytes": 201,
+      "sha256": "832b869b15e23b43941298bd3c333c4ad5514c549674162e12ef26b2bdad2339"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-loader-only/trainer_state.json",
+      "bytes": 2701,
+      "sha256": "1d0a301c6bc41a817f3a7d27ae3d8f1e9a52fe8d06f4cda3589228c751182998"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-no-reuse/all_results.json",
+      "bytes": 202,
+      "sha256": "555692cef62c1d328ff3dd96892c3118ef5a6b3c86ca74c7102a91dd61a07f78"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-no-reuse/doremi_average_weights.json",
+      "bytes": 226,
+      "sha256": "df8d41f1b74af93c3bbb5af367111df83f580f549c0df07631a087a9c1c211a0"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-no-reuse/doremi_weights.jsonl",
+      "bytes": 30050,
+      "sha256": "9d0acf1d6020f6333d4dd6f96cdb7e0853aecca4f2ccd558e3953e2095b99c94"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-no-reuse/steady_state_timing.json",
+      "bytes": 626,
+      "sha256": "adc53ee75e316902eb59c67af7fc672355029b5d3d8b6bed6b18773f0aaec04b"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-no-reuse/train_results.json",
+      "bytes": 202,
+      "sha256": "555692cef62c1d328ff3dd96892c3118ef5a6b3c86ca74c7102a91dd61a07f78"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r1-no-reuse/trainer_state.json",
+      "bytes": 2701,
+      "sha256": "4a97308d480f375e48b6241ff716b4ec95ff3b8f0f69ba1d4e6068b8a401cb7e"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-loader-and-proxy/all_results.json",
+      "bytes": 203,
+      "sha256": "bea771488bcad5b4e7fe636c118d38656612b32ac86be4ecaaca2ad77911d70b"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-loader-and-proxy/doremi_average_weights.json",
+      "bytes": 224,
+      "sha256": "1996a0af97e1eca9df52e1dcbb15a78b66185861edb8ae7ed8f50c4380b19023"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-loader-and-proxy/doremi_weights.jsonl",
+      "bytes": 30034,
+      "sha256": "615b0cfbd677f8b88d332cd393a0f55c7bb1bf2df8a91b365cdd69b315b17ac0"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-loader-and-proxy/steady_state_timing.json",
+      "bytes": 624,
+      "sha256": "96b7485d738f97b700f8d868890c0397feda8ebabef5d8f33cb94d832f142514"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-loader-and-proxy/train_results.json",
+      "bytes": 203,
+      "sha256": "bea771488bcad5b4e7fe636c118d38656612b32ac86be4ecaaca2ad77911d70b"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-loader-and-proxy/trainer_state.json",
+      "bytes": 2702,
+      "sha256": "12be5520c2573dc8fd429411d4e7d5a4df3d090e573527f78e3081d65123e1e1"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-loader-only/all_results.json",
+      "bytes": 202,
+      "sha256": "6a840731ace6b8ff0d25e91fa792a4ea860bc462eda51bbeb282c33bb26cdca8"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-loader-only/doremi_average_weights.json",
+      "bytes": 225,
+      "sha256": "7731b86cfa78d50ee4f37cba46ee0aae996815b1a88ec0e330926079c92c1542"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-loader-only/doremi_weights.jsonl",
+      "bytes": 30054,
+      "sha256": "db8864a188a28cfde3fe2c1d8a87d9ad46c0545aa467135c24f95cdb1d8a52cf"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-loader-only/steady_state_timing.json",
+      "bytes": 626,
+      "sha256": "f7da6b7bd8abcf58952eb6f9282cdd9215d262d878d44f22a5c83ffc272fe46b"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-loader-only/train_results.json",
+      "bytes": 202,
+      "sha256": "6a840731ace6b8ff0d25e91fa792a4ea860bc462eda51bbeb282c33bb26cdca8"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-loader-only/trainer_state.json",
+      "bytes": 2701,
+      "sha256": "260cd211e91d0d91c6c7a3209e4e6caeb1a46f6ef1f6653909818772132f7c9a"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-no-reuse/all_results.json",
+      "bytes": 202,
+      "sha256": "9e70eb8a58e9ff1c239d5dac5d36629c4e6e309e7f0889f0c4e182d7148ea955"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-no-reuse/doremi_average_weights.json",
+      "bytes": 224,
+      "sha256": "6c8fe2b3ad3e62361fa8e5b82439cce788c9fb8fafdc61f32e8cd7056ac68aa1"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-no-reuse/doremi_weights.jsonl",
+      "bytes": 30057,
+      "sha256": "f706426eccdbf5accbb94a2ffaa899a06ae6e6d707b6e726baec75bfc1c156ab"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-no-reuse/steady_state_timing.json",
+      "bytes": 625,
+      "sha256": "e0c34f28fea51c331c503f7e542221e78ab05c62ba40ab5ca5308027ea2548b6"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-no-reuse/train_results.json",
+      "bytes": 202,
+      "sha256": "9e70eb8a58e9ff1c239d5dac5d36629c4e6e309e7f0889f0c4e182d7148ea955"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r2-no-reuse/trainer_state.json",
+      "bytes": 2699,
+      "sha256": "89523af249f13d22f213d17e743cfb8b6bbfed810877ba268733e5c30b8fe7a2"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-loader-and-proxy/all_results.json",
+      "bytes": 201,
+      "sha256": "830591397c4dd651e24b5bba85ca679b91c9bb43ad26e9206ca1496ba5cfff0a"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-loader-and-proxy/doremi_average_weights.json",
+      "bytes": 225,
+      "sha256": "2da78fffdb40639b7b6483035bcfb5428d3f96cdf19f6cb3016546fdd4b5cedc"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-loader-and-proxy/doremi_weights.jsonl",
+      "bytes": 30027,
+      "sha256": "31a4e92aa331655fd5908f3c4ffa7081c855e4091f173ea6d8f63e07ab30e229"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-loader-and-proxy/steady_state_timing.json",
+      "bytes": 626,
+      "sha256": "7542287fcbd1afa7bca490b6662d19547247df6f4a484039673a0d28b7a7a5c3"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-loader-and-proxy/train_results.json",
+      "bytes": 201,
+      "sha256": "830591397c4dd651e24b5bba85ca679b91c9bb43ad26e9206ca1496ba5cfff0a"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-loader-and-proxy/trainer_state.json",
+      "bytes": 2700,
+      "sha256": "5ed2acfa91662dd3e94fcf4aeb438606838c1f0feb4037cffafeec63096d644a"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-loader-only/all_results.json",
+      "bytes": 203,
+      "sha256": "54b61b83a97b4f353e69cc0b15ce0c45af91eb2e2bafae9b1b0d8e3689cf0afd"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-loader-only/doremi_average_weights.json",
+      "bytes": 223,
+      "sha256": "c34f0ea5ccdb32dea9bc45ee01e0bfefef1bff581c1aca802ac635cd8decb267"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-loader-only/doremi_weights.jsonl",
+      "bytes": 30060,
+      "sha256": "c61806a2f2afd58cb55fd86e5804886ce26af4fab96690188f3355f314e6e286"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-loader-only/steady_state_timing.json",
+      "bytes": 625,
+      "sha256": "659fd3e20227bc8c7c923974da797c57050b6e3229c0740380a4c03eafdcd114"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-loader-only/train_results.json",
+      "bytes": 203,
+      "sha256": "54b61b83a97b4f353e69cc0b15ce0c45af91eb2e2bafae9b1b0d8e3689cf0afd"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-loader-only/trainer_state.json",
+      "bytes": 2700,
+      "sha256": "7a61aff622bbe9cdf8937db792e2cf12e5fcbbed93870467e29f4593695ed556"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-no-reuse/all_results.json",
+      "bytes": 202,
+      "sha256": "e490c2592637401dcb7a4d9800195bdffb097087c159949c76633230557e31fa"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-no-reuse/doremi_average_weights.json",
+      "bytes": 226,
+      "sha256": "a70f4ec1d8598f5e2f1c6c27e1ce8259b3aa993e9d4ad6f3418b5b96f98239d0"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-no-reuse/doremi_weights.jsonl",
+      "bytes": 30051,
+      "sha256": "912637a5601b211c8ebdd054f16ecf1a17397c2b163262ae5530af2a7c5db65a"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-no-reuse/steady_state_timing.json",
+      "bytes": 626,
+      "sha256": "5d10019c36437e0d4cd74a1b0fb7c24907a70088386474805b108bb87cba427d"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-no-reuse/train_results.json",
+      "bytes": 202,
+      "sha256": "e490c2592637401dcb7a4d9800195bdffb097087c159949c76633230557e31fa"
+    },
+    {
+      "path": "root-0/checkpoints/doremi/step2/wfull/r3-no-reuse/trainer_state.json",
+      "bytes": 2699,
+      "sha256": "fa490732cbe3ed955af553ad3fdf3938c3b7d4b8d67a1bdddd577ec7f6fa1ccb"
+    }
+  ],
+  "archive_sha256": "c4ba4bac641cbd58517af6d1710fdb0bf96a2f9d20a3bf8c582a3360c98655be",
+  "archive_bytes": 176692
+}

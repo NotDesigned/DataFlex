@@ -1,0 +1,18 @@
+[
+  {
+    "event": "2026-11-08 15:59:22 Restart policy in pod template will be overwritten by restart policy in replica spec",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-08 15:59:22 Created pod: dlcn13x8rzr75yzo-master-0",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-08 15:59:22 Created service: dlcn13x8rzr75yzo-master-0",
+    "pod": ""
+  },
+  {
+    "event": "2026-11-08 15:59:44 PyTorchJob dlcn13x8rzr75yzo has been successfully scheduled and is now entering the preparation phase.",
+    "pod": ""
+  }
+]

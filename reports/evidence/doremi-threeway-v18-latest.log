@@ -1,0 +1,26 @@
+pod                        log
+dlc1lcwe17u5xc6u-master-0    Building editable for dataflex (pyproject.toml): started
+dlc1lcwe17u5xc6u-master-0    Building editable for dataflex (pyproject.toml): finished with status 'done'
+dlc1lcwe17u5xc6u-master-0    Created wheel for dataflex: filename=dataflex-1.1.0-0.editable-py3-none-any.whl size=7651 sha256=dc9d6824cb86cfc5f6dcb6edba15736645828261fead4c27e1bd3a422b438940
+dlc1lcwe17u5xc6u-master-0    Stored in directory: /tmp/pip-ephem-wheel-cache-e3ttqxpd/wheels/aa/57/bb/8fe78622020ea4873688e5389512da9c315d1db0b81e4c612b
+dlc1lcwe17u5xc6u-master-0  Successfully built dataflex
+dlc1lcwe17u5xc6u-master-0  Installing collected packages: dataflex
+dlc1lcwe17u5xc6u-master-0  Successfully installed dataflex-1.1.0
+dlc1lcwe17u5xc6u-master-0  WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+dlc1lcwe17u5xc6u-master-0  dpkg: warning: version '23.10-3.2.2.8_T' has bad syntax: invalid character in revision number
+dlc1lcwe17u5xc6u-master-0  dpkg: warning: version '23.10-3.2.2.8_T' has bad syntax: invalid character in revision number
+dlc1lcwe17u5xc6u-master-0  [prepare] tokenized snapshot exists; skipping tokenization
+dlc1lcwe17u5xc6u-master-0  [prepare] preparation complete
+dlc1lcwe17u5xc6u-master-0  dpkg: warning: version '23.10-3.2.2.8_T' has bad syntax: invalid character in revision number
+dlc1lcwe17u5xc6u-master-0  dpkg: warning: version '23.10-3.2.2.8_T' has bad syntax: invalid character in revision number
+dlc1lcwe17u5xc6u-master-0  dpkg: warning: version '23.10-3.2.2.8_T' has bad syntax: invalid character in revision number
+dlc1lcwe17u5xc6u-master-0  [prepare] workspace and tokenized dataset already exist; skipping preparation
+dlc1lcwe17u5xc6u-master-0  [train] stage=doremi-step2 config=/opt/dataflex/docker/configs/speed_doremi_step2.yaml steps=100 output=/mnt/workspace/dataflex-doremi-threeway-v18/checkpoints/doremi/step2/no-reuse
+dlc1lcwe17u5xc6u-master-0  pkgs=['llamafactory', 'llamafactory']
+dlc1lcwe17u5xc6u-master-0  to_uncache=['llamafactory.extras', 'llamafactory.extras.env', 'llamafactory', 'llamafactory.hparams.evaluation_args', 'llamafactory.hparams.generating_args', 'llamafactory.extras.constants', 'llamafactory.extras.logging', 'llamafactory.hparams.model_args', 'llamafactory.extras.misc', 'llamafactory.extras.packages', 'llamafactory.hparams.training_args', 'llamafactory.hparams.parser', 'llamafactory.hparams']
+dlc1lcwe17u5xc6u-master-0  [PatchTrainer] Using trainer type: 'dynamic_mix'
+dlc1lcwe17u5xc6u-master-0  INFO:dataflex.cli:Initializing distributed tasks at: dlc1lcwe17u5xc6u-master-0:23456
+dlc1lcwe17u5xc6u-master-0  W1101 20:17:38.533000 402 torch/distributed/run.py:763] 
+dlc1lcwe17u5xc6u-master-0  W1101 20:17:38.533000 402 torch/distributed/run.py:763] *****************************************
+dlc1lcwe17u5xc6u-master-0  W1101 20:17:38.533000 402 torch/distributed/run.py:763] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+dlc1lcwe17u5xc6u-master-0  W1101 20:17:38.533000 402 torch/distributed/run.py:763] *****************************************

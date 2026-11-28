@@ -1,0 +1,17 @@
+{
+  "bundle": "v24",
+  "archive": "/tmp/dataflex-pai-unified-v24.tgz",
+  "source_stage": "/tmp/dataflex-unified-v24.lxc_791w",
+  "bytes": 9015868,
+  "sha256": "a90827ed61983fbd37af23d850b5e990284c71483b7dbeb6db7a2a7ab42b6270",
+  "purpose": "Unified 1x8 baseline, ODM cumulative loader/prefetch, DoReMi cumulative loader/loss/prefetch; 45 runs plus matched reference/preflight",
+  "changed_files_sha256": {
+    "src/dataflex/train/trainer/mix_trainer.py": "30536fe0f5cedf5d386cdb58894afefd381532ca99b8f3742fe0f600024c736c",
+    "src/dataflex/train/performance.py": "ba29390a49d7fab1f26c88df0f4d4a3c67d4d5b3f9227fc756877c25f53e79b1",
+    "docker/benchmark_ab.sh": "7cc077e3228430de0b01ba45d5fa52d1ab124d06a5817dfa4a8ba082b2d54de7",
+    "docker/benchmark_unified.sh": "62c1a206b0f25721d661342fa3374fef66ab26cdf9029b74f37bf0f0f365b380",
+    "infra/submit_pai_smoke_4x4.sh": "8f30feb878d1cf306753d4278d7a64255ef903d67ed7a4aa0884d8ef7fbb2f33",
+    "tests/test_doremi_forward_prefetch.py": "a21d5a37269854b56a170cea6cd54f3499e8cab9dd2b58ee108e4987fe6ca77e",
+    "tests/check_doremi_forward_prefetch_distributed.py": "50d1e5d19dabcdde82cad88b9f7ad203aadd9c9798852310bc81e7dcbc00c8f3"
+  }
+}

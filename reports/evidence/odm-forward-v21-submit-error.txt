@@ -1,0 +1,4 @@
+PAI CreateJob rejected at priority 6 (HTTP 400):
+CheckConfigFromAIWorkspace: failed to check priority config from aiworkspace,
+err: failed to check priority from aiworkspace, resolution policy PickLowest.
+RequestId: 01A1B9D1-FC24-87F0-8B6B-8BBA7E981348

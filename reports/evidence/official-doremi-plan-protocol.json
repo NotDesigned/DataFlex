@@ -1,0 +1,60 @@
+{
+  "paper": {
+    "title": "DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining",
+    "url": "https://arxiv.org/html/2305.10429",
+    "algorithm": "Algorithm 1: sample from fixed uniform domain probabilities; update alpha and proxy at every step; no loader reconstruction interval specified",
+    "reference_proxy_parameters": 280000000,
+    "global_batch": 512,
+    "max_sequence_length": 1024,
+    "pile_training_steps": 200000,
+    "glam_training_steps": 300000,
+    "optimizer": "Adafactor",
+    "alpha_step_size": 1.0,
+    "alpha_smoothing": 0.001
+  },
+  "author_public_reimplementation": {
+    "url": "https://github.com/sangmichaelxie/doremi",
+    "dataloader": "https://github.com/sangmichaelxie/doremi/blob/main/doremi/dataloader.py",
+    "sample_script": "https://github.com/sangmichaelxie/doremi/blob/main/scripts/runs/run_pile_doremi120M.sh",
+    "note": "Public PyTorch reimplementation differs from original Google JAX experiments. Example uses fixed pile_uniform config, 8 GPUs, per-device batch64, accumulation1, 1 loader worker, 1024 length; random source indices generated in blocks of8192."
+  },
+  "new_benchmark": {
+    "job_id": "dlc1kubrpnx8jzvu",
+    "plan_lifetimes": [
+      10,
+      50,
+      "full"
+    ],
+    "alpha_update_every_optimizer_step": true,
+    "policy_warmup_steps": 0,
+    "training_steps_per_run": 100,
+    "timed_steps": [
+      21,
+      100
+    ],
+    "timed_step_count": 80,
+    "variants": [
+      "no-reuse",
+      "loader-only",
+      "loader-and-proxy"
+    ],
+    "repetitions_per_variant_per_lifetime": 3,
+    "total_training_steps": 2700,
+    "nominal_processed_tokens": 88473600,
+    "loader_workers_per_rank": 4,
+    "world_size": 16,
+    "model_parameters": 494032768,
+    "global_batch": 16,
+    "sequence_length": 2048,
+    "kept_implementation_alpha_step_size": 0.5,
+    "kept_implementation_alpha_smoothing": 0.01,
+    "limitations": [
+      "finite quota plans differ from independent categorical paper samples",
+      "model, batch, sequence length, optimizer, learning rate and alpha hyperparameters are not a paper reproduction",
+      "all timing comparisons are within one fixed plan lifetime",
+      "no proxy-only variant",
+      "three repetitions are descriptive; rotating positions do not balance all carryover effects"
+    ]
+  },
+  "verified_utc": "2026-11-02T04:01:08.542585+00:00"
+}

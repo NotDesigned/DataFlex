@@ -1,0 +1,22 @@
+{
+  "description": "DoReMi Step 2: average domain weights for Step 3",
+  "update_times": 10,
+  "domain_names": [
+    "slimpajama_common_crawl",
+    "slimpajama_c4",
+    "slimpajama_stackexchange",
+    "slimpajama_wikipedia",
+    "slimpajama_github",
+    "slimpajama_arxiv",
+    "slimpajama_book"
+  ],
+  "average_weights": [
+    0.23215861002707805,
+    0.2821751195618782,
+    0.09942723598961929,
+    0.05750789975892204,
+    0.029998251538553313,
+    0.04716528713473569,
+    0.2515675959892135
+  ]
+}

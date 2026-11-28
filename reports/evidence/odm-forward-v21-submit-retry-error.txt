@@ -1,0 +1,6 @@
+Error: SDKError:
+   StatusCode: 400
+   Code: BadRequest
+   Message: code: 400, CheckConfigFromAIWorkspace: failed to check priority config from aiworkspace, err: failed to check priority from aiworkspace, resolution policy PickLowest request id: 01A1B9D3-4806-8380-9B1D-552778054E97
+   Data: {"Code":"BadRequest","Message":"CheckConfigFromAIWorkspace: failed to check priority config from aiworkspace, err: failed to check priority from aiworkspace, resolution policy PickLowest","RequestId":"01A1B9D3-4806-8380-9B1D-552778054E97"}
+

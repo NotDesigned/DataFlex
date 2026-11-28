@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DataFlex 框架、DoReMi 与 ODM 深度技术分析报告</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --surface-alt: #f1f5f9;
+    --border: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --primary: #2563eb;
+    --primary-soft: #eff6ff;
+    --primary-border: #bfdbfe;
+    --indigo: #4f46e5;
+    --indigo-soft: #eef2ff;
+    --emerald: #059669;
+    --emerald-soft: #ecfdf5;
+    --emerald-border: #a7f3d0;
+    --amber: #d97706;
+    --amber-soft: #fffbeb;
+    --amber-border: #fde68a;
+    --rose: #e11d48;
+    --rose-soft: #fff1f2;
+    --rose-border: #fecdd3;
+    --violet: #7c3aed;
+    --violet-soft: #f5f3ff;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
+    --radius: 12px;
+    --radius-sm: 8px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 15px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.68;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    max-width: 1460px;
+    margin: 0 auto;
+    min-height: 100vh;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 24px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .brand {
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--primary);
+    background: var(--primary-soft);
+    border: 1px solid var(--primary-border);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .brand h1 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--text);
+  }
+
+  .brand p {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+  }
+
+  .toc-group-title {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    margin: 8px 0 6px 8px;
+  }
+
+  .toc-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .toc-list a {
+    display: block;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.86rem;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border-left: 3px solid transparent;
+    transition: all 0.15s ease;
+  }
+
+  .toc-list a:hover {
+    background: var(--surface-alt);
+    color: var(--text);
+  }
+
+  .toc-list a.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+    border-left-color: var(--primary);
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.76rem;
+    color: var(--text-muted);
+  }
+
+  /* Main Content */
+  .main {
+    padding: 36px 44px 72px;
+    max-width: 1140px;
+  }
+
+  /* Hero Header */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1d4ed8 100%);
+    color: #fff;
+    padding: 34px 38px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-md);
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -60px;
+    top: -60px;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(96,165,250,0.24) 0%, rgba(96,165,250,0) 70%);
+    pointer-events: none;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .hero-tag {
+    font-size: 0.76rem;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #e2e8f0;
+  }
+
+  .hero h2 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.28;
+    margin-bottom: 10px;
+  }
+
+  .hero p {
+    color: #cbd5e1;
+    font-size: 0.96rem;
+    max-width: 860px;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 34px;
+  }
+
+  .kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .kpi-label {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .kpi-value {
+    font-size: 1.55rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1.2;
+  }
+
+  .kpi-value.blue { color: var(--primary); }
+  .kpi-value.emerald { color: var(--emerald); }
+  .kpi-value.violet { color: var(--violet); }
+  .kpi-value.amber { color: var(--amber); }
+
+  .kpi-sub {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    margin-top: 6px;
+  }
+
+  /* Sections */
+  section {
+    margin-bottom: 42px;
+    scroll-margin-top: 24px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .section-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 800;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .section-header h3 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  h4 {
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 20px 0 10px;
+  }
+
+  p {
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Cards & Grids */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 18px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+
+  /* Callouts */
+  .callout {
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-left: 4px solid;
+    font-size: 0.92rem;
+  }
+
+  .callout-title {
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .callout.info {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: #1e3a8a;
+  }
+
+  .callout.warn {
+    background: var(--amber-soft);
+    border-color: var(--amber);
+    color: #78350f;
+  }
+
+  .callout.bug {
+    background: var(--rose-soft);
+    border-color: var(--rose);
+    color: #881337;
+  }
+
+  .callout.ok {
+    background: var(--emerald-soft);
+    border-color: var(--emerald);
+    color: #064e3b;
+  }
+
+  .callout p {
+    color: inherit;
+    margin-bottom: 4px;
+  }
+  .callout p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Inline code & Code blocks */
+  code {
+    font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+    font-size: 0.85em;
+    background: var(--surface-alt);
+    color: #be123c;
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 16px 18px;
+    border-radius: var(--radius-sm);
+    overflow-x: auto;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    margin: 12px 0;
+  }
+
+  pre code {
+    background: transparent;
+    color: inherit;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  .code-comment { color: #94a3b8; }
+  .code-kw { color: #93c5fd; font-weight: 600; }
+  .code-fn { color: #fde047; }
+  .code-str { color: #86efac; }
+  .code-hl { background: rgba(244, 63, 94, 0.22); display: inline-block; width: 100%; padding: 0 4px; border-left: 3px solid #fb7185; }
+  .code-fix { background: rgba(16, 185, 129, 0.2); display: inline-block; width: 100%; padding: 0 4px; border-left: 3px solid #34d399; }
+
+  /* Math Box */
+  .math-box {
+    background: #f8fafc;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    margin: 12px 0;
+    font-family: "Cambria Math", "Latin Modern Math", Georgia, serif;
+    font-size: 1.02rem;
+    color: var(--text);
+    overflow-x: auto;
+  }
+
+  .math-box .math-label {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    padding: 0 4px;
+    font-size: 0.92em;
+  }
+  .frac > span:first-child {
+    border-bottom: 1px solid var(--text);
+    padding-bottom: 1px;
+  }
+  .frac > span:last-child {
+    padding-top: 1px;
+  }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin: 14px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: var(--surface);
+  }
+
+  th, td {
+    padding: 11px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  th {
+    background: var(--surface-alt);
+    color: var(--text);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  tr:hover td {
+    background: #f8fafc;
+  }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Badges */
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-blue { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
+  .badge-green { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); border: 1px solid var(--amber-border); }
+  .badge-rose { background: var(--rose-soft); color: var(--rose); border: 1px solid var(--rose-border); }
+  .badge-violet { background: var(--violet-soft); color: var(--violet); border: 1px solid #ddd6fe; }
+
+  /* SVG Diagram Container */
+  .diagram-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin: 16px 0;
+    box-shadow: var(--shadow-sm);
+    overflow-x: auto;
+  }
+
+  .diagram-caption {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  /* Interactive Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 9px 16px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+
+  .tab-btn:hover {
+    color: var(--text);
+  }
+
+  .tab-btn.active {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+
+  .tab-panel {
+    display: none;
+  }
+
+  .tab-panel.active {
+    display: block;
+  }
+
+  /* Filter Pills */
+  .filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    align-items: center;
+  }
+
+  .pill-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--text-secondary);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pill-btn.active, .pill-btn:hover {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: #fff;
+  }
+
+  /* Bar Visualization */
+  .bar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 12px 0;
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 130px;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.86rem;
+  }
+
+  .bar-label {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .bar-track {
+    height: 22px;
+    background: var(--surface-alt);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bar-fill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 0.4s ease;
+  }
+
+  .bar-val {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  ul.clean-list {
+    padding-left: 20px;
+    color: var(--text-secondary);
+    margin-bottom: 12px;
+  }
+
+  ul.clean-list li {
+    margin-bottom: 6px;
+  }
+
+  details {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    margin: 10px 0;
+    padding: 10px 16px;
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--text);
+    font-size: 0.92rem;
+    user-select: none;
+  }
+
+  details[open] summary {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  @media (max-width: 1024px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+    .sidebar {
+      position: static;
+      height: auto;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+    }
+    .main {
+      padding: 24px 20px 56px;
+    }
+    .kpi-grid, .grid-2, .grid-3 {
+      grid-template-columns: 1fr;
+    }
+    .bar-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+    .bar-val {
+      text-align: left;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <!-- Sidebar Navigation -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-badge">CSCI5540 技术剖析</div>
+      <h1>DataFlex 架构与动态混合算法报告</h1>
+      <p>Framework · DoReMi · ODM · Systems</p>
+    </div>
+
+    <div>
+      <div class="toc-group-title">一、框架架构</div>
+      <ul class="toc-list">
+        <li><a href="#sec-overview" class="active">1. 定位与整体架构</a></li>
+        <li><a href="#sec-hooks">2. 零侵入注入与三道接缝</a></li>
+        <li><a href="#sec-datapaths">3. 数据管线与五大 Trainer</a></li>
+      </ul>
+
+      <div class="toc-group-title">二、核心混合算法</div>
+      <ul class="toc-list">
+        <li><a href="#sec-doremi">4. DoReMi 算法与源码剖析</a></li>
+        <li><a href="#sec-odm">5. ODM 算法与源码剖析</a></li>
+        <li><a href="#sec-compare">6. DoReMi vs ODM 全维对比</a></li>
+      </ul>
+
+      <div class="toc-group-title">三、缺陷修复与系统优化</div>
+      <ul class="toc-list">
+        <li><a href="#sec-bugs">7. 原生实现缺陷与语义辨析</a></li>
+        <li><a href="#sec-profiling">8. Profiling 瓶颈与三项优化</a></li>
+        <li><a href="#sec-results">9. 多卡吞吐实测与消融结果</a></li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      基于仓库源码 <code>src/dataflex/</code> 及 H200 实测数据整理<br>
+      单元测试状态：<strong>24 / 24 Passed</strong>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="hero-tags">
+        <span class="hero-tag">LLaMA-Factory 动态训练扩展</span>
+        <span class="hero-tag">NeurIPS 2026 Dataset &amp; Benchmark</span>
+        <span class="hero-tag">DoReMi &amp; ODM 深度拆解</span>
+        <span class="hero-tag">Systems Profiling &amp; Ablation</span>
+      </div>
+      <h2>DataFlex 框架机制、DoReMi / ODM 算法实现与系统优化深度报告</h2>
+      <p>
+        本报告基于本地 <code>DataFlex</code> 源码进行逐层剖析：首先拆解 DataFlex 如何在不克隆训练循环的前提下接管 LLaMA-Factory 与 HuggingFace Trainer；随后深入对比 <strong>DoReMi（损失空间重加权 + 代理模型学习配比）</strong> 与 <strong>ODM（输入空间在线多臂老虎机采样）</strong> 的数学公式与代码映射；最后总结源码中发现的原生实现缺陷、分布式边界瓶颈及三项通用系统级加速方案。
+      </p>
+    </header>
+
+    <!-- KPI Cards -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">框架组件生态</div>
+        <div class="kpi-value blue">4 大族 / 37+ 预设</div>
+        <div class="kpi-sub">Select · Mix · Weight · Reorder + Lego 组合管线</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">更新步首 Batch I/O 阻塞（原生）</div>
+        <div class="kpi-value amber">93.60 ms</div>
+        <div class="kpi-sub">正常步仅 2~4 ms；重建 DataLoader 销毁 Worker 池所致</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">ODM 累积吞吐提升（1×8 H200）</div>
+        <div class="kpi-value emerald">+139.99% / +19.70%</div>
+        <div class="kpi-sub">窗口 U=1（高频更新）/ U=10（Worker 复用 + 前向预取）</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">DoReMi 累积吞吐提升（1×8 H200）</div>
+        <div class="kpi-value violet">+26.06% / +16.69%</div>
+        <div class="kpi-sub">10 步计划 / 全程单计划（叠加 Proxy Loss 零冗余复用）</div>
+      </div>
+    </div>
+
+    <!-- Section 1 -->
+    <section id="sec-overview">
+      <div class="section-header">
+        <span class="section-num">1</span>
+        <h3>DataFlex 定位与整体系统架构</h3>
+      </div>
+
+      <p>
+        <strong>DataFlex</strong> 是构建在 <code>LLaMA-Factory</code> 之上的数据中心（Data-Centric）大模型动态训练框架。在大模型预训练（PT）与指令微调（SFT）中，传统流水线在训练前便将数据集静态固化；而 DataFlex 将<strong>数据调度策略</strong>直接嵌入训练闭环（In-the-Loop），使模型当前的损失、梯度或隐层表示能够实时反哺下一阶段的样本筛选、多域配比、课程排序与损失重加权。
+      </p>
+
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0;">
+          <h4 style="margin-top:0;">与上游 DataFlow 的生态分工</h4>
+          <p style="margin-bottom:8px;">
+            工作区同时包含 <code>DataFlow</code> 与 <code>DataFlex</code> 两个独立项目，二者无代码耦合，通过标准化 JSON/JSONL 数据格式衔接：
+          </p>
+          <ul class="clean-list" style="margin-bottom:0;">
+            <li><strong>DataFlow（离线数据准备）</strong>：算子化管线，负责文档解析、去重清洗、质量打分、QA/CoT 合成与格式对齐。</li>
+            <li><strong>DataFlex（在线训练调度）</strong>：消费多域或带分数的训练数据，在优化器步（Optimizer Step）粒度动态控制<strong>喂给模型什么数据</strong>及<strong>每个样本对梯度贡献多少权重</strong>。</li>
+          </ul>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h4 style="margin-top:0;">Registry 注册与签名依赖注入</h4>
+          <p style="margin-bottom:8px;">
+            <code>src/dataflex/core/registry.py</code> 维护全局单例 <code>REGISTRY</code>，统一管理 <code>selector</code>、<code>mixer</code>、<code>weighter</code>、<code>reorder</code> 四类算子：
+          </p>
+          <ul class="clean-list" style="margin-bottom:0;">
+            <li>通过装饰器（如 <code>@register_mixer("doremi")</code>）在包导入时自动注册。</li>
+            <li><code>REGISTRY.build()</code> 利用 <code>inspect.signature(cls.__init__)</code> 自动求交过滤参数，并将运行期对象（<code>accelerator</code>、<code>dataset</code>、<code>mixture_manager</code>）覆盖静态 YAML 配置（<code>components.yaml</code>），使静态与动态组件共享同一套构造协议。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Architecture SVG -->
+      <div class="diagram-card">
+        <svg viewBox="0 0 980 340" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
+            </marker>
+            <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+            </marker>
+          </defs>
+
+          <!-- Background Lanes -->
+          <rect x="15" y="15" width="215" height="310" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+          <text x="122" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">1. 启动与热补丁层 (CLI / Launcher)</text>
+
+          <rect x="255" y="15" width="245" height="310" rx="12" fill="#eff6ff" stroke="#93c5fd"/>
+          <text x="377" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">2. 数据层与快照管理 (Data Layer)</text>
+
+          <rect x="525" y="15" width="220" height="310" rx="12" fill="#f5f3ff" stroke="#c4b5fd"/>
+          <text x="635" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#5b21b6">3. 训练接缝层 (Trainer Seams)</text>
+
+          <rect x="770" y="15" width="195" height="310" rx="12" fill="#ecfdf5" stroke="#6ee7b7"/>
+          <text x="867" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">4. 策略组件层 (Registry)</text>
+
+          <!-- Column 1 Nodes -->
+          <rect x="32" y="62" width="180" height="52" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+          <text x="122" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">dataflex-cli / launcher.py</text>
+          <text x="122" y="102" text-anchor="middle" font-size="11" fill="#64748b">解析 YAML + torchrun 多卡分发</text>
+
+          <rect x="32" y="136" width="180" height="58" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+          <text x="122" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">patch_finetune_params()</text>
+          <text x="122" y="176" text-anchor="middle" font-size="11" fill="#64748b">子类替换 Args + sys.modules 清缓存</text>
+
+          <rect x="32" y="216" width="180" height="86" rx="8" fill="#ffffff" stroke="#94a3b8"/>
+          <text x="122" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">patch_trainer &amp; get_dataset</text>
+          <text x="122" y="257" text-anchor="middle" font-size="11" fill="#64748b">原位覆盖 SFT / PT workflow 中</text>
+          <text x="122" y="274" text-anchor="middle" font-size="11" fill="#64748b">CustomTrainer 与 get_dataset 符号</text>
+
+          <!-- Column 2 Nodes -->
+          <rect x="275" y="62" width="205" height="64" rx="8" fill="#ffffff" stroke="#60a5fa"/>
+          <text x="377" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">校验型分域快照 (domains/0..K)</text>
+          <text x="377" y="102" text-anchor="middle" font-size="11" fill="#475569">dataflex_tokenized.json 签名防错位</text>
+          <text x="377" y="117" text-anchor="middle" font-size="10.5" fill="#64748b">校验顺序、cutoff_len、packing</text>
+
+          <rect x="275" y="148" width="205" height="68" rx="8" fill="#ffffff" stroke="#60a5fa"/>
+          <text x="377" y="170" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">MixedProportionManager</text>
+          <text x="377" y="188" text-anchor="middle" font-size="11" fill="#475569">按概率 p 抽样生成 (domain, row) 表</text>
+          <text x="377" y="204" text-anchor="middle" font-size="10.5" fill="#64748b">_MixedSnapshot 注入 domain_id</text>
+
+          <rect x="275" y="236" width="205" height="66" rx="8" fill="#ffffff" stroke="#60a5fa"/>
+          <text x="377" y="258" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">DataLoader / ReusableLoader</text>
+          <text x="377" y="276" text-anchor="middle" font-size="11" fill="#475569">SeedableRandomSampler 多卡分片</text>
+          <text x="377" y="292" text-anchor="middle" font-size="10.5" fill="#64748b">_StageIterator 托管当前阶段数据</text>
+
+          <!-- Column 3 Nodes -->
+          <rect x="543" y="62" width="184" height="56" rx="8" fill="#ffffff" stroke="#a78bfa"/>
+          <text x="635" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">Seam 1: train()</text>
+          <text x="635" y="102" text-anchor="middle" font-size="11" fill="#475569">预置 max_steps 对齐 LR 周期</text>
+
+          <rect x="543" y="138" width="184" height="74" rx="8" fill="#ffffff" stroke="#a78bfa"/>
+          <text x="635" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">Seam 2: get_batch_samples()</text>
+          <text x="635" y="178" text-anchor="middle" font-size="11" fill="#475569">忽略上游迭代器，在边界步触发</text>
+          <text x="635" y="195" text-anchor="middle" font-size="11" fill="#475569">dataflex_next_indices()</text>
+
+          <rect x="543" y="232" width="184" height="70" rx="8" fill="#ffffff" stroke="#a78bfa"/>
+          <text x="635" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#4c1d95">Seam 3: compute_loss / step</text>
+          <text x="635" y="272" text-anchor="middle" font-size="11" fill="#475569">DoReMi 逐域重加权 &amp; 同批评分</text>
+          <text x="635" y="289" text-anchor="middle" font-size="11" fill="#475569">ODM 记录 (loss, domain_id)</text>
+
+          <!-- Column 4 Nodes -->
+          <rect x="786" y="62" width="162" height="52" rx="8" fill="#ffffff" stroke="#34d399"/>
+          <text x="867" y="84" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Selectors (15)</text>
+          <text x="867" y="101" text-anchor="middle" font-size="10.5" fill="#475569">LESS / NICE / Loss / Cluster</text>
+
+          <rect x="786" y="126" width="162" height="56" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+          <text x="867" y="148" text-anchor="middle" font-size="12" font-weight="800" fill="#065f46">Mixers (5)</text>
+          <text x="867" y="166" text-anchor="middle" font-size="11" font-weight="600" fill="#047857">DoReMi / ODM / DynamicMoE</text>
+
+          <rect x="786" y="194" width="162" height="48" rx="8" fill="#ffffff" stroke="#34d399"/>
+          <text x="867" y="215" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Weighters (7)</text>
+          <text x="867" y="231" text-anchor="middle" font-size="10.5" fill="#475569">Loss / ADAPT / JointUpdate</text>
+
+          <rect x="786" y="254" width="162" height="48" rx="8" fill="#ffffff" stroke="#34d399"/>
+          <text x="867" y="275" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">Reorders (10) &amp; Lego</text>
+          <text x="867" y="291" text-anchor="middle" font-size="10.5" fill="#475569">SAW / Folding / ScoreBoard</text>
+
+          <!-- Arrows -->
+          <line x1="122" y1="114" x2="122" y2="134" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <line x1="122" y1="194" x2="122" y2="214" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <line x1="212" y1="255" x2="272" y2="185" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+          <line x1="212" y1="265" x2="540" y2="175" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow-blue)"/>
+          <line x1="377" y1="126" x2="377" y2="146" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+          <line x1="377" y1="216" x2="377" y2="234" stroke="#2563eb" stroke-width="1.5" marker-end="url(#arrow-blue)"/>
+          <line x1="480" y1="268" x2="540" y2="185" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+          <line x1="727" y1="168" x2="783" y2="154" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-blue)"/>
+          <line x1="783" y1="164" x2="727" y2="255" stroke="#059669" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+        </svg>
+        <div class="diagram-caption">图 1：DataFlex 四层解耦架构 —— 热补丁入口、分域快照管线、三接缝训练循环钩子与策略注册表</div>
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section id="sec-hooks">
+      <div class="section-header">
+        <span class="section-num">2</span>
+        <h3>零侵入式 Monkey-Patching 与训练循环“三道接缝”</h3>
+      </div>
+
+      <p>
+        DataFlex 在架构演进上做过一次非常关键的重构（详见 <code>src/dataflex/train/hooks.py</code> 与 <code>dynamic_params.py</code> 的模块注释）：早期版本为了在训练中途更换数据，曾将 HuggingFace <code>Trainer._inner_training_loop</code>（约 530 行）完整拷贝了三份，导致每次升级 <code>transformers</code> 或 <code>llamafactory</code> 都会崩溃。当前架构改为<strong>启动期符号热替换 + 运行期三道方法接缝（Three Seams）</strong>，完全兼容 <code>transformers</code> v4.55 至 v5.6。
+      </p>
+
+      <div class="grid-3">
+        <div class="card" style="margin-bottom:0;">
+          <span class="badge badge-blue">启动期补丁 1</span>
+          <h4 style="margin-top:8px;">参数类继承替换 + 清模块缓存</h4>
+          <p style="font-size:0.88rem; margin-bottom:0;">
+            <code>cli.py:patch_finetune_params()</code> 用子类 <code>DynamicFinetuningArguments</code> 和 <code>DataArguments</code> 替换 LLaMA-Factory 原生类，并通过 <code>uncache()</code> 清空 <code>sys.modules</code> 中已导入的下游模块缓存，既注入了 <code>train_type</code>、<code>warmup_step</code>、<code>update_step</code> 等动态参数，又自动继承上游新增字段。
+          </p>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <span class="badge badge-violet">启动期补丁 2</span>
+          <h4 style="margin-top:8px;">五处 Trainer 引用同步覆盖</h4>
+          <p style="font-size:0.88rem; margin-bottom:0;">
+            <code>patch_trainer(train_type)</code> 同时覆盖 <code>sft.trainer</code>、<code>sft</code> 包导出、<code>sft.workflow</code>、<code>pt.trainer</code> 与 <code>pt.workflow</code> 五处符号引用，确保无论预训练（PT）还是微调（SFT）都实例化 DataFlex 的专用 Trainer；多卡时 <code>torchrun</code> 拉起 <code>launcher.py</code> 在每个子进程重复相同补丁。
+          </p>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <span class="badge badge-green">运行期核心机制</span>
+          <h4 style="margin-top:8px;">DataflexTrainerMixin 三道接缝</h4>
+          <p style="font-size:0.88rem; margin-bottom:0;">
+            ① <strong><code>train()</code></strong>：训练开始前将 <code>dataflex_step_budget()</code> 写入 <code>args.max_steps</code>，保证 Cosine 学习率周期与 Warmup 比例准确；<br>
+            ② <strong><code>get_batch_samples()</code></strong>：抛弃上游传入的 <code>epoch_iterator</code>，改从自托管的 <code>_StageIterator</code> 拉取数据；<br>
+            ③ <strong><code>compute_loss / training_step</code></strong>：由子类按需介入损失重加权与反馈记录。
+          </p>
+        </div>
+      </div>
+
+      <div class="callout info">
+        <div class="callout-title">关键设计巧思：为什么拦截 <code>get_batch_samples()</code> 而不是重写循环？</div>
+        <p>
+          HuggingFace <code>Trainer</code> 在每个优化器步（含梯度累积的多个 microbatch）开始时调用一次 <code>get_batch_samples(epoch_iterator, num_batches, device)</code>。<code>DataflexTrainerMixin</code> 在此处先调用子类的 <code>dataflex_next_indices(model_wrapped, global_step)</code>（此时上一轮梯度已清零、DDP 参数已同步）；若到达更新边界则打开新的阶段 DataLoader 包装为 <code>_StageIterator</code>，随后把 <code>_StageIterator</code> 交回给 <code>super().get_batch_samples()</code>。这样既实现了<strong>运行期任意时刻热切换数据集</strong>，又完整保留了上游跨 rank 统计有效 token 数（<code>num_items_in_batch</code>）的损失归一化逻辑。
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 3 -->
+    <section id="sec-datapaths">
+      <div class="section-header">
+        <span class="section-num">3</span>
+        <h3>数据管线与五大专用 Trainer 对比</h3>
+      </div>
+
+      <p>
+        DataFlex 根据数据操作作用在<strong>索引空间（Index Space）</strong>还是<strong>损失空间（Loss Space）</strong>，提供了五种动态训练模式（外加默认 <code>static</code> 模式）。其中 <code>dynamic_mix</code> 与其余家族在底层数据结构上存在本质差异：
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>训练模式 (<code>train_type</code>)</th>
+              <th>注入 Trainer</th>
+              <th>数据加载入口</th>
+              <th>底层数据集形态</th>
+              <th>核心控制空间与职责</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>dynamic_select</code></td>
+              <td><code>SelectTrainer</code></td>
+              <td>原生 <code>get_dataset</code></td>
+              <td>合并后的单一 <code>Dataset</code></td>
+              <td><span class="badge badge-blue">索引空间</span> 每隔 <code>update_step</code> 返回子集索引列表 <code>Subset(dataset, indices)</code>（如 LESS、NICE、Loss、TracIn）。</td>
+            </tr>
+            <tr>
+              <td><strong><code>dynamic_mix</code></strong></td>
+              <td><strong><code>MixTrainer</code></strong></td>
+              <td><strong><code>loader.get_dataset</code></strong></td>
+              <td><code>train_dataset=None</code> + 分域字典 <code>per_source_pp</code></td>
+              <td><span class="badge badge-green">输入配比 + 损失空间</span> 由 <code>MixedProportionManager</code> 按域概率抽样重建 <code>_MixedSnapshot</code>，返回哨兵 <code>WHOLE_DATASET</code>。</td>
+            </tr>
+            <tr>
+              <td><code>dynamic_weight</code></td>
+              <td><code>WeightTrainer</code></td>
+              <td>原生 <code>get_dataset</code></td>
+              <td>合并后的单一 <code>Dataset</code></td>
+              <td><span class="badge badge-violet">损失空间</span> 不改变数据顺序或采样，仅重写 <code>training_step</code> 计算逐样本权重（如 Loss、ADAPT、Joint-Update-Aware）。</td>
+            </tr>
+            <tr>
+              <td><code>dynamic_reorder</code></td>
+              <td><code>ReorderTrainer</code></td>
+              <td>静态用 <code>make_reorder_get_dataset</code>；动态用原生</td>
+              <td>合并后的单一 <code>Dataset</code> + <code>SequentialSampler</code></td>
+              <td><span class="badge badge-amber">课程顺序空间</span> 不增删样本，按 7 种课程模式（Sorting/Folding/Zigzag/Stair/SAW 等）排列样本顺序。</td>
+            </tr>
+            <tr>
+              <td><code>dynamic_lego</code></td>
+              <td><code>LegoTrainer</code></td>
+              <td><code>lego_get_dataset</code></td>
+              <td>拼接单数据集 + <code>DomainLabeledDataset</code></td>
+              <td><span class="badge badge-rose">全空间可组合管线</span> 强制按 <code>Select → Mix → Reorder</code> 变换索引，再将所有损失层权重相乘 ∏<sub><i>k</i></sub> <i>w</i><sub><i>i</i></sub><sup>(<i>k</i>)</sup> ℓ<sub><i>i</i></sub>，共享 <code>ScoreBoard</code> 避免重复前向。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0;">
+          <h4 style="margin-top:0;"><code>loader.py</code> 的分域 Tokenized Snapshot 签名机制</h4>
+          <p style="font-size:0.89rem; margin-bottom:0;">
+            在多域预训练中，<code>init_mixture_proportions</code> 是<strong>按位置下标对齐</strong>数据域的。若直接按目录名排序读取缓存，极易因字母序错位导致张冠李戴（例如把 Common Crawl 的高权重赋给 ArXiv）。因此 <code>loader.py</code> 将各域保存至结构化目录 <code>domains/0, domains/1, ...</code>，并在最后写入清单 <code>dataflex_tokenized.json</code>，严格校验 <code>dataset</code> 列表顺序、<code>cutoff_len</code>、<code>packing</code> 与 <code>tokenizer</code> 签名，不匹配则立即拒绝加载。
+          </p>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h4 style="margin-top:0;"><code>MixedProportionManager.rebuild()</code> 有限采样计划</h4>
+          <p style="font-size:0.89rem; margin-bottom:0;">
+            每次规划窗口需要 <i>N</i> = <i>B</i><sub>global</sub> × <i>U</i> 条样本时，管理器不拷贝底层 Token 数据，而是构建长度为 <i>N</i> 的轻量索引表 <code>index_table: List[(domain_id, row_id)]</code>：前 <i>K</i> − 1 个域按 ⌊<i>N</i> · <i>p</i><sub><i>i</i></sub>⌋ 向下取整有放回抽样（<code>replace=True</code>），<strong>第 <i>K</i> 个域吸收剩余配额 <i>N</i> − ∑<sub><i>i</i>=1</sub><sup><i>K</i>−1</sup> <i>n</i><sub><i>i</i></sub></strong>，最后用 <code>rng.permutation</code> 全局打乱并封装为只读视图 <code>_MixedSnapshot</code>（读取时动态注入 <code>item['domain_id'] = si</code>）。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: DoReMi -->
+    <section id="sec-doremi">
+      <div class="section-header">
+        <span class="section-num">4</span>
+        <h3>DoReMi 算法原理与 DataFlex 实现深度剖析</h3>
+      </div>
+
+      <p>
+        <strong>DoReMi（Domain Reweighting with Minimax Optimization, Xie et al., 2023）</strong> 采用群体分布鲁棒优化（Group DRO）思想，通过一个小型代理模型（Proxy）相对于冻结参考模型（Reference）的<strong>逐 Token 正截断超额损失（Excess Loss）</strong>来搜寻最优数据域配比。
+      </p>
+
+      <!-- DoReMi 3-Stage SVG -->
+      <div class="diagram-card">
+        <svg viewBox="0 0 960 225" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+          <!-- Stage 1 -->
+          <rect x="20" y="24" width="275" height="175" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="20" y="24" width="275" height="34" rx="12" fill="#e2e8f0"/>
+          <text x="157" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">Stage 1：训练 Reference 模型</text>
+          <text x="38" y="82" font-size="12" fill="#334155">• 配置：<tspan font-family="monospace">static_mix: true</tspan></text>
+          <text x="38" y="104" font-size="12" fill="#334155">• 采样：固定基准/均匀比例 p₀ = 1/K</text>
+          <text x="38" y="126" font-size="12" fill="#334155">• 训练方式：标准交叉熵损失</text>
+          <text x="38" y="148" font-size="12" fill="#334155">• 产物：冻结参考模型权重 θ_ref</text>
+          <text x="38" y="176" font-size="11.5" font-weight="700" fill="#059669">系统开销 = Baseline（无额外前向）</text>
+
+          <!-- Arrow 1->2 -->
+          <line x1="295" y1="112" x2="338" y2="112" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+          <text x="316" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">冻结 θ_ref</text>
+
+          <!-- Stage 2 -->
+          <rect x="342" y="16" width="295" height="190" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+          <rect x="342" y="16" width="295" height="36" rx="12" fill="#2563eb"/>
+          <text x="489" y="39" text-anchor="middle" font-size="13" font-weight="800" fill="#ffffff">Stage 2：Proxy 动态重加权（核心开销段）</text>
+          <text x="358" y="76" font-size="12" fill="#1e3a8a">• 配置：<tspan font-family="monospace">component_name: doremi</tspan></text>
+          <text x="358" y="98" font-size="12" font-weight="700" fill="#1d4ed8">• 输入采样：始终返回均匀分布 u = 1/K！</text>
+          <text x="358" y="120" font-size="12" fill="#1e3a8a">• 损失空间：计算 max(ℓ_θ − ℓ_ref, 0) 更新 α_t</text>
+          <text x="358" y="142" font-size="12" fill="#1e3a8a">• 反向传播：用 α_t 对各域样本 Loss 重加权</text>
+          <text x="358" y="164" font-size="12" fill="#1e3a8a">• 产物：历史均值权重 ᾱ = (1/T) Σ α_t</text>
+          <text x="358" y="190" font-size="11.5" font-weight="700" fill="#dc2626">额外开销：Reference 前向 (+ 原生冗余 Proxy 前向)</text>
+
+          <!-- Arrow 2->3 -->
+          <line x1="637" y1="112" x2="680" y2="112" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)"/>
+          <text x="658" y="102" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2563eb">导出 ᾱ</text>
+
+          <!-- Stage 3 -->
+          <rect x="684" y="24" width="256" height="175" rx="12" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="684" y="24" width="256" height="34" rx="12" fill="#e2e8f0"/>
+          <text x="812" y="46" text-anchor="middle" font-size="13" font-weight="800" fill="#1e293b">Stage 3：训练最终目标模型</text>
+          <text x="702" y="82" font-size="12" fill="#334155">• 配置：<tspan font-family="monospace">static_mix: true</tspan></text>
+          <text x="702" y="104" font-size="12" fill="#334155">• 采样：固定使用 Stage 2 导出的 ᾱ</text>
+          <text x="702" y="126" font-size="12" fill="#334155">• 模型：无需加载 Reference 或 Proxy</text>
+          <text x="702" y="148" font-size="12" fill="#334155">• 训练方式：从头训练最终大模型</text>
+          <text x="702" y="176" font-size="11.5" font-weight="700" fill="#059669">系统开销 = Baseline（纯静态混合）</text>
+        </svg>
+        <div class="diagram-caption">图 2：DoReMi 三阶段执行流 —— 注意 Stage 2 中“采样概率保持均匀”与“损失权重动态更新”的职责分离</div>
+      </div>
+
+      <h4>4.1 核心数学公式与源码精确映射（<code>doremi_mixer.py</code> &amp; <code>mix_trainer.py</code>）</h4>
+
+      <div class="callout warn">
+        <div class="callout-title">核心概念澄清：DoReMi Stage 2 并不改变数据采样分布！</div>
+        <p>
+          阅读 <code>doremi_mixer.py:329-334</code> 可见，<code>DoremiMixer.mix()</code> 在更新完内部域权重 <code>self.domain_weights</code>（<i>α</i><sub><i>t</i></sub>）后，<strong>向 <code>MixTrainer</code> 返回的采样概率始终是均匀分布 <code>np.ones(k) / k</code></strong>。真正的动态权重 <i>α</i><sub><i>t</i></sub> 是通过 <code>MixTrainer.compute_loss()</code> 调用 <code>get_current_doremi_weights()</code> 在<strong>损失空间</strong>生效的；直到 Stage 3 才将平均后的 <i>ᾱ</i> 作为静态采样比例传入。
+        </p>
+      </div>
+
+      <div class="math-box">
+        <span class="math-label">步骤 1：逐 Token 正截断超额损失（<code>compute_batch_excess_losses</code>, L214–275）</span>
+        对域 <i>i</i> ∈ {1, …, <i>K</i>} 中的有效预测位置集合 <i>V</i>(<i>x</i>)（即 <code>shift_labels != -100</code>），先在 <strong>Token 级别</strong>截断负值，再跨全卡聚合求均值：
+        <div style="margin-top:8px;">
+          <i>λ</i><sub><i>t</i>,<i>i</i></sub> =
+          <span class="frac">
+            <span>∑<sub><i>x</i> ∈ <i>B</i><sub><i>i</i></sub></sub> ∑<sub><i>j</i> ∈ <i>V</i>(<i>x</i>)</sub> max(ℓ<sub><i>θ</i>,<i>j</i></sub>(<i>x</i>) − ℓ<sub>ref,<i>j</i></sub>(<i>x</i>), 0)</span>
+            <span>∑<sub><i>x</i> ∈ <i>B</i><sub><i>i</i></sub></sub> |<i>V</i>(<i>x</i>)|</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="math-box">
+        <span class="math-label">步骤 2：中心化镜像下降更新域权重 <i>α</i><sub><i>t</i></sub>（<code>_update_domain_weights</code>, L278–293）</span>
+        DataFlex 实现在论文指数更新基础上加入了<strong>观测域均值中心化</strong>与<strong>指数截断 [−5, 5]</strong> 以防数值溢出：
+        <div style="margin-top:8px;">
+          <i>λ̃</i><sub><i>t</i>,<i>i</i></sub> = clip(<i>λ</i><sub><i>t</i>,<i>i</i></sub> − <i>μ</i><sub><i>t</i></sub>, −5, 5)（若域 <i>i</i> 在当前全局批次有样本，其中 <i>μ</i><sub><i>t</i></sub> 为已观测域均值；未观测域保持 <i>λ̃</i><sub><i>t</i>,<i>i</i></sub> = 0）
+        </div>
+        <div style="margin-top:8px;">
+          <i>α</i>′<sub><i>t</i>,<i>i</i></sub> = <i>α</i><sub><i>t</i>−1,<i>i</i></sub> · exp(<i>η</i> · <i>λ̃</i><sub><i>t</i>,<i>i</i></sub>), &emsp;
+          <i>α</i><sub><i>t</i>,<i>i</i></sub> = (1 − <i>ε</i>)
+          <span class="frac">
+            <span><i>α</i>′<sub><i>t</i>,<i>i</i></sub></span>
+            <span>∑<sub><i>k</i>=1</sub><sup><i>K</i></sup> <i>α</i>′<sub><i>t</i>,<i>k</i></sub></span>
+          </span>
+          + <span class="frac"><span><i>ε</i></span><span><i>K</i></span></span>
+        </div>
+      </div>
+
+      <div class="math-box">
+        <span class="math-label">步骤 3：Proxy 损失空间重加权（<code>MixTrainer.compute_loss</code>, L449–458）</span>
+        先求单条序列的有效 Token 平均交叉熵，再乘以所属域当前的 <i>α</i><sub><i>t</i>,<i>d</i>(<i>x</i>)</sub>（注：反向传播作用于未截断的 ℓ<sub><i>θ</i></sub>(<i>x</i>)，因冻结的 ℓ<sub>ref</sub>(<i>x</i>) 对 <i>θ</i> 梯度恒为 0）：
+        <div style="margin-top:8px;">
+          ℓ̄<sub><i>θ</i></sub>(<i>x</i>) =
+          <span class="frac"><span>1</span><span>max(|<i>V</i>(<i>x</i>)|, 1)</span></span>
+          ∑<sub><i>j</i> ∈ <i>V</i>(<i>x</i>)</sub> ℓ<sub><i>θ</i>,<i>j</i></sub>(<i>x</i>), &emsp;
+          ℒ<sub>proxy</sub>(<i>θ</i>; <i>B</i>) =
+          <span class="frac"><span>1</span><span>|<i>B</i>|</span></span>
+          ∑<sub><i>x</i> ∈ <i>B</i></sub> <i>α</i><sub><i>t</i>,<i>d</i>(<i>x</i>)</sub> · ℓ̄<sub><i>θ</i></sub>(<i>x</i>)
+        </div>
+      </div>
+
+      <h4>4.2 工程特性亮点</h4>
+      <ul class="clean-list">
+        <li><strong>惰性加载冻结 Reference 模型（<code>_load_reference_model</code>）</strong>：在首次触发评分时将 <code>reference_model_path</code> 加载到当前 Proxy 所在 GPU，设为 <code>eval()</code> 且 <code>requires_grad = False</code>。</li>
+        <li><strong>DeepSpeed ZeRO-3 兼容（<code>_prepare_model_for_eval</code>）</strong>：检测到 ZeRO-3 分片参数（<code>hasattr(p, 'ds_id')</code>）时，自动使用 <code>deepspeed.zero.GatheredParameters(..., modifier_rank=None)</code> 上下文临时聚合完整权重完成评估前向。</li>
+        <li><strong>训练结束自动导出 Stage 3 配置（<code>save_average_weights</code>）</strong>：<code>MixTrainer.train()</code> 结束时，主进程自动计算 <i>ᾱ</i> = (1/<i>T</i>) ∑<sub><i>t</i>=1</sub><sup><i>T</i></sup> <i>α</i><sub><i>t</i></sub> 并写入 <code>doremi_average_weights.json</code> 与可直接复制进 YAML 的 <code>doremi_step3_proportions.txt</code>。</li>
+      </ul>
+    </section>
+
+    <!-- Section 5: ODM -->
+    <section id="sec-odm">
+      <div class="section-header">
+        <span class="section-num">5</span>
+        <h3>ODM 算法原理与 DataFlex 实现深度剖析</h3>
+      </div>
+
+      <p>
+        <strong>ODM（Online Data Mixing, Albalak et al., 2023）</strong> 将多域预训练建模为<strong>非平稳多臂老虎机（Non-Stationary Multi-Armed Bandit）</strong>：每个数据域是一条摇臂（Arm），单次训练全程只训练一个目标模型，根据各域当前的训练损失直接在线调整下一阶段的<strong>输入空间采样概率 <i>π</i><sub><i>t</i></sub></strong>，完全省去了 DoReMi 的 Reference 预训练、双模型显存驻留和 Stage 3 重训成本。
+      </p>
+
+      <div class="math-box">
+        <span class="math-label">步骤 1：重要性加权奖励与指数移动平均 EMA（<code>_update_reward_from_batch</code>, L147–182）</span>
+        标准 Exp3 累加历史全部奖励，但在语言模型训练中损失随步数单调下降（非平稳），累积和会导致早期高损主导全局。DataFlex 中的 ODM 采用<strong>指数移动平均（EMA）</strong>（平滑因子 <i>a</i> = <code>alpha</code> ∈ [0, 1)，奖励放大系数 <i>c</i> = <code>reward_scale</code>）：
+        <div style="margin-top:8px;">
+          <i>r</i><sub><i>i</i>,<i>t</i></sub> =
+          <span class="frac">
+            <span><i>c</i> · <i>L̄</i><sub><i>i</i>,<i>t</i></sub></span>
+            <span>max(<i>π</i><sub><i>i</i>,<i>t</i>−1</sub>, 10<sup>−8</sup>)</span>
+          </span>, &emsp;
+          <i>R̂</i><sub><i>i</i>,<i>t</i></sub> = clip(<i>a</i> · <i>R̂</i><sub><i>i</i>,<i>t</i>−1</sub> + (1 − <i>a</i>) · <i>r</i><sub><i>i</i>,<i>t</i></sub>, −10<sup>4</sup>, 10<sup>4</sup>)（未观测域保持 <i>R̂</i><sub><i>i</i>,<i>t</i>−1</sub>）
+        </div>
+      </div>
+
+      <div class="math-box">
+        <span class="math-label">步骤 2：带下界保护的退火探索率（<code>_compute_exploration_rate</code>, L88–98）</span>
+        设有效步数 <i>τ</i> = <code>step_id − warmup_steps</code>，引入探索下界 <i>ε</i><sub>min</sub>（默认 <code>0.03</code>）防止后期某些域采样率归零而永久失去反馈（“策略冻结”）：
+        <div style="margin-top:8px;">
+          <i>ε</i><sub><i>t</i></sub> = max(<i>ε</i><sub>min</sub>, min(1 / <i>K</i>, √<span class="frac"><span>ln <i>K</i></span><span><i>K</i> · <i>τ</i></span></span>))
+        </div>
+      </div>
+
+      <div class="math-box">
+        <span class="math-label">步骤 3：Exp3 采样分布更新（<code>_update_policy</code>, L100–145）</span>
+        使用上一轮探索率 <i>ε</i><sub><i>t</i>−1</sub> 缩放估计奖励（减去最大值并截断至 [−5, 0] 保证数值稳定），再混入均匀探索底噪 <i>ε</i><sub><i>t</i></sub>：
+        <div style="margin-top:8px;">
+          <i>x</i><sub><i>i</i></sub> = clip(<i>ε</i><sub><i>t</i>−1</sub> <i>R̂</i><sub><i>i</i>,<i>t</i></sub> − max<sub><i>j</i></sub>(<i>ε</i><sub><i>t</i>−1</sub> <i>R̂</i><sub><i>j</i>,<i>t</i></sub>), −5, 0), &emsp;
+          <i>π</i><sub><i>i</i>,<i>t</i></sub> ∝ max(0, 1 − <i>K</i><i>ε</i><sub><i>t</i></sub>)
+          <span class="frac">
+            <span>exp(<i>x</i><sub><i>i</i></sub>)</span>
+            <span>∑<sub><i>j</i>=1</sub><sup><i>K</i></sup> exp(<i>x</i><sub><i>j</i></sub>)</span>
+          </span>
+          + <i>ε</i><sub><i>t</i></sub>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card" style="margin-bottom:0;">
+          <h4 style="margin-top:0;">双重 Warmup 机制需注意区分</h4>
+          <p style="font-size:0.89rem; margin-bottom:0;">
+            在 DataFlex 中运行 ODM 存在<strong>两层独立的 Warmup 参数</strong>：<br>
+            1. <code>finetuning_args.warmup_step</code>（Trainer 级）：决定初始混合快照跑多少步后第一次触发 <code>dataflex_next_indices</code>。<br>
+            2. <code>ODMMixer.warmup_steps</code>（组件级，<code>components.yaml</code>）：当 <code>step_id &lt;= warmup_steps</code> 时，即使到达规划边界，<code>ODMMixer.mix()</code> 也会直接返回 <code>initial_proportions</code>，不更新 <i>R̂</i> 且不计入退火步数 <i>τ</i>。
+          </p>
+        </div>
+        <div class="card" style="margin-bottom:0;">
+          <h4 style="margin-top:0;">反馈采集链路（零额外模型前向）</h4>
+          <p style="font-size:0.89rem; margin-bottom:0;">
+            每个 <code>MixTrainer.training_step()</code> 结束后，直接拿该步已算出的标量训练损失 <code>loss.detach()</code> 与 <code>inputs['domain_id']</code> 调用 <code>mixer.update_batch_info()</code>。<strong>ODM 全程不需要任何额外的评估前向或辅助模型</strong>，其全部系统开销仅来自规划边界的跨卡微小通信与 DataLoader 采样计划切换。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Comparison Matrix -->
+    <section id="sec-compare">
+      <div class="section-header">
+        <span class="section-num">6</span>
+        <h3>DoReMi 与 ODM 全维度对比矩阵</h3>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>Baseline（静态混合）</th>
+              <th>DoReMi（代理分布鲁棒优化）</th>
+              <th>ODM（在线多臂老虎机混合）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>训练阶段数</strong></td>
+              <td>单阶段（1× 训练）</td>
+              <td><strong>三阶段</strong>（Reference → Proxy → Final）</td>
+              <td><strong>单阶段</strong>（1× 在线闭环训练）</td>
+            </tr>
+            <tr>
+              <td><strong>动态权重作用空间</strong></td>
+              <td>固定初始采样分布 <i>p</i><sub>0</sub></td>
+              <td>Stage 2：<strong>损失空间重加权 <i>α</i><sub><i>t</i></sub></strong>（采样固定 1/<i>K</i>）<br>Stage 3：<strong>采样空间固定 <i>ᾱ</i></strong></td>
+              <td>全程直接更新<strong>输入采样空间概率 <i>π</i><sub><i>t</i></sub></strong>（损失空间不加权）</td>
+            </tr>
+            <tr>
+              <td><strong>指导信号来源</strong></td>
+              <td>无在线反馈（依赖先验 token 配比）</td>
+              <td>Token 级正超额损失 max(ℓ<sub><i>θ</i></sub>(<i>x</i>) − ℓ<sub>ref</sub>(<i>x</i>), 0)（关注<strong>相对落后于参考模型</strong>的域）</td>
+              <td>Batch 级重要性加权训练损失 <i>c</i> · <i>L</i><sub><i>i</i>,<i>t</i></sub> / <i>π</i><sub><i>i</i>,<i>t</i>−1</sub>（关注<strong>当前绝对高损失/高信息增益</strong>的域）</td>
+            </tr>
+            <tr>
+              <td><strong>额外显存占用</strong></td>
+              <td>0</td>
+              <td>需常驻冻结 Reference 模型参数与激活（约多一份同规模推理显存）</td>
+              <td>几乎为 0（仅维护长度为 <i>K</i> 的 NumPy 数组）</td>
+            </tr>
+            <tr>
+              <td><strong>每步额外计算开销</strong></td>
+              <td>0</td>
+              <td>每次评分需 <strong>1 次 Reference 前向</strong>（原生实现还多 1 次冗余 Proxy 前向）</td>
+              <td><strong>0 次额外模型前向</strong>（直接复用训练标量 Loss）</td>
+            </tr>
+            <tr>
+              <td><strong>输入管线切换需求</strong></td>
+              <td>0 次（全程单一静态快照）</td>
+              <td>算法本质<strong>不需要切换</strong>（采样恒为均匀分布）；原生框架因耦合边界而误触发重建</td>
+              <td><strong>必须周期性切换</strong>（采样分布 <i>π</i><sub><i>t</i></sub> 随步数真实改变）</td>
+            </tr>
+            <tr>
+              <td><strong>16×H200 100步实测吞吐<br>（七域未优化路径）</strong></td>
+              <td><strong>163,793 tokens/s</strong><br>(79.98 samples/s, 20.01s)</td>
+              <td><strong>121,371 tokens/s</strong> (-25.9%)<br>(59.26 samples/s, 27.00s)</td>
+              <td><strong>144,476 tokens/s</strong> (-11.8%)<br>(70.55 samples/s, 22.68s)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 7: Native Bugs & Subtleties -->
+    <section id="sec-bugs">
+      <div class="section-header">
+        <span class="section-num">7</span>
+        <h3>源码审计：原生 DataFlex 的实现缺陷与微妙语义差异</h3>
+      </div>
+
+      <p>
+        通过对比上游 <code>HEAD (d9625e4)</code> 与当前工作区修改（<code>git diff src/dataflex/</code>），可以清晰定位原生 DataFlex 在实现 DoReMi 与 ODM 时的<strong>4 处正确性隐患</strong>与<strong>4 处算法/实现细节差异</strong>。理解这些细节对于解释实验现象至关重要：
+      </p>
+
+      <!-- Interactive Tabs for Bugs vs Subtleties -->
+      <div class="card">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" onclick="switchTab(event, 'tab-bug1')">缺陷 1：DoReMi 损失重加权静默失效</button>
+          <button class="tab-btn" onclick="switchTab(event, 'tab-bug2')">缺陷 2：DDP 多卡策略各自漂移</button>
+          <button class="tab-btn" onclick="switchTab(event, 'tab-bug3')">缺陷 3：Reference 缺失静默退化</button>
+          <button class="tab-btn" onclick="switchTab(event, 'tab-subtle')">微妙差异：算法公式 vs 代码细节</button>
+        </div>
+
+        <!-- Tab 1 -->
+        <div id="tab-bug1" class="tab-panel active">
+          <div class="callout bug">
+            <div class="callout-title">严重缺陷：未开启 Label Smoothing 时，原生 DoReMi 实际上完全没有对 Proxy Loss 重加权！</div>
+            <p>
+              在绝大多数预训练（PT）配置中 <code>label_smoothing_factor = 0</code>（即 <code>self.label_smoother is None</code>）。上游 <code>mix_trainer.py</code> 却写了如下逻辑，导致 <code>labels</code> 直接变为 <code>None</code> 并提前返回未加权的模型原始标量 Loss；而一旦开启 <code>label_smoother</code>，<code>inputs.pop("labels")</code> 又原地删掉了批次字典中的标签，导致后续边界评分时找不到标签！
+            </p>
+          </div>
+<pre><code><span class="code-comment"># 【上游原始代码】src/dataflex/train/trainer/mix_trainer.py (HEAD)</span>
+<span class="code-hl">labels = inputs.pop("labels") if (self.label_smoother is not None and "labels" in inputs) else None</span>
+outputs = model(**inputs)
+<span class="code-hl">if labels is None:</span>
+<span class="code-hl">    loss = outputs["loss"] if isinstance(outputs, dict) and "loss" in outputs else outputs[0]</span>
+<span class="code-hl">    return (loss, outputs) if return_outputs else loss  # ← 99% 预训练场景在此提前退出，domain_weights 完全未生效！</span>
+
+<span class="code-comment"># 【当前修复代码】保留原 inputs 字典供后续评分，且不传 labels 给 model 省去一次多余的标量 CE 算子开销</span>
+<span class="code-fix">model_inputs = {k: v for k, v in inputs.items() if k != "domain_id"}</span>
+<span class="code-fix">labels = model_inputs.get("labels")</span>
+<span class="code-fix">outputs = model(**{k: v for k, v in model_inputs.items() if k != "labels"})</span>
+<span class="code-fix">per_token_loss, valid_mask = self.mixer.per_token_loss_from_logits(logits, labels)</span></code></pre>
+        </div>
+
+        <!-- Tab 2 -->
+        <div id="tab-bug2" class="tab-panel">
+          <div class="callout bug">
+            <div class="callout-title">分布式一致性缺陷：各 GPU Rank 仅用本地微批次更新权重，导致 16 卡策略分裂</div>
+            <p>
+              在 16 卡 DDP（<code>per_device_train_batch_size = 1</code>）下，每个 Rank 单步只看到 1 个域的 1 条序列。上游 <code>ODMMixer.mix()</code> 和 <code>DoremiMixer.compute_batch_excess_losses()</code> 均未做跨卡聚合，导致 16 张卡各自计算出 16 套截然不同的域权重 <i>α</i><sub><i>t</i></sub> 或采样概率 <i>π</i><sub><i>t</i></sub>！对于 ODM，这甚至会导致各 Rank 重建出长度分布不一致的采样表。
+            </p>
+          </div>
+          <ul class="clean-list">
+            <li><strong>DoReMi 修复（<code>doremi_mixer.py:252-266</code>）</strong>：用无分支的 <code>scatter_add_</code>（消除逐域 Python <code>if mask.sum() &gt; 0</code> 引发的 GPU 同步停顿）汇总 <code>domain_excess_sums</code> 与 <code>domain_token_counts</code>，打包为 (2, <i>K</i>) 张量执行单次 <code>all_reduce(SUM)</code>，确保所有 Rank 得到完全一致的全局 <i>λ</i><sub><i>t</i></sub> 与 <i>α</i><sub><i>t</i></sub>。</li>
+            <li><strong>ODM 修复（<code>odm_mixer.py:183-220</code>）</strong>：新增 <code>_last_batch_domain_feedback()</code>，同样通过 (2, <i>K</i>) 张量单次 <code>all_reduce(SUM)</code> 求各域全局平均损失；即使某个 Rank 当前无有效反馈也会以全 0 张量参与集合通信，彻底避免 NCCL 死锁。</li>
+          </ul>
+        </div>
+
+        <!-- Tab 3 -->
+        <div id="tab-bug3" class="tab-panel">
+          <div class="callout warn">
+            <div class="callout-title">静默退化风险：Reference 路径错误时不报错</div>
+            <p>
+              上游 <code>DoremiMixer._load_reference_model()</code> 在 <code>reference_model_path</code> 为空、路径拼写错误或加载抛异常时，仅设置 <code>self.reference_model_loaded = True</code> 并令 <code>self.reference_model = None</code>，随后静默退化为 <code>excess_token_losses = proxy_token_losses</code>（把 DoReMi 变成了纯高损失加权）。当前代码已改为显式抛出 <code>FileNotFoundError</code> / <code>RuntimeError</code>。
+            </p>
+          </div>
+        </div>
+
+        <!-- Tab 4 -->
+        <div id="tab-subtle" class="tab-panel">
+          <ul class="clean-list" style="margin-bottom:0;">
+            <li><strong>1. DoReMi 目标函数 1/<i>K</i> 缩放系数</strong>：在均匀采样 <i>u</i><sub><i>i</i></sub> = 1/<i>K</i> 下，论文无偏域期望损失应乘以重要性权重 <i>α</i><sub><i>i</i></sub> / <i>u</i><sub><i>i</i></sub> = <i>K</i><i>α</i><sub><i>i</i></sub>；而 DataFlex 直接乘以 <i>α</i><sub><i>i</i></sub>（∑ <i>α</i><sub><i>i</i></sub> = 1），等价于将总损失和梯度缩小了 1/<i>K</i> 倍（在使用 AdamW 时主要影响 <i>ε</i> 数值项与梯度裁剪阈值）。</li>
+            <li><strong>2. DoReMi 均值中心化对未观测域的非对称效应</strong>：<code>_update_domain_weights</code> 对当前批次有数据的域减去均值 <i>μ</i><sub><i>t</i></sub>（<code>scores[valid] -= mu</code>），未观测到的域保持 <code>score = 0</code>。当全域都被采样到时减去常数不影响归一化结果；但当全局 Batch 未覆盖全部 <i>K</i> 个域时，低于观测均值的域得分变为负数，其权重会相对于未观测域下降。</li>
+            <li><strong>3. ODM 的“末尾微批次（Last-Batch）”与单域归因假设</strong>：<code>update_batch_info</code> 每次覆盖 <code>prev_batch_info</code>，因此 <code>update_step = 10</code> 时仅第 10 步的微批次参与奖励更新（而非 10 步窗口均值）；且本地 <code>batch_size &gt; 1</code> 时取 <code>domain_id.view(-1)[0]</code>，仅在每卡微批次为 1 或同域打包时严格精确。</li>
+            <li><strong>4. <code>MixedProportionManager</code> 的向下取整尾域偏置</strong>：前 <i>K</i> − 1 个域按 ⌊<i>N</i> · <i>p</i><sub><i>i</i></sub>⌋ 取整，余数全归最后一个域。例如七域均匀分布 <i>p</i><sub><i>i</i></sub> = 1/7、窗口样本数 <i>N</i> = 160 时，前 6 域各分得 22 条，第 7 域（Book）分得 28 条（偏高 27%）；当单卡 <i>B</i> = 1, <i>U</i> = 1（<i>N</i> = 1）时甚至会 100% 退化到最后一个域。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8: Profiling & Optimizations -->
+    <section id="sec-profiling">
+      <div class="section-header">
+        <span class="section-num">8</span>
+        <h3>系统瓶颈剖析（Profiling）与三项通用加速优化</h3>
+      </div>
+
+      <p>
+        在 16×H200 分布式环境下对原生 DataFlex（DoReMi 边界评分 + DataLoader 重建路径）采集 Rank 0 的 PyTorch Profiler 时间线（步骤 14–17，其中 Step 15 为混合更新边界），清晰暴露了<strong>计算冗余</strong>与<strong>I/O 进程生命周期开销</strong>两大系统瓶颈：
+      </p>
+
+      <!-- Profiling Visual Breakdown -->
+      <div class="card">
+        <h4 style="margin-top:0;">表 / 图：单步耗时拆解（Step 15 更新步暴涨至正常步的 2.35 倍）</h4>
+        <div class="bar-group">
+          <div class="bar-row">
+            <div class="bar-label">Step 14（普通训练步）</div>
+            <div class="bar-track"><div class="bar-fill" style="width:51.5%; background:#94a3b8;"></div></div>
+            <div class="bar-val">246.37 ms</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label" style="color:#dc2626;">Step 15（含动态混合更新边界）</div>
+            <div class="bar-track"><div class="bar-fill" style="width:100%; background:linear-gradient(90deg, #ef4444 0%, #f97316 50%, #3b82f6 100%);"></div></div>
+            <div class="bar-val" style="color:#dc2626;">478.48 ms</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Step 16（更新后恢复正常步）</div>
+            <div class="bar-track"><div class="bar-fill" style="width:42.9%; background:#94a3b8;"></div></div>
+            <div class="bar-val">205.33 ms</div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label">Step 17（普通训练步）</div>
+            <div class="bar-track"><div class="bar-fill" style="width:41.6%; background:#94a3b8;"></div></div>
+            <div class="bar-val">199.02 ms</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:16px; margin-bottom:0;">
+          <div style="background:var(--rose-soft); border:1px solid var(--rose-border); border-radius:8px; padding:14px 16px;">
+            <div style="font-weight:700; color:#9f1239; margin-bottom:4px;">瓶颈 A：Mixture Update 计算段 = 146.48 ms</div>
+            <p style="font-size:0.86rem; color:#881337; margin-bottom:0;">
+              嵌套包含<strong>独立的 Proxy 评分前向（44.67 ms）</strong>与 <strong>Reference 前向（32.70 ms）</strong>，外加 <code>wait_for_everyone()</code> + <code>torch.cuda.empty_cache()</code> 同步开销。其中 Proxy 的 Token Loss 其实在训练前向中已经算过一次！
+            </p>
+          </div>
+          <div style="background:var(--amber-soft); border:1px solid var(--amber-border); border-radius:8px; padding:14px 16px;">
+            <div style="font-weight:700; color:#92400e; margin-bottom:4px;">瓶颈 B：更新后首 Batch 等待 = 93.60 ms</div>
+            <p style="font-size:0.86rem; color:#78350f; margin-bottom:0;">
+              构造新 DataLoader 对象本身仅 <strong>3.72 ms</strong>，但替换 DataLoader 会销毁旧的持久 Worker 进程池并重新 <code>fork</code> 子进程、填充预取队列，导致拉取首个微批次停顿 <strong>93.60 ms</strong>（而 Step 16/17 仅需 2.02 / 4.38 ms）。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h4>针对瓶颈提出的三项通用系统级优化（与 GPU 规模解耦）</h4>
+
+      <div class="grid-3">
+        <div class="card" style="margin-bottom:0;">
+          <span class="badge badge-blue">优化 1 · 输入管线生命周期</span>
+          <h4 style="margin-top:8px;">Worker 池复用 + 计划热替换<br><code>reusable_mixture.py</code></h4>
+          <p style="font-size:0.86rem;">
+            将<strong>Worker 进程生命周期</strong>与<strong>采样计划生命周期</strong>解耦：子进程只持有不可变的各域源数据集 <code>MixtureSources</code>；主进程通过 <code>MixturePlanSampler</code> 将随机采样顺序映射为显式 <code>(domain, row)</code> 键发送给子进程。
+          </p>
+          <p style="font-size:0.84rem; color:var(--emerald); font-weight:600; margin-bottom:0;">
+            ✓ 显式构造 Accelerate <code>SeedableRandomSampler</code> 保持多卡无重叠随机顺序；遇到 <code>use_seedable_sampler=False</code> 自动安全回退。
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <span class="badge badge-violet">优化 2 · 消除冗余前向</span>
+          <h4 style="margin-top:8px;">DoReMi 同批次 Proxy Loss 复用<br><code>doremi_mixer.py</code></h4>
+          <p style="font-size:0.86rem;">
+            采用对齐论文 Algorithm 1 的 <code>same_step</code> 时序：在 <code>compute_loss</code> 前向计算出逐 Token 损失后，将其 <code>detach()</code> 副本直接传给 <code>mixer.mix()</code> 计算超额损失并更新 <i>α</i><sub><i>t</i></sub>，同时保留带计算图的原张量完成加权反向传播，<strong>彻底省去第二次 Proxy 前向</strong>。
+          </p>
+          <p style="font-size:0.84rem; color:var(--emerald); font-weight:600; margin-bottom:0;">
+            ✓ <code>can_reuse_proxy_loss()</code> 自动扫描 Dropout / BatchNorm 等训练-评估不一致层，不满足时自动重算以保证严格等价。
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom:0;">
+          <span class="badge badge-green">优化 3 · 跨阶段流水线重叠</span>
+          <h4 style="margin-top:8px;">前向后 CPU Worker 预取<br><code>forward_prefetch.py</code></h4>
+          <p style="font-size:0.86rem;">
+            即使复用了 Worker，在每步开始时同步切换计划仍需等待首批 IPC 传输。由于 <code>accumulation=1</code> 时前向结束即已获得本步 Loss 反馈，<code>_PrimedLoader</code> 绕过 Accelerate <code>DataLoaderShard</code> 的惰性生成器，<strong>在反向传播开始前提前启动下一窗口的 CPU Worker 预取队列</strong>，与 GPU Backward + AllReduce 重叠。
+          </p>
+          <p style="font-size:0.84rem; color:var(--emerald); font-weight:600; margin-bottom:0;">
+            ✓ 严格校验单进程/DDP 与 <code>accumulation=1</code>，不提前做 H2D 拷贝，零显存峰值增加。
+          </p>
+        </div>
+      </div>
+
+      <!-- Timeline Overlap SVG -->
+      <div class="diagram-card">
+        <svg viewBox="0 0 960 215" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;">
+          <!-- Row 1: Original -->
+          <text x="16" y="46" font-size="12.5" font-weight="800" fill="#991b1b">原生边界路径</text>
+          <text x="16" y="63" font-size="10.5" fill="#64748b">(串行阻塞)</text>
+          <rect x="135" y="26" width="110" height="42" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+          <text x="190" y="51" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">Step t Forward</text>
+          <rect x="250" y="26" width="145" height="42" rx="6" fill="#e0e7ff" stroke="#6366f1"/>
+          <text x="322" y="51" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3730a3">Backward + Optim</text>
+          <rect x="400" y="26" width="125" height="42" rx="6" fill="#fee2e2" stroke="#ef4444"/>
+          <text x="462" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#991b1b">冗余 Proxy Fwd</text>
+          <text x="462" y="60" text-anchor="middle" font-size="10" fill="#b91c1c">+ Ref Fwd 评分</text>
+          <rect x="530" y="26" width="175" height="42" rx="6" fill="#fef3c7" stroke="#f59e0b"/>
+          <text x="617" y="45" text-anchor="middle" font-size="11" font-weight="700" fill="#92400e">销毁重建 Worker 池</text>
+          <text x="617" y="60" text-anchor="middle" font-size="10" fill="#b45309">首 Batch 等待 93.6ms (GPU 空转)</text>
+          <rect x="710" y="26" width="120" height="42" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+          <text x="770" y="51" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">Step t+1 Fwd</text>
+
+          <!-- Divider -->
+          <line x1="16" y1="92" x2="944" y2="92" stroke="#e2e8f0" stroke-dasharray="4,4"/>
+
+          <!-- Row 2: Optimized -->
+          <text x="16" y="136" font-size="12.5" font-weight="800" fill="#065f46">三项优化叠加</text>
+          <text x="16" y="153" font-size="10.5" fill="#059669">(计算复用+I/O重叠)</text>
+
+          <!-- GPU Stream -->
+          <text x="100" y="132" font-size="10.5" font-weight="700" fill="#475569">GPU:</text>
+          <rect x="135" y="110" width="110" height="36" rx="6" fill="#dbeafe" stroke="#3b82f6"/>
+          <text x="190" y="132" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e40af">Step t Forward</text>
+
+          <rect x="250" y="110" width="90" height="36" rx="6" fill="#ede9fe" stroke="#8b5cf6"/>
+          <text x="295" y="132" text-anchor="middle" font-size="11" font-weight="600" fill="#5b21b6">仅 Ref Fwd (复用Loss)</text>
+
+          <rect x="345" y="110" width="155" height="36" rx="6" fill="#e0e7ff" stroke="#6366f1"/>
+          <text x="422" y="132" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3730a3">Backward + AllReduce</text>
+
+          <rect x="505" y="110" width="120" height="36" rx="6" fill="#d1fae5" stroke="#10b981" stroke-width="2"/>
+          <text x="565" y="132" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065f46">Step t+1 Fwd (零等待!)</text>
+
+          <rect x="635" y="116" width="210" height="26" rx="13" fill="#ecfdf5" stroke="#6ee7b7"/>
+          <text x="740" y="133" text-anchor="middle" font-size="11.5" font-weight="700" fill="#047857">◄ 缩短单步墙钟时间 (Throughput ↑)</text>
+
+          <!-- CPU Workers Stream -->
+          <text x="100" y="182" font-size="10.5" font-weight="700" fill="#475569">CPU:</text>
+          <rect x="345" y="160" width="155" height="34" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-dasharray="4,2"/>
+          <text x="422" y="181" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">存活 Worker 提前预取新窗口 Batch</text>
+          <line x1="340" y1="146" x2="352" y2="160" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow)"/>
+          <line x1="495" y1="160" x2="512" y2="146" stroke="#16a34a" stroke-width="1.5" marker-end="url(#arrow)"/>
+        </svg>
+        <div class="diagram-caption">图 3：原生串行阻塞路径 vs 三项系统优化（Proxy Loss 复用 + 存活 Worker 池 + 前向后 CPU 预取重叠）时序对比</div>
+      </div>
+    </section>
+
+    <!-- Section 9: Experimental Results -->
+    <section id="sec-results">
+      <div class="section-header">
+        <span class="section-num">9</span>
+        <h3>多卡吞吐实测与累积消融结果汇总</h3>
+      </div>
+
+      <p>
+        仓库中包含两套完整的阿里云 PAI H200 实测证据（模型均为随机初始化 <code>Qwen2.5-0.5B</code>，494M 参数，<code>seq_len=2048</code>，<code>BF16+TF32</code>，每测量运行 100 步并统计剔除前 20 步启动抖动后的稳态最慢 Rank 吞吐）：
+      </p>
+
+      <div class="card">
+        <div class="filter-bar">
+          <span style="font-size:0.84rem; font-weight:700; color:var(--text-secondary);">切换实验视图：</span>
+          <button class="pill-btn active" onclick="switchExp(event, 'exp-v24')">最新统一消融（v24 · 1×8 H200 · 含全部三项优化 · 45组运行）</button>
+          <button class="pill-btn" onclick="switchExp(event, 'exp-v20')">分布式规模消融（v15–v20 · 16×H200 4×4 · 采样计划周期敏感性）</button>
+        </div>
+
+        <!-- Exp View 1: Unified 1x8 v24 -->
+        <div id="exp-v24" class="exp-panel">
+          <p style="font-size:0.88rem;">
+            <strong>实验协议（<code>unified-1x8-v24-summary.json</code>）</strong>：单节点 8×H200（<code>global_batch = 8</code>，每 Rank 4 个 DataLoader Worker），所有变体各重复 3 轮取中位数（步骤 21–100 稳态窗口）。静态 Baseline 中位吞吐为 <strong>65.17 samples/s（133,478 tokens/s）</strong>。
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>算法与窗口配置</th>
+                  <th>消融变体（累积叠加）</th>
+                  <th class="num">中位吞吐 (samples/s)</th>
+                  <th class="num">单次范围 (min–max)</th>
+                  <th class="num">名义 Tokens/s</th>
+                  <th class="num">单步增量收益</th>
+                  <th class="num">累计总提升</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td rowspan="3"><strong>ODM</strong><br><span class="badge badge-amber">每 1 步更新 (U=1)</span><br><small style="color:var(--text-muted);">高频切换压力测试</small></td>
+                  <td>1. Rebuild（原生重建 Loader）</td>
+                  <td class="num">19.07</td>
+                  <td class="num">18.55 – 20.64</td>
+                  <td class="num">39,053</td>
+                  <td class="num">—</td>
+                  <td class="num">—</td>
+                </tr>
+                <tr>
+                  <td>2. + Worker Reuse（保留进程池）</td>
+                  <td class="num">36.58</td>
+                  <td class="num">34.11 – 37.15</td>
+                  <td class="num">74,914</td>
+                  <td class="num" style="color:var(--primary); font-weight:700;">+91.83%</td>
+                  <td class="num">+91.83%</td>
+                </tr>
+                <tr>
+                  <td>3. + Forward Prefetch（前向预取）</td>
+                  <td class="num"><strong>45.76</strong></td>
+                  <td class="num">45.42 – 47.29</td>
+                  <td class="num"><strong>93,723</strong></td>
+                  <td class="num" style="color:var(--emerald); font-weight:700;">+25.11%</td>
+                  <td class="num" style="color:var(--emerald); font-weight:800;">+139.99%</td>
+                </tr>
+
+                <tr>
+                  <td rowspan="3"><strong>ODM</strong><br><span class="badge badge-blue">每 10 步更新 (U=10)</span><br><small style="color:var(--text-muted);">常规在线混合频率</small></td>
+                  <td>1. Rebuild（原生重建 Loader）</td>
+                  <td class="num">52.21</td>
+                  <td class="num">50.72 – 53.35</td>
+                  <td class="num">106,927</td>
+                  <td class="num">—</td>
+                  <td class="num">—</td>
+                </tr>
+                <tr>
+                  <td>2. + Worker Reuse（保留进程池）</td>
+                  <td class="num">61.18</td>
+                  <td class="num">58.73 – 64.43</td>
+                  <td class="num">125,291</td>
+                  <td class="num" style="color:var(--primary); font-weight:700;">+17.17%</td>
+                  <td class="num">+17.17%</td>
+                </tr>
+                <tr>
+                  <td>3. + Forward Prefetch（前向预取）</td>
+                  <td class="num"><strong>62.49</strong></td>
+                  <td class="num">61.98 – 63.52</td>
+                  <td class="num"><strong>127,990</strong></td>
+                  <td class="num" style="color:var(--emerald); font-weight:700;">+2.15%</td>
+                  <td class="num" style="color:var(--emerald); font-weight:800;">+19.70%</td>
+                </tr>
+
+                <tr>
+                  <td rowspan="4"><strong>DoReMi Stage 2</strong><br><span class="badge badge-violet">每步更新 α · 10步计划</span></td>
+                  <td>1. Recompute（重建 + 双前向）</td>
+                  <td class="num">36.99</td>
+                  <td class="num">36.52 – 38.62</td>
+                  <td class="num">75,764</td>
+                  <td class="num">—</td>
+                  <td class="num">—</td>
+                </tr>
+                <tr>
+                  <td>2. + Worker Reuse</td>
+                  <td class="num">42.01</td>
+                  <td class="num">40.84 – 42.28</td>
+                  <td class="num">86,039</td>
+                  <td class="num" style="color:var(--primary); font-weight:700;">+13.56%</td>
+                  <td class="num">+13.56%</td>
+                </tr>
+                <tr>
+                  <td>3. + Proxy Loss Reuse</td>
+                  <td class="num">45.96</td>
+                  <td class="num">45.89 – 46.17</td>
+                  <td class="num">94,124</td>
+                  <td class="num" style="color:var(--violet); font-weight:700;">+9.40%</td>
+                  <td class="num">+24.23%</td>
+                </tr>
+                <tr>
+                  <td>4. + Forward Prefetch</td>
+                  <td class="num"><strong>46.64</strong></td>
+                  <td class="num">46.17 – 47.01</td>
+                  <td class="num"><strong>95,511</strong></td>
+                  <td class="num" style="color:var(--emerald); font-weight:700;">+1.47%</td>
+                  <td class="num" style="color:var(--emerald); font-weight:800;">+26.06%</td>
+                </tr>
+
+                <tr>
+                  <td rowspan="4"><strong>DoReMi Stage 2</strong><br><span class="badge badge-green">每步更新 α · 全程单计划</span><br><small style="color:var(--text-muted);">解耦均匀采样计划</small></td>
+                  <td>1. Recompute（无中途切换）</td>
+                  <td class="num">42.09</td>
+                  <td class="num">41.48 – 42.99</td>
+                  <td class="num">86,193</td>
+                  <td class="num">—</td>
+                  <td class="num">—</td>
+                </tr>
+                <tr>
+                  <td>2. + Worker Reuse（无切换故持平）</td>
+                  <td class="num">41.58</td>
+                  <td class="num">41.13 – 41.61</td>
+                  <td class="num">85,154</td>
+                  <td class="num">-1.21%</td>
+                  <td class="num">-1.21%</td>
+                </tr>
+                <tr>
+                  <td>3. + Proxy Loss Reuse</td>
+                  <td class="num">46.55</td>
+                  <td class="num">44.28 – 51.19</td>
+                  <td class="num">95,337</td>
+                  <td class="num" style="color:var(--violet); font-weight:700;">+11.96%</td>
+                  <td class="num">+10.61%</td>
+                </tr>
+                <tr>
+                  <td>4. + Forward Prefetch</td>
+                  <td class="num"><strong>49.11</strong></td>
+                  <td class="num">46.80 – 50.33</td>
+                  <td class="num"><strong>100,575</strong></td>
+                  <td class="num" style="color:var(--emerald); font-weight:700;">+5.49%</td>
+                  <td class="num" style="color:var(--emerald); font-weight:800;">+16.69%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Exp View 2: 16xH200 v15-v20 -->
+        <div id="exp-v20" class="exp-panel" style="display:none;">
+          <p style="font-size:0.88rem;">
+            <strong>实验协议（<code>benchmark_results.json</code> / <code>report.tex</code>）</strong>：4 Pods × 4 H200 = 16 GPUs（<code>global_batch = 16</code>，RDMA/RoCE 互联），系统检验采样计划生命周期（1 步压力测试 vs 10 步 vs 50 步 vs 全程单计划）与优化收益的关系：
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>16×H200 实验组</th>
+                  <th>A: 无复用 (samples/s)</th>
+                  <th>B: 仅 Worker 复用</th>
+                  <th>C: Worker + Proxy Loss 复用</th>
+                  <th>核心结论</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>ODM（10步窗口, v15）</strong></td>
+                  <td>73.23 (21.85s)</td>
+                  <td><strong>77.50 (20.64s, +5.83%)</strong></td>
+                  <td>N/A（ODM 无 Proxy）</td>
+                  <td>10 步间隔下保留 Worker 即可追回大部分边界损耗（接近静态 79.58 samples/s）。</td>
+                </tr>
+                <tr>
+                  <td><strong>DoReMi（1步计划压力测试, v19）</strong></td>
+                  <td>32.10 (49.85s)</td>
+                  <td>49.87 (+55.38%)</td>
+                  <td><strong>52.85 (+64.66%)</strong></td>
+                  <td>每步重建 DataLoader 会使吞吐腰斩；Worker 复用消除进程震荡。</td>
+                </tr>
+                <tr>
+                  <td><strong>DoReMi（10步计划, 每步更新 α, v20）</strong></td>
+                  <td>56.53</td>
+                  <td>61.01 (+7.92%)</td>
+                  <td><strong>67.49 (+19.38%)</strong></td>
+                  <td>计划周期拉长至 10 步后，Worker 复用（+7.92%）与 Loss 复用（+10.62%）双双显著。</td>
+                </tr>
+                <tr>
+                  <td><strong>DoReMi（50步计划, 每步更新 α, v20）</strong></td>
+                  <td>62.99</td>
+                  <td>63.33 (+0.55%)</td>
+                  <td><strong>67.92 (+7.82%)</strong></td>
+                  <td>80 步计时窗仅含 1 次计划替换，I/O 重建被摊薄，Proxy Loss 复用成为主导增益（+7.23%）。</td>
+                </tr>
+                <tr>
+                  <td><strong>DoReMi（全程单计划, 每步更新 α, v20）</strong></td>
+                  <td>63.18</td>
+                  <td>63.09 (-0.15%)</td>
+                  <td><strong>66.43 (+5.14%)</strong></td>
+                  <td>遵循论文固定均匀采样无需中途换计划，Worker 复用无用武之地，纯靠 Loss 复用提升 +5.31%。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="callout ok" style="margin-bottom:0;">
+          <div class="callout-title">数值等价性与正确性保障</div>
+          <p>
+            在全部受控消融实验中，开启 Worker 复用、Proxy Loss 复用与 Forward Prefetch 前后的 100 步训练损失最大绝对差异均在 1.1 × 10<sup>−5</sup> ～ 1.6 × 10<sup>−4</sup> 之间（属于 BF16 / GPU 原子归约浮点非结合律正常波动），策略权重最大偏差 &lt; 2.5 × 10<sup>−3</sup>；在 CPU / 单精度确定性单元测试（<code>DataFlex/tests/</code> 共 24 项测试）中，样本序列、RNG 状态、模型参数与域权重轨迹<strong>逐位严格一致</strong>。
+          </p>
+        </div>
+      </div>
+
+      <!-- Collapsible Component Reference -->
+      <details>
+        <summary>附录：DataFlex 内置组件全景速查表（点击展开查看全部 4 大族组件）</summary>
+        <div class="table-wrap" style="margin-top:10px;">
+          <table>
+            <thead>
+              <tr>
+                <th>组件家族</th>
+                <th>注册名称</th>
+                <th>核心信号 / 算法机制</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td rowspan="4"><strong>Mixers</strong><br><code>train/mixer/</code></td>
+                <td><code>doremi</code></td>
+                <td>冻结 Reference 模型对比，Token 级正截断超额损失更新损失权重 <i>α</i><sub><i>t</i></sub>，Stage 2 固定均匀采样。</td>
+              </tr>
+              <tr>
+                <td><code>odm</code></td>
+                <td>基于 EMA 奖励估计与退火下界探索率的 Exp3 多臂老虎机，在线动态更新采样分布 <i>π</i><sub><i>t</i></sub>。</td>
+              </tr>
+              <tr>
+                <td><code>dynamic_moe</code></td>
+                <td>面向 MoE 模型的动态域配比，基于独立验证集估计专家门控负载（Gate Load）动态平衡采样。</td>
+              </tr>
+              <tr>
+                <td><code>static</code> / <code>random</code></td>
+                <td>固定比例混合（用于 Baseline 及 DoReMi Stage 1/3）或随机狄利克雷比例采样。</td>
+              </tr>
+              <tr>
+                <td rowspan="3"><strong>Selectors</strong><br><code>train/selector/</code></td>
+                <td><code>less</code> / <code>nice</code> / <code>tracin</code> / <code>icons</code> / <code>adapt_inf</code></td>
+                <td>基于 TRAK 随机投影梯度（Adam/SGD）与验证集梯度的点积/余弦影响力筛选（NICE 支持 RL/vLLM 奖励评估）。</td>
+              </tr>
+              <tr>
+                <td><code>cluster_less</code> / <code>cluster_tracin</code> / <code>cluster_loss</code> / <code>coincide</code></td>
+                <td>先在隐层表示或投影梯度空间 K-Means 聚类，再按簇级分数与密度采样，兼顾影响力与多样性。</td>
+              </tr>
+              <tr>
+                <td><code>loss</code> / <code>delta_loss</code> / <code>tsds</code> / <code>near</code> / <code>random</code></td>
+                <td>基于模型实时损失、损失变化量或离线分布距离（TSDS/NEAR）筛选样本。</td>
+              </tr>
+              <tr>
+                <td rowspan="2"><strong>Weighters</strong><br><code>train/weighter/</code></td>
+                <td><code>loss</code> / <code>adapt</code> / <code>joint_update_aware</code></td>
+                <td>逐样本损失函数映射、锚点余弦相似度加权、或考虑批内样本交互冗余矩阵 <i>w</i><sup>⊤</sup><i>S</i><i>w</i> 的不动点求解加权。</td>
+              </tr>
+              <tr>
+                <td><code>multimodal_loss</code> / <code>multimodal_deltaloss</code> / <code>multimodal_adapt</code></td>
+                <td>面向多模态 VLM 的视觉条件增益 ℒ(<i>R</i> | <i>Q</i>) − ℒ(<i>R</i> | <i>Q</i>, <i>I</i>) 及跨模态锚点对齐重加权。</td>
+              </tr>
+              <tr>
+                <td><strong>Reorders</strong><br><code>train/reorder/</code></td>
+                <td><code>sorting</code> / <code>folding</code> / <code>zigzag</code> / <code>segment</code> / <code>stair</code> / <code>saw</code> (+ <code>dynamic_*</code>)</td>
+                <td>课程学习顺序重排：覆盖边界锐化（G1）、周期复习（G2）、连续过渡防梯度尖峰（G3）与窗口 JIT 打乱（G4）。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // Tab switcher for Section 7
+  function switchTab(evt, panelId) {
+    const container = evt.currentTarget.closest('.card');
+    container.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    container.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+    evt.currentTarget.classList.add('active');
+    document.getElementById(panelId).classList.add('active');
+  }
+
+  // Experiment table switcher for Section 9
+  function switchExp(evt, expId) {
+    const container = evt.currentTarget.closest('.card');
+    container.querySelectorAll('.pill-btn').forEach(btn => btn.classList.remove('active'));
+    container.querySelectorAll('.exp-panel').forEach(panel => panel.style.display = 'none');
+    evt.currentTarget.classList.add('active');
+    document.getElementById(expId).style.display = 'block';
+  }
+
+  // Sidebar active link scroll-spy
+  const sections = Array.from(document.querySelectorAll('main section'));
+  const navLinks = Array.from(document.querySelectorAll('.toc-list a'));
+
+  window.addEventListener('scroll', () => {
+    let currentId = sections[0]?.id;
+    const threshold = window.scrollY + 140;
+    for (const sec of sections) {
+      if (sec.offsetTop <= threshold) {
+        currentId = sec.id;
+      }
+    }
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+    });
+  }, { passive: true });
+</script>
+</body>
+</html>

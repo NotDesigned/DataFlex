@@ -1,0 +1,32 @@
+[
+  {
+    "code": "",
+    "code_type": "",
+    "gmt_created_time": null,
+    "gmt_dequeued_time": "2026-11-08T07:59:22Z",
+    "gmt_enqueued_time": "2026-11-08T07:59:22Z",
+    "gmt_position_modified_time": null,
+    "name": "dlcn13x8rzr75yzo",
+    "position": 0,
+    "priority": 5,
+    "queue_strategy": "",
+    "quota_id": "quota6ansazrfpce",
+    "reason": "",
+    "resource": {
+      "cpu": 64,
+      "gpu": 4,
+      "memory": "524288Mi",
+      "memory_mib": 524288
+    },
+    "status": "Dequeued",
+    "use_oversold_resource": false,
+    "user_id": "210153392681527970",
+    "user_name": "梁骆城",
+    "workload_id": "dlcn13x8rzr75yzo",
+    "workload_name": "",
+    "workload_status": "",
+    "workload_type": "dlc",
+    "workspace_id": "253",
+    "workspace_name": ""
+  }
+]

@@ -1,0 +1,28 @@
+# Base request for the 4-node x 4-GPU DataFlex run.  The submit script fills
+# in the image, stage, and optional OSS/data-source mount at invocation time.
+name: dataflex-qwen25-0.5b-4x4
+command: /opt/dataflex/docker/entrypoint.sh train baseline
+image: replace-with-your-acr-image
+job-type: PyTorchJob
+workspace-id: "253"
+resource-id: quota6ansazrfpce
+# Lingjun DLC accepts `Auto` for this field.  The older
+# `DistributedScheduling` spelling passes local CLI validation but is rejected
+# by CreateJob in this account.
+scheduling-strategy: Auto
+env:
+  NNODES: "4"
+  NPROC_PER_NODE: "4"
+  MASTER_PORT: "29500"
+  DATA_ROOT: /mnt/workspace/raw
+  MODEL_ROOT: /mnt/workspace/models/qwen25-0.5b-from-scratch
+  WORKSPACE_ROOT: /mnt/workspace
+role:
+  worker:
+    count: 4
+    cpu: 64
+    memory: 512Gi
+    gpu: 4
+    # GPU type is selected by quota6ansazrfpce; CreateJob rejects an explicit
+    # gpu-type value for this Lingjun quota.
+    shared-memory: 256Gi

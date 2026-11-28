@@ -38,6 +38,10 @@ two-out contract, but changing data is not its advertised purpose, so it is the
 first thing to re-check on a transformers upgrade.
 """
 
+import glob
+import os
+import time
+from contextlib import nullcontext
 from typing import Any, List, Optional
 
 from dataflex.utils.logging import logger
@@ -47,6 +51,14 @@ from dataflex.utils.logging import logger
 #: restriction applies -- the mixture path swaps `self.train_dataset` wholesale
 #: instead of narrowing it, so there are no indices to hand back.
 WHOLE_DATASET = object()
+
+
+def performance_scope(name):
+    """Named CPU/GPU timeline ranges only in explicitly profiled runs."""
+    if os.getenv("DATAFLEX_PROFILE", "0") == "1":
+        import torch
+        return torch.profiler.record_function(f"dataflex/{name}")
+    return nullcontext()
 
 
 def group_by_length_requested(args) -> bool:
@@ -104,6 +116,84 @@ class DataflexTrainerMixin:
     # What a subclass implements
     # ------------------------------------------------------------------
 
+    def _dataflex_global_rank(self) -> int:
+        """Return the torchrun rank even when the platform's MPI state is odd.
+
+        Some DLC public images start the user command from an MPI wrapper.  In
+        that setup Transformers can see every process as ``process_index=0``
+        even though torchrun has assigned distinct ``RANK`` values.  Shared
+        checkpoint writes must follow the torchrun rank, so prefer the
+        environment value and only fall back to the Trainer/Accelerate state.
+        """
+        for key in ("RANK", "PAI_RANK", "DLC_RANK"):
+            value = os.getenv(key)
+            if value not in (None, ""):
+                try:
+                    return int(value)
+                except ValueError:
+                    pass
+        try:
+            return int(self.args.process_index)
+        except (AttributeError, TypeError, ValueError):
+            return 0
+
+    def _dataflex_is_global_zero(self) -> bool:
+        return self._dataflex_global_rank() == 0
+
+    def is_world_process_zero(self) -> bool:
+        """Use the torchrun global rank for rank-zero-only Trainer actions."""
+        return self._dataflex_is_global_zero()
+
+    @staticmethod
+    def _dataflex_model_written(output_dir: str) -> bool:
+        """Whether a model artifact is complete enough for other ranks to use."""
+        if os.path.isfile(os.path.join(output_dir, "model.safetensors")):
+            return True
+        if os.path.isfile(os.path.join(output_dir, "pytorch_model.bin")):
+            return True
+        return bool(glob.glob(os.path.join(output_dir, "model-*.safetensors")))
+
+    def _dataflex_wait_for_model(self, output_dir: str) -> None:
+        """Wait for global rank 0 to finish a shared-filesystem model save."""
+        timeout = float(os.getenv("DATAFLEX_SAVE_WAIT_SECONDS", "900"))
+        deadline = time.monotonic() + timeout
+        while not self._dataflex_model_written(output_dir):
+            if time.monotonic() >= deadline:
+                raise TimeoutError(
+                    f"timed out waiting for rank 0 to write model artifacts in {output_dir}"
+                )
+            time.sleep(1.0)
+
+    def save_model(self, output_dir: Optional[str] = None, _internal_call: bool = False) -> None:
+        """Serialize checkpoints once on shared CPFS, then let other ranks proceed."""
+        if os.getenv("DATAFLEX_SKIP_MODEL_SAVE", "0").lower() in {"1", "true", "yes"}:
+            if self._dataflex_is_global_zero():
+                logger.warning("[Dataflex] DATAFLEX_SKIP_MODEL_SAVE is enabled; skipping model serialization.")
+            return
+        target = output_dir or self.args.output_dir
+        if not self._dataflex_is_global_zero():
+            self._dataflex_wait_for_model(target)
+            return
+        return super().save_model(output_dir=output_dir, _internal_call=_internal_call)
+
+    def _save_checkpoint(self, model, trial, *args, **kwargs):
+        """Avoid concurrent ``training_args.bin``/model writes from every rank."""
+        if os.getenv("DATAFLEX_SKIP_MODEL_SAVE", "0").lower() in {"1", "true", "yes"}:
+            return
+        checkpoint_dir = os.path.join(
+            self._get_output_dir(trial=trial), f"checkpoint-{self.state.global_step}"
+        )
+        if not self._dataflex_is_global_zero():
+            self._dataflex_wait_for_model(checkpoint_dir)
+            return
+        return super()._save_checkpoint(model, trial, *args, **kwargs)
+
+    def save_state(self):
+        """Keep the final Trainer state rank-zero-only under DLC MPI wrappers."""
+        if not self._dataflex_is_global_zero():
+            return
+        return super().save_state()
+
     def dataflex_step_budget(self) -> Optional[int]:
         """Total optimizer steps for the run, or None to let upstream decide.
 
@@ -147,7 +237,37 @@ class DataflexTrainerMixin:
         if budget is not None and budget != self.args.max_steps:
             logger.info(f"[Dataflex] step budget = {budget} optimizer steps (max_steps)")
             self.args.max_steps = budget
-        return super().train(*args, **kwargs)
+        if os.getenv("DATAFLEX_PROFILE", "0") == "1" and not getattr(self, "_dataflex_profile_added", False):
+            from dataflex.train.performance import TrainingProfileCallback
+            self._dataflex_profile_callback = TrainingProfileCallback()
+            self.add_callback(self._dataflex_profile_callback)
+            self._dataflex_profile_added = True
+        if (os.getenv("DATAFLEX_BENCHMARK_WARMUP_STEPS") is not None
+                and not getattr(self, "_dataflex_benchmark_added", False)):
+            from dataflex.train.performance import SteadyStateTimingCallback
+            self.add_callback(SteadyStateTimingCallback(self))
+            self._dataflex_benchmark_added = True
+        debug_stack = bool(os.getenv("DATAFLEX_DEBUG_STACK_SECONDS"))
+        if debug_stack:
+            import faulthandler
+            faulthandler.dump_traceback_later(int(os.environ["DATAFLEX_DEBUG_STACK_SECONDS"]), repeat=True)
+        try:
+            return super().train(*args, **kwargs)
+        finally:
+            profile_callback = getattr(self, "_dataflex_profile_callback", None)
+            if profile_callback is not None:
+                try:
+                    profile_callback.close()
+                except Exception as error:
+                    # Keep the original training failure if CUDA/profile export
+                    # also fails while the training stack is unwinding.
+                    logger.warning(f"[Dataflex] profiler cleanup failed: {error}")
+            if debug_stack:
+                faulthandler.cancel_dump_traceback_later()
+
+    def training_step(self, model, inputs, *args, **kwargs):
+        with performance_scope("train_microbatch"):
+            return super().training_step(model, inputs, *args, **kwargs)
 
     # ------------------------------------------------------------------
     # Seam 2: which samples
@@ -165,7 +285,8 @@ class DataflexTrainerMixin:
         ranks -- a second implementation of it would be a silent correctness bug
         the first time upstream refined the counting rules.
         """
-        indices = self.dataflex_next_indices(self.model_wrapped, self.state.global_step)
+        with performance_scope("mixture_update"):
+            indices = self.dataflex_next_indices(self.model_wrapped, self.state.global_step)
         if indices is WHOLE_DATASET:
             self._dataflex_open_stage(None)
         elif indices is not None:
@@ -173,12 +294,14 @@ class DataflexTrainerMixin:
         elif getattr(self, "_dataflex_iterator", None) is None:
             self._dataflex_open_stage(self.dataflex_initial_indices())
 
-        return super().get_batch_samples(self._dataflex_iterator, num_batches, device)
+        with performance_scope("data_wait"):
+            return super().get_batch_samples(self._dataflex_iterator, num_batches, device)
 
     def _dataflex_open_stage(self, indices: Optional[List[int]]) -> None:
         """Point the batch source at a new set of indices."""
-        dataloader = self.get_train_dataloader(indices)
-        self._dataflex_iterator = _StageIterator(dataloader)
+        with performance_scope("open_dataloader"):
+            dataloader = self.get_train_dataloader(indices)
+            self._dataflex_iterator = _StageIterator(dataloader)
         # The vendored loops never did this, so callbacks kept reporting the
         # first dataloader for the whole run.
         self.callback_handler.train_dataloader = dataloader

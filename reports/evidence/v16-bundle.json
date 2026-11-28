@@ -1,0 +1,7 @@
+{
+  "bundle": "v16",
+  "oss_key": "users/liangluocheng/dataflex-pai-smoke-v16/dataflex-bundle.tgz",
+  "sha256": "46b8038e3c91d715bb12b43b1db0cc9f91c80d7e320d7c4101b77c4c3bc1f04b",
+  "bytes": 9080818,
+  "changes_since_v15": "artifact uploader also gathers small policy, metrics, state and dataset manifests from explicitly supplied extra roots"
+}

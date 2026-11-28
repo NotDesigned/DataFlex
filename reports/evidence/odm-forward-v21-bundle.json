@@ -1,0 +1,8 @@
+{
+  "bundle": "v21",
+  "archive": "/tmp/dataflex-pai-dynamic-v21.tgz",
+  "source_stage": "/tmp/dataflex-pai-v21.1nkek571",
+  "bytes": 9011714,
+  "sha256": "5f9701ffe9f66b373ac3cff2d0ec388ab3135737cbe3865818fc3ee2895edfdf",
+  "purpose": "ODM forward-feedback CPU worker prefetch, unchanged last-batch policy; per-step and ten-step windows, three AB/BA/AB repeats"
+}

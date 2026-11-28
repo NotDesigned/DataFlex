@@ -1,0 +1,19 @@
+mixers:
+  static:
+    name: static
+    params:
+      proportions: [0.1428571429, 0.1428571429, 0.1428571429, 0.1428571429, 0.1428571429, 0.1428571429, 0.1428571426]
+  odm:
+    name: odm
+    params:
+      alpha: 0.9
+      warmup_steps: 2000
+      reward_scale: 15.0
+      min_exploration_rate: 0.03
+      initial_proportions: [0.1428571429, 0.1428571429, 0.1428571429, 0.1428571429, 0.1428571429, 0.1428571429, 0.1428571426]
+  doremi:
+    name: doremi
+    params:
+      reference_model_path: /mnt/workspace/checkpoints/doremi/step1/checkpoint-4
+      reweight_eta: 0.5
+      reweight_eps: 0.01

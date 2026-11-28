@@ -1,0 +1,22 @@
+{
+  "start_completed_step": 0,
+  "end_completed_step": 10,
+  "measured_optimizer_steps": 10,
+  "global_batch_size": 2,
+  "world_size": 2,
+  "max_rank_elapsed_seconds": 11.224542296025902,
+  "samples_per_second": 1.781809847790505,
+  "nominal_tokens_per_second": 3649.1465682749545,
+  "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+  "sampling_plan_steps": "legacy",
+  "sampling_plan_builds": 6,
+  "reuse_loader": true,
+  "reuse_proxy_loss": false,
+  "proxy_loss_reuse_count": 0,
+  "weight_updates": 0,
+  "policy_warmup_steps": 5,
+  "policy_update_steps": 1,
+  "odm_forward_prefetch": true,
+  "odm_forward_prefetch_count": 5,
+  "odm_policy_sync_count": 4
+}

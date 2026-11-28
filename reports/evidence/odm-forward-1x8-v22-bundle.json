@@ -1,0 +1,8 @@
+{
+  "bundle": "v22",
+  "archive": "/tmp/dataflex-pai-dynamic-v22.tgz",
+  "source_stage": "/tmp/dataflex-pai-v22.yambpne5",
+  "bytes": 9012632,
+  "sha256": "5c53a4ed711604a454b441230eed54551fd9cb28bcdf53c3054a381d40003a1d",
+  "purpose": "ODM forward prefetch with loader isinstance compatibility; single-node eight-GPU comparison, U=1/10 with three balanced pairs"
+}

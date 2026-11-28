@@ -1,0 +1,8 @@
+{
+  "bundle": "v19",
+  "archive": "/tmp/dataflex-pai-dynamic-v19.tgz",
+  "source_stage": "/tmp/dataflex-pai-v19.99dtc6jc",
+  "bytes": 8990866,
+  "sha256": "ba1afe0062853d3fcd1547cba89e1629fc757ec9f61e7dfafc6ba2f87d6ee64e",
+  "purpose": "Balanced three repeats of DoReMi no-reuse/loader-only/loader-and-proxy, ABC/BCA/CAB; training code identical to v18"
+}

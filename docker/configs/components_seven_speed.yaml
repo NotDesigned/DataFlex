@@ -1,0 +1,37 @@
+# Baseline proportions describe the exported short input, not SlimPajama-627B.
+mixers:
+  static:
+    name: static
+    params:
+      proportions:
+      - 0.13114754098360656
+      - 0.13114754098360656
+      - 0.13524590163934427
+      - 0.13114754098360656
+      - 0.13524590163934427
+      - 0.15163934426229508
+      - 0.18442622950819673
+  odm:
+    name: odm
+    params:
+      alpha: 0.9
+      warmup_steps: 2
+      reward_scale: 1.0
+      min_exploration_rate: 0.03
+      initial_proportions:
+      - 0.14285714285714285
+      - 0.14285714285714285
+      - 0.14285714285714285
+      - 0.14285714285714285
+      - 0.14285714285714285
+      - 0.14285714285714285
+      - 0.14285714285714285
+      sync_policy: true
+  doremi:
+    name: doremi
+    params:
+      reference_model_path: /mnt/workspace/checkpoints/doremi/step1
+      reweight_eta: 0.5
+      reweight_eps: 0.01
+      scoring_timing: same_step
+      reuse_proxy_loss: true

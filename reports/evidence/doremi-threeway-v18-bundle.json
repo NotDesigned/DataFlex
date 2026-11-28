@@ -1,0 +1,8 @@
+{
+  "bundle": "v18",
+  "source_stage": "/tmp/dataflex-pai-v18.jfjka71p",
+  "archive": "/tmp/dataflex-pai-dynamic-v18.tgz",
+  "bytes": 8990624,
+  "sha256": "a1ca45f38a3f843c5ae440392eb1ecb89be545de8a59fd6debaf1b0cb82f6a68",
+  "purpose": "DoReMi same-step three-way loader/proxy-loss ablation; no algorithm changes"
+}

@@ -1,0 +1,3202 @@
+[
+  {
+    "log": "dpkg: warning: version '23.10-3.2.2.8_T' has bad syntax: invalid character in revision number",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "dpkg: warning: version '23.10-3.2.2.8_T' has bad syntax: invalid character in revision number",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "WARN: ./requirements.txt not found, skip installing requirements.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "dpkg: warning: version '23.10-3.2.2.8_T' has bad syntax: invalid character in revision number",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[bootstrap] host=dlc1m1my2z1x2ctj-master-0 rank-related environment:",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "CUDA_CACHE_DISABLE=1",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "CUDA_DRIVER_VERSION=570.124.06",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "CUDA_HOME=/usr/local/cuda",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "CUDA_MODULE_LOADING=LAZY",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "CUDA_VERSION=12.8.1.012",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "CUDA_VISIBLE_DEVICES=0,1,2,3",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DLC_JOB_ID=dlc1m1my2z1x2ctj",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "MASTER_ADDR=dlc1m1my2z1x2ctj-master-0",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "MASTER_PORT=23456",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "NPROC_PER_NODE=4",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "NVIDIA_BUILD_ID=148941828",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "NVIDIA_DRIVER_CAPABILITIES=compute,utility,video",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "NVIDIA_PRODUCT_NAME=PyTorch",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "NVIDIA_PYTORCH_VERSION=25.03",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "NVIDIA_REQUIRE_CUDA=cuda>=9.0",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "NVIDIA_REQUIRE_JETPACK_HOST_MOUNTS=",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "NVIDIA_VISIBLE_DEVICES=all",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "PAI_USER_ID=210153392681527970",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "PAI_WORKSPACE_ID=253",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "WORLD_SIZE=4",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "WORLD_SIZE_WITH_STANDBY=4",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/dill-0.3.9-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/lightning_utilities-0.14.0-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/looseversion-1.3.0-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/nvfuser-0.2.26a0+c5e1555-py3.12-linux-x86_64.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/opt_einsum-3.4.0-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/lightning_thunder-0.2.2.dev0-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Looking in indexes: http://mirrors.cloud.aliyuncs.com/pypi/simple/",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting transformers==5.6.0",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/e8/80/ac700df26a83969d2cf8d09d3dd191bb9bbe8156fa4607e614438b1da8c8/transformers-5.6.0-py3-none-any.whl (10.4 MB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.4/10.4 MB 1.3 GB/s eta 0:00:00",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting tokenizers==0.22.2",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/2e/76/932be4b50ef6ccedf9d3c6639b056a967a86258c6d9200643f01269211ca/tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 1.6 GB/s eta 0:00:00",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting huggingface-hub==1.5.0",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/ec/74/2bc951622e2dbba1af9a460d93c51d15e458becd486e62c29cc0ccb08178/huggingface_hub-1.5.0-py3-none-any.whl (596 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 596.3/596.3 kB 1.1 GB/s eta 0:00:00",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting regex>=2025.10.22",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/26/83/d2fbd2e4e3afb1167daa825187d196f313cbaa1a4768f311fb041bb0e3d2/regex-2026.9.29-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (807 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 807.8/807.8 kB 1.4 GB/s eta 0:00:00",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting accelerate==1.11.0",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/77/85/85951bc0f9843e2c10baaa1b6657227056095de08f4d1eea7d8b423a6832/accelerate-1.11.0-py3-none-any.whl (375 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting tyro==0.8.14",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/60/ec/e34d546cfd9c5b906d1d534bb75557be9f2b179609d60bb9e97ec07e8ead/tyro-0.8.14-py3-none-any.whl (109 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting datasets==4.0.0",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/eb/62/eb8157afb21bd229c864521c1ab4fa8e9b4f1b06bafdd8c4668a7a31b5dd/datasets-4.0.0-py3-none-any.whl (494 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: pandas<3.0.0,>=2.0.0 in /usr/local/lib/python3.12/dist-packages (2.2.3)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: scipy in /usr/local/lib/python3.12/dist-packages (1.15.2)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: einops in /usr/local/lib/python3.12/dist-packages (0.8.1)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting sentencepiece",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/b6/2d/37e3da037318a70066ded0d51bc2a7f35491ae6338dd993d5eb1503fc3b5/sentencepiece-0.2.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (1.4 MB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 1.3 GB/s eta 0:00:00",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting tiktoken",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/51/11/9976ad86980a00cdef05e730a0127a2578a1bc6d11644d8d47246de2eb26/tiktoken-0.14.0-cp312-cp312-manylinux_2_28_x86_64.whl (1.2 MB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 1.3 GB/s eta 0:00:00",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: protobuf in /usr/local/lib/python3.12/dist-packages (4.24.4)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting uvicorn",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/38/0c/b54a4fdd7f90a3af8b02ebc9ce6712c2c208b7926a2f7bad95c33ebbe943/uvicorn-0.54.0-py3-none-any.whl (87 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: pydantic in /usr/local/lib/python3.12/dist-packages (2.10.6)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting fastapi",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/b4/4f/3f2c25c9b43970b5e9a08beb5e04776247edea684ddc0930f4f02f0bb6cb/fastapi-0.162.0-py3-none-any.whl (148 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting sse-starlette",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/cf/49/35053078cdfcf639237e8bee6dc6f34f1b3a3cc8d01800a1e213e1660ff6/sse_starlette-3.6.0-py3-none-any.whl (17 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: matplotlib>=3.7.0 in /usr/local/lib/python3.12/dist-packages (3.10.1)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting fire",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/e5/4c/93d0f85318da65923e4b91c1c2ff03d8a458cbefebe3bc612a6693c7906d/fire-0.7.1-py3-none-any.whl (115 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: packaging in /usr/local/lib/python3.12/dist-packages (23.2)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: pyyaml in /usr/local/lib/python3.12/dist-packages (6.0.2)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting av",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/e1/7f/9f1237feb894afa472ef834aa1fbfe4d6398f28dc7e86a1b418650204c36/av-19.0.2-cp312-abi3-manylinux_2_28_x86_64.whl (35.0 MB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.0/35.0 MB 1.5 GB/s eta 0:00:00",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: librosa in /usr/local/lib/python3.12/dist-packages (0.10.1)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting omegaconf",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/4f/bd/0d9f8247b0819385213d09564eda5c52d3673313c2414d51f72883ec24cd/omegaconf-2.4.0-py3-none-any.whl (254 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting multiprocess",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/71/70/38998b950a97ea279e6bd657575d22d1a2047256caf707d9a10fbce4f065/multiprocess-0.70.19-py312-none-any.whl (150 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting xxhash",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/b2/c6/3a85fc0b821ed2dfcf6fb7cfdf07e0b261ada40374583a50abb3480f2863/xxhash-4.0.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (261 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: dill==0.3.9 in /usr/local/lib/python3.12/dist-packages/dill-0.3.9-py3.12.egg (0.3.9)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting peft==0.18.0",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/0f/55/481bf25613d40ef53534f664deba7b138fe566356b6ca10304e2b3b2529c/peft-0.18.0-py3-none-any.whl (556 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 556.4/556.4 kB 1.3 GB/s eta 0:00:00",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting trl==0.24.0",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/87/5f/c647fedde9d59ae35ee189cc49e419da5ac1d9ad9933cb69401a7eac4705/trl-0.24.0-py3-none-any.whl (423 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting torchdata==0.11.0",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/95/d4/af694ef718aedbe95a72760ab9ff7a6a7a44ace2d7f70c27bfeb67c5c503/torchdata-0.11.0-py3-none-any.whl (61 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Installing collected packages: xxhash, uvicorn, tyro, trl, transformers, torchdata, tokenizers, tiktoken, sse-starlette, sentencepiece, regex, peft, omegaconf, multiprocess, huggingface-hub, fire, fastapi, datasets, av, accelerate",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Attempting uninstall: regex",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    Found existing installation: regex 2024.11.6",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    Uninstalling regex-2024.11.6:",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "      Successfully uninstalled regex-2024.11.6",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Successfully installed accelerate-1.11.0 av-19.0.2 datasets-4.0.0 fastapi-0.162.0 fire-0.7.1 huggingface-hub-1.5.0 multiprocess-0.70.19 omegaconf-2.4.0 peft-0.18.0 regex-2026.9.29 sentencepiece-0.2.2 sse-starlette-3.6.0 tiktoken-0.14.0 tokenizers-0.22.2 torchdata-0.11.0 transformers-5.6.0 trl-0.24.0 tyro-0.8.14 uvicorn-0.54.0 xxhash-4.0.2",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/dill-0.3.9-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/lightning_utilities-0.14.0-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/looseversion-1.3.0-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/nvfuser-0.2.26a0+c5e1555-py3.12-linux-x86_64.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/opt_einsum-3.4.0-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/lightning_thunder-0.2.2.dev0-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Looking in indexes: http://mirrors.cloud.aliyuncs.com/pypi/simple/",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting llamafactory==0.9.5",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/2e/4b/b97735f2ea65ea7f0e9fcd1f595002ad5616b9a638e9e97bad8871069aaa/llamafactory-0.9.5-py3-none-any.whl (482 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Installing collected packages: llamafactory",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Successfully installed llamafactory-0.9.5",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/dill-0.3.9-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/lightning_utilities-0.14.0-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/looseversion-1.3.0-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/nvfuser-0.2.26a0+c5e1555-py3.12-linux-x86_64.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/opt_einsum-3.4.0-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/lightning_thunder-0.2.2.dev0-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Looking in indexes: http://mirrors.cloud.aliyuncs.com/pypi/simple/",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Obtaining file:///opt/dataflex",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Installing build dependencies: started",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Installing build dependencies: finished with status 'done'",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Checking if build backend supports build_editable: started",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Checking if build backend supports build_editable: finished with status 'done'",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Getting requirements to build editable: started",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Getting requirements to build editable: finished with status 'done'",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Preparing editable metadata (pyproject.toml): started",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Preparing editable metadata (pyproject.toml): finished with status 'done'",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Building wheels for collected packages: dataflex",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Building editable for dataflex (pyproject.toml): started",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Building editable for dataflex (pyproject.toml): finished with status 'done'",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Created wheel for dataflex: filename=dataflex-1.1.0-0.editable-py3-none-any.whl size=7651 sha256=db9c2c098c75aca4d81668731bc7645541f2341d1fb4f7a273ab35771095a861",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Stored in directory: /tmp/pip-ephem-wheel-cache-3rlrcaz3/wheels/aa/57/bb/8fe78622020ea4873688e5389512da9c315d1db0b81e4c612b",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Successfully built dataflex",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Installing collected packages: dataflex",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Successfully installed dataflex-1.1.0",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "dpkg: warning: version '23.10-3.2.2.8_T' has bad syntax: invalid character in revision number",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "dpkg: warning: version '23.10-3.2.2.8_T' has bad syntax: invalid character in revision number",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[prepare] tokenized snapshot exists; skipping tokenization",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[prepare] preparation complete",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "dpkg: warning: version '23.10-3.2.2.8_T' has bad syntax: invalid character in revision number",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "dpkg: warning: version '23.10-3.2.2.8_T' has bad syntax: invalid character in revision number",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[prepare] workspace and tokenized dataset already exist; skipping preparation",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[train] stage=doremi-step2 config=/opt/dataflex/docker/configs/speed_doremi_step2.yaml steps=20 output=/mnt/workspace/dataflex-doremi-profile-v17/checkpoints/doremi/step2",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "pkgs=['llamafactory', 'llamafactory']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "to_uncache=['llamafactory.extras', 'llamafactory.extras.env', 'llamafactory', 'llamafactory.hparams.evaluation_args', 'llamafactory.hparams.generating_args', 'llamafactory.extras.constants', 'llamafactory.extras.logging', 'llamafactory.hparams.model_args', 'llamafactory.extras.misc', 'llamafactory.extras.packages', 'llamafactory.hparams.training_args', 'llamafactory.hparams.parser', 'llamafactory.hparams']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[PatchTrainer] Using trainer type: 'dynamic_mix'",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.cli:Initializing distributed tasks at: dlc1m1my2z1x2ctj-master-0:23456",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "W1101 10:45:58.354000 386 torch/distributed/run.py:763] ",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "W1101 10:45:58.354000 386 torch/distributed/run.py:763] *****************************************",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "W1101 10:45:58.354000 386 torch/distributed/run.py:763] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. ",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "W1101 10:45:58.354000 386 torch/distributed/run.py:763] *****************************************",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Launching DataFlex",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Launching DataFlex",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Launching DataFlex",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "pkgs=['llamafactory', 'llamafactory']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "pkgs=['llamafactory', 'llamafactory']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "to_uncache=['llamafactory.extras', 'llamafactory.extras.env', 'llamafactory', 'llamafactory.train', 'llamafactory.extras.constants', 'llamafactory.extras.packages', 'llamafactory.data.collator', 'llamafactory.extras.logging', 'llamafactory.data.data_utils', 'llamafactory.extras.misc', 'llamafactory.data.converter', 'llamafactory.data.parser', 'llamafactory.data.processor.processor_utils', 'llamafactory.data.processor.feedback', 'llamafactory.data.processor.pairwise', 'llamafactory.data.processor.pretrain', 'llamafactory.data.processor.supervised', 'llamafactory.data.processor.unsupervised', 'llamafactory.data.processor', 'llamafactory.data.loader', 'llamafactory.data.tool_utils', 'llamafactory.data.formatter', 'llamafactory.data.mm_plugin', 'llamafactory.data.template', 'llamafactory.data', 'llamafactory.hparams.evaluation_args', 'llamafactory.hparams.generating_args', 'llamafactory.hparams.model_args', 'llamafactory.hparams.training_args', 'llamafactory.hparams.parser', 'llamafactory.hparams', 'llamafactory.model.model_utils', 'llamafactory.model.model_utils.visual', 'llamafactory.model.model_utils.misc', 'llamafactory.model.model_utils.quantization', 'llamafactory.model.model_utils.unsloth', 'llamafactory.model.adapter', 'llamafactory.model.model_utils.liger_kernel', 'llamafactory.model.model_utils.mod', 'llamafactory.model.model_utils.valuehead', 'llamafactory.model.model_utils.attention', 'llamafactory.model.model_utils.checkpointing', 'llamafactory.model.model_utils.embedding', 'llamafactory.model.model_utils.kv_cache', 'llamafactory.model.model_utils.longlora', 'llamafactory.model.model_utils.moe', 'llamafactory.model.model_utils.rope', 'llamafactory.model.patcher', 'llamafactory.model.loader', 'llamafactory.model', 'llamafactory.train.callbacks', 'llamafactory.extras.ploting', 'llamafactory.train.trainer_utils', 'llamafactory.train.dpo.workflow', 'llamafactory.train.dpo', 'llamafactory.train.kto.trainer', 'llamafactory.train.kto.workflow', 'llamafactory.train.kto', 'llamafactory.train.ppo.ppo_utils', 'llam",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "to_uncache=['llamafactory.extras', 'llamafactory.extras.env', 'llamafactory', 'llamafactory.train', 'llamafactory.extras.constants', 'llamafactory.extras.packages', 'llamafactory.data.collator', 'llamafactory.extras.logging', 'llamafactory.data.data_utils', 'llamafactory.extras.misc', 'llamafactory.data.converter', 'llamafactory.data.parser', 'llamafactory.data.processor.processor_utils', 'llamafactory.data.processor.feedback', 'llamafactory.data.processor.pairwise', 'llamafactory.data.processor.pretrain', 'llamafactory.data.processor.supervised', 'llamafactory.data.processor.unsupervised', 'llamafactory.data.processor', 'llamafactory.data.loader', 'llamafactory.data.tool_utils', 'llamafactory.data.formatter', 'llamafactory.data.mm_plugin', 'llamafactory.data.template', 'llamafactory.data', 'llamafactory.hparams.evaluation_args', 'llamafactory.hparams.generating_args', 'llamafactory.hparams.model_args', 'llamafactory.hparams.training_args', 'llamafactory.hparams.parser', 'llamafactory.hparams', 'llamafactory.model.model_utils', 'llamafactory.model.model_utils.visual', 'llamafactory.model.model_utils.misc', 'llamafactory.model.model_utils.quantization', 'llamafactory.model.model_utils.unsloth', 'llamafactory.model.adapter', 'llamafactory.model.model_utils.liger_kernel', 'llamafactory.model.model_utils.mod', 'llamafactory.model.model_utils.valuehead', 'llamafactory.model.model_utils.attention', 'llamafactory.model.model_utils.checkpointing', 'llamafactory.model.model_utils.embedding', 'llamafactory.model.model_utils.kv_cache', 'llamafactory.model.model_utils.longlora', 'llamafactory.model.model_utils.moe', 'llamafactory.model.model_utils.rope', 'llamafactory.model.patcher', 'llamafactory.model.loader', 'llamafactory.model', 'llamafactory.train.callbacks', 'llamafactory.extras.ploting', 'llamafactory.train.trainer_utils', 'llamafactory.train.dpo.workflow', 'llamafactory.train.dpo', 'llamafactory.train.kto.trainer', 'llamafactory.train.kto.workflow', 'llamafactory.train.kto', 'llamafactory.train.ppo.ppo_utils', 'llam",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "pkgs=['llamafactory', 'llamafactory']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "to_uncache=['llamafactory.extras', 'llamafactory.extras.env', 'llamafactory', 'llamafactory.train', 'llamafactory.extras.constants', 'llamafactory.extras.packages', 'llamafactory.data.collator', 'llamafactory.extras.logging', 'llamafactory.data.data_utils', 'llamafactory.extras.misc', 'llamafactory.data.converter', 'llamafactory.data.parser', 'llamafactory.data.processor.processor_utils', 'llamafactory.data.processor.feedback', 'llamafactory.data.processor.pairwise', 'llamafactory.data.processor.pretrain', 'llamafactory.data.processor.supervised', 'llamafactory.data.processor.unsupervised', 'llamafactory.data.processor', 'llamafactory.data.loader', 'llamafactory.data.tool_utils', 'llamafactory.data.formatter', 'llamafactory.data.mm_plugin', 'llamafactory.data.template', 'llamafactory.data', 'llamafactory.hparams.evaluation_args', 'llamafactory.hparams.generating_args', 'llamafactory.hparams.model_args', 'llamafactory.hparams.training_args', 'llamafactory.hparams.parser', 'llamafactory.hparams', 'llamafactory.model.model_utils', 'llamafactory.model.model_utils.visual', 'llamafactory.model.model_utils.misc', 'llamafactory.model.model_utils.quantization', 'llamafactory.model.model_utils.unsloth', 'llamafactory.model.adapter', 'llamafactory.model.model_utils.liger_kernel', 'llamafactory.model.model_utils.mod', 'llamafactory.model.model_utils.valuehead', 'llamafactory.model.model_utils.attention', 'llamafactory.model.model_utils.checkpointing', 'llamafactory.model.model_utils.embedding', 'llamafactory.model.model_utils.kv_cache', 'llamafactory.model.model_utils.longlora', 'llamafactory.model.model_utils.moe', 'llamafactory.model.model_utils.rope', 'llamafactory.model.patcher', 'llamafactory.model.loader', 'llamafactory.model', 'llamafactory.train.callbacks', 'llamafactory.extras.ploting', 'llamafactory.train.trainer_utils', 'llamafactory.train.dpo.workflow', 'llamafactory.train.dpo', 'llamafactory.train.kto.trainer', 'llamafactory.train.kto.workflow', 'llamafactory.train.kto', 'llamafactory.train.ppo.ppo_utils', 'llam",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Launching DataFlex",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "pkgs=['llamafactory', 'llamafactory']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "to_uncache=['llamafactory.extras', 'llamafactory.extras.env', 'llamafactory', 'llamafactory.train', 'llamafactory.extras.constants', 'llamafactory.extras.packages', 'llamafactory.data.collator', 'llamafactory.extras.logging', 'llamafactory.data.data_utils', 'llamafactory.extras.misc', 'llamafactory.data.converter', 'llamafactory.data.parser', 'llamafactory.data.processor.processor_utils', 'llamafactory.data.processor.feedback', 'llamafactory.data.processor.pairwise', 'llamafactory.data.processor.pretrain', 'llamafactory.data.processor.supervised', 'llamafactory.data.processor.unsupervised', 'llamafactory.data.processor', 'llamafactory.data.loader', 'llamafactory.data.tool_utils', 'llamafactory.data.formatter', 'llamafactory.data.mm_plugin', 'llamafactory.data.template', 'llamafactory.data', 'llamafactory.hparams.evaluation_args', 'llamafactory.hparams.generating_args', 'llamafactory.hparams.model_args', 'llamafactory.hparams.training_args', 'llamafactory.hparams.parser', 'llamafactory.hparams', 'llamafactory.model.model_utils', 'llamafactory.model.model_utils.visual', 'llamafactory.model.model_utils.misc', 'llamafactory.model.model_utils.quantization', 'llamafactory.model.model_utils.unsloth', 'llamafactory.model.adapter', 'llamafactory.model.model_utils.liger_kernel', 'llamafactory.model.model_utils.mod', 'llamafactory.model.model_utils.valuehead', 'llamafactory.model.model_utils.attention', 'llamafactory.model.model_utils.checkpointing', 'llamafactory.model.model_utils.embedding', 'llamafactory.model.model_utils.kv_cache', 'llamafactory.model.model_utils.longlora', 'llamafactory.model.model_utils.moe', 'llamafactory.model.model_utils.rope', 'llamafactory.model.patcher', 'llamafactory.model.loader', 'llamafactory.model', 'llamafactory.train.callbacks', 'llamafactory.extras.ploting', 'llamafactory.train.trainer_utils', 'llamafactory.train.dpo.workflow', 'llamafactory.train.dpo', 'llamafactory.train.kto.trainer', 'llamafactory.train.kto.workflow', 'llamafactory.train.kto', 'llamafactory.train.ppo.ppo_utils', 'llam",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[PatchTrainer] Using trainer type: 'dynamic_mix'",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[PatchTrainer] Using trainer type: 'dynamic_mix'",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[PatchTrainer] Using trainer type: 'dynamic_mix'",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[transformers] warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[transformers] warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[transformers] warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[PatchTrainer] Using trainer type: 'dynamic_mix'",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[transformers] warmup_ratio is deprecated and will be removed in v5.2. Use `warmup_steps` instead.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:21] llamafactory.hparams.parser:523 >> Process rank: 0, world size: 16, device: cuda:0, distributed training: True, compute dtype: torch.bfloat16",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:21] llamafactory.hparams.parser:523 >> Process rank: 0, world size: 16, device: cuda:0, distributed training: True, compute dtype: torch.bfloat16",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|configuration_utils.py:769] 2026-11-01 10:46:21,905 >> loading configuration file /mnt/workspace/dataflex-4x4-speed-v10/models/qwen25-0.5b-from-scratch/config.json",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|configuration_utils.py:847] 2026-11-01 10:46:21,910 >> Model config Qwen2Config {",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"architectures\": [",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"Qwen2ForCausalLM\"",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  ],",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"attention_dropout\": 0.0,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"bos_token_id\": 151643,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"dtype\": \"bfloat16\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"eos_token_id\": 151643,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"hidden_act\": \"silu\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"hidden_size\": 896,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"initializer_range\": 0.02,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"intermediate_size\": 4864,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"layer_types\": [",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\"",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  ],",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"max_position_embeddings\": 32768,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"max_window_layers\": 24,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"model_type\": \"qwen2\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"num_attention_heads\": 14,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"num_hidden_layers\": 24,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"num_key_value_heads\": 2,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"pad_token_id\": null,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"rms_norm_eps\": 1e-06,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"rope_parameters\": {",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"rope_theta\": 1000000.0,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"rope_type\": \"default\"",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  },",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"sliding_window\": null,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"tie_word_embeddings\": true,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"transformers_version\": \"5.6.0\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_cache\": true,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_mrope\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_sliding_window\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"vocab_size\": 151936",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:22] llamafactory.hparams.parser:523 >> Process rank: 1, world size: 16, device: cuda:1, distributed training: True, compute dtype: torch.bfloat16",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:22] llamafactory.hparams.parser:523 >> Process rank: 1, world size: 16, device: cuda:1, distributed training: True, compute dtype: torch.bfloat16",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:22] llamafactory.hparams.parser:523 >> Process rank: 2, world size: 16, device: cuda:2, distributed training: True, compute dtype: torch.bfloat16",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:22] llamafactory.hparams.parser:523 >> Process rank: 2, world size: 16, device: cuda:2, distributed training: True, compute dtype: torch.bfloat16",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:22] llamafactory.hparams.parser:523 >> Process rank: 3, world size: 16, device: cuda:3, distributed training: True, compute dtype: torch.bfloat16",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:22] llamafactory.hparams.parser:523 >> Process rank: 3, world size: 16, device: cuda:3, distributed training: True, compute dtype: torch.bfloat16",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|configuration_utils.py:769] 2026-11-01 10:46:22,404 >> loading configuration file /mnt/workspace/dataflex-4x4-speed-v10/models/qwen25-0.5b-from-scratch/config.json",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|configuration_utils.py:847] 2026-11-01 10:46:22,406 >> Model config Qwen2Config {",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"architectures\": [",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"Qwen2ForCausalLM\"",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  ],",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"attention_dropout\": 0.0,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"bos_token_id\": 151643,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"dtype\": \"bfloat16\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"eos_token_id\": 151643,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"hidden_act\": \"silu\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"hidden_size\": 896,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"initializer_range\": 0.02,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"intermediate_size\": 4864,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"layer_types\": [",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\"",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  ],",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"max_position_embeddings\": 32768,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"max_window_layers\": 24,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"model_type\": \"qwen2\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"num_attention_heads\": 14,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"num_hidden_layers\": 24,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"num_key_value_heads\": 2,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"pad_token_id\": null,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"rms_norm_eps\": 1e-06,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"rope_parameters\": {",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"rope_theta\": 1000000.0,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"rope_type\": \"default\"",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  },",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"sliding_window\": null,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"tie_word_embeddings\": true,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"transformers_version\": \"5.6.0\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_cache\": true,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_mrope\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_sliding_window\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"vocab_size\": 151936",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|configuration_utils.py:769] 2026-11-01 10:46:22,407 >> loading configuration file /mnt/workspace/dataflex-4x4-speed-v10/models/qwen25-0.5b-from-scratch/config.json",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|configuration_utils.py:847] 2026-11-01 10:46:22,408 >> Model config Qwen2Config {",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"architectures\": [",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"Qwen2ForCausalLM\"",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  ],",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"attention_dropout\": 0.0,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"bos_token_id\": 151643,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"dtype\": \"bfloat16\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"eos_token_id\": 151643,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"hidden_act\": \"silu\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"hidden_size\": 896,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"initializer_range\": 0.02,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"intermediate_size\": 4864,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"layer_types\": [",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\"",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  ],",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"max_position_embeddings\": 32768,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"max_window_layers\": 24,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"model_type\": \"qwen2\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"num_attention_heads\": 14,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"num_hidden_layers\": 24,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"num_key_value_heads\": 2,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"pad_token_id\": null,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"rms_norm_eps\": 1e-06,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"rope_parameters\": {",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"rope_theta\": 1000000.0,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"rope_type\": \"default\"",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  },",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"sliding_window\": null,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"tie_word_embeddings\": true,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"transformers_version\": \"5.6.0\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_cache\": true,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_mrope\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_sliding_window\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"vocab_size\": 151936",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:22] llamafactory.data.template:144 >> Replace eos token: <|im_end|>.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:22] llamafactory.data.template:144 >> Replace eos token: <|im_end|>.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] loaded tokenized snapshot from /mnt/workspace/dataflex-4x4-speed-v10/tokenized/speed-qwen25-0.5b-c2048 (domains=['wiki_demo', 'c4_demo'], sizes=[111, 78]); skipping load and tokenization.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.train.data.loader:[Dataflex] loaded tokenized snapshot from /mnt/workspace/dataflex-4x4-speed-v10/tokenized/speed-qwen25-0.5b-c2048 (domains=['wiki_demo', 'c4_demo'], sizes=[111, 78]); skipping load and tokenization.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.train.data.loader:[Dataflex] sample_rule=mixture | proportions=[0.5, 0.5] | seed=42",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] sample_rule=mixture | proportions=[0.5, 0.5] | seed=42",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Exposed mixture_manager for runtime re-mixing.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.train.data.loader:[Dataflex] Exposed mixture_manager for runtime re-mixing.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|configuration_utils.py:769] 2026-11-01 10:46:22,928 >> loading configuration file /mnt/workspace/dataflex-4x4-speed-v10/models/qwen25-0.5b-from-scratch/config.json",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:22] llamafactory.model.model_utils.kv_cache:144 >> KV cache is disabled during training.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:22] llamafactory.model.model_utils.kv_cache:144 >> KV cache is disabled during training.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|configuration_utils.py:847] 2026-11-01 10:46:22,929 >> Model config Qwen2Config {",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"architectures\": [",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"Qwen2ForCausalLM\"",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  ],",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"attention_dropout\": 0.0,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"bos_token_id\": 151643,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"dtype\": \"bfloat16\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"eos_token_id\": 151643,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"hidden_act\": \"silu\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"hidden_size\": 896,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"initializer_range\": 0.02,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"intermediate_size\": 4864,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"layer_types\": [",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\"",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  ],",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"max_position_embeddings\": 32768,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"max_window_layers\": 24,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"model_type\": \"qwen2\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"num_attention_heads\": 14,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"num_hidden_layers\": 24,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"num_key_value_heads\": 2,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"pad_token_id\": null,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"rms_norm_eps\": 1e-06,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"rope_parameters\": {",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"rope_theta\": 1000000.0,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"rope_type\": \"default\"",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  },",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"sliding_window\": null,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"tie_word_embeddings\": true,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"transformers_version\": \"5.6.0\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_cache\": true,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_mrope\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_sliding_window\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"vocab_size\": 151936",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|configuration_utils.py:1027] 2026-11-01 10:46:23,341 >> Generate config GenerationConfig {",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"bos_token_id\": 151643,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"eos_token_id\": 151643,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"output_attentions\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"output_hidden_states\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_cache\": false",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:45] llamafactory.model.model_utils.checkpointing:144 >> Gradient checkpointing enabled.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:45] llamafactory.model.model_utils.checkpointing:144 >> Gradient checkpointing enabled.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:45] llamafactory.model.model_utils.attention:144 >> Using torch SDPA for faster training and inference.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:45] llamafactory.model.model_utils.attention:144 >> Using torch SDPA for faster training and inference.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:45] llamafactory.model.adapter:144 >> Upcasting trainable params to float32.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:45] llamafactory.model.adapter:144 >> Upcasting trainable params to float32.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:45] llamafactory.model.adapter:144 >> Fine-tuning method: Full",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:45] llamafactory.model.adapter:144 >> Fine-tuning method: Full",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:46] llamafactory.model.loader:144 >> trainable params: 494,032,768 || all params: 494,032,768 || trainable%: 100.0000",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|2026-11-01 10:46:46] llamafactory.model.loader:144 >> trainable params: 494,032,768 || all params: 494,032,768 || trainable%: 100.0000",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Init: k=2, η=0.5, c=0.01",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] mixer=doremi, params={'reference_model_path': '/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1', 'reweight_eta': 0.5, 'reweight_eps': 0.01, 'scoring_timing': 'boundary', 'reuse_proxy_loss': False, 'mixture_manager': <dataflex.train.dataset.mixed_proportion_manager.MixedProportionManager object at 0x7f290ee6de80>}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Init: k=2, η=0.5, c=0.01",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] MixTrainer initialized",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] step budget = 20 optimizer steps (max_steps)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] mixer=doremi, params={'reference_model_path': '/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1', 'reweight_eta': 0.5, 'reweight_eps': 0.01, 'scoring_timing': 'boundary', 'reuse_proxy_loss': False, 'mixture_manager': <dataflex.train.dataset.mixed_proportion_manager.MixedProportionManager object at 0x7f290ee6de80>}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] MixTrainer initialized",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] step budget = 20 optimizer steps (max_steps)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 151645, 'bos_token_id': None, 'pad_token_id': 151643}.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Init: k=2, η=0.5, c=0.01",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] mixer=doremi, params={'reference_model_path': '/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1', 'reweight_eta': 0.5, 'reweight_eps': 0.01, 'scoring_timing': 'boundary', 'reuse_proxy_loss': False, 'mixture_manager': <dataflex.train.dataset.mixed_proportion_manager.MixedProportionManager object at 0x7f7cf6c7baa0>}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] MixTrainer initialized",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Init: k=2, η=0.5, c=0.01",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] mixer=doremi, params={'reference_model_path': '/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1', 'reweight_eta': 0.5, 'reweight_eps': 0.01, 'scoring_timing': 'boundary', 'reuse_proxy_loss': False, 'mixture_manager': <dataflex.train.dataset.mixed_proportion_manager.MixedProportionManager object at 0x7f7cf6c7baa0>}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] MixTrainer initialized",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] step budget = 20 optimizer steps (max_steps)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] step budget = 20 optimizer steps (max_steps)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 151645, 'bos_token_id': None, 'pad_token_id': 151643}.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Init: k=2, η=0.5, c=0.01",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] mixer=doremi, params={'reference_model_path': '/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1', 'reweight_eta': 0.5, 'reweight_eps': 0.01, 'scoring_timing': 'boundary', 'reuse_proxy_loss': False, 'mixture_manager': <dataflex.train.dataset.mixed_proportion_manager.MixedProportionManager object at 0x7efc3af102c0>}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] MixTrainer initialized",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] step budget = 20 optimizer steps (max_steps)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Init: k=2, η=0.5, c=0.01",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] mixer=doremi, params={'reference_model_path': '/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1', 'reweight_eta': 0.5, 'reweight_eps': 0.01, 'scoring_timing': 'boundary', 'reuse_proxy_loss': False, 'mixture_manager': <dataflex.train.dataset.mixed_proportion_manager.MixedProportionManager object at 0x7efc3af102c0>}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] MixTrainer initialized",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] step budget = 20 optimizer steps (max_steps)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[transformers] The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 151645, 'bos_token_id': None, 'pad_token_id': 151643}.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Init: k=2, η=0.5, c=0.01",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Init: k=2, η=0.5, c=0.01",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] mixer=doremi, params={'reference_model_path': '/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1', 'reweight_eta': 0.5, 'reweight_eps': 0.01, 'scoring_timing': 'boundary', 'reuse_proxy_loss': False, 'mixture_manager': <dataflex.train.dataset.mixed_proportion_manager.MixedProportionManager object at 0x7f817c30dc40>}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] MixTrainer initialized",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] step budget = 20 optimizer steps (max_steps)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] mixer=doremi, params={'reference_model_path': '/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1', 'reweight_eta': 0.5, 'reweight_eps': 0.01, 'scoring_timing': 'boundary', 'reuse_proxy_loss': False, 'mixture_manager': <dataflex.train.dataset.mixed_proportion_manager.MixedProportionManager object at 0x7f817c30dc40>}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] MixTrainer initialized",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] step budget = 20 optimizer steps (max_steps)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[WARNING|trainer_utils.py:1238] 2026-11-01 10:46:46,845 >> The tokenizer has new PAD/BOS/EOS tokens that differ from the model config and generation config. The model config and generation config were aligned accordingly, being updated with the tokenizer's values. Updated tokens: {'eos_token_id': 151645, 'bos_token_id': None, 'pad_token_id': 151643}.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Mixture proportions: [0.5 0.5] | sources=['wiki_demo', 'c4_demo']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Mixture proportions: [0.5 0.5] | sources=['wiki_demo', 'c4_demo']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Initial warmup data with initial mixture proportions.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Initial warmup data with initial mixture proportions.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.train.data.loader:[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 40, 111), ('c4_demo', 0.5, 40, 78)]; total=80",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 40, 111), ('c4_demo', 0.5, 40, 78)]; total=80",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Mixture proportions: [0.5 0.5] | sources=['wiki_demo', 'c4_demo']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Initial warmup data with initial mixture proportions.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Mixture proportions: [0.5 0.5] | sources=['wiki_demo', 'c4_demo']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Initial warmup data with initial mixture proportions.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.train.data.loader:[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 40, 111), ('c4_demo', 0.5, 40, 78)]; total=80",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 40, 111), ('c4_demo', 0.5, 40, 78)]; total=80",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Mixture proportions: [0.5 0.5] | sources=['wiki_demo', 'c4_demo']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Initial warmup data with initial mixture proportions.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Mixture proportions: [0.5 0.5] | sources=['wiki_demo', 'c4_demo']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Initial warmup data with initial mixture proportions.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.train.data.loader:[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 40, 111), ('c4_demo', 0.5, 40, 78)]; total=80",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 40, 111), ('c4_demo', 0.5, 40, 78)]; total=80",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "NCCL version 2.25.1+cuda12.8",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Mixture proportions: [0.5 0.5] | sources=['wiki_demo', 'c4_demo']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Initial warmup data with initial mixture proportions.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Mixture proportions: [0.5 0.5] | sources=['wiki_demo', 'c4_demo']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Initial warmup data with initial mixture proportions.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 40, 111), ('c4_demo', 0.5, 40, 78)]; total=80",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.train.data.loader:[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 40, 111), ('c4_demo', 0.5, 40, 78)]; total=80",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|trainer.py:1469] 2026-11-01 10:46:49,460 >> ***** Running training *****",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|trainer.py:1470] 2026-11-01 10:46:49,461 >>   Num examples = 80",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|trainer.py:1471] 2026-11-01 10:46:49,461 >>   Num Epochs = 4",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|trainer.py:1472] 2026-11-01 10:46:49,461 >>   Num update steps per epoch = 5",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|trainer.py:1473] 2026-11-01 10:46:49,461 >>   Instantaneous batch size per device = 1",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|trainer.py:1476] 2026-11-01 10:46:49,461 >>   Total train batch size (w. parallel, distributed & accumulation) = 16",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|trainer.py:1477] 2026-11-01 10:46:49,461 >>   Gradient Accumulation steps = 1",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|trainer.py:1478] 2026-11-01 10:46:49,461 >>   Total optimization steps = 20",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|trainer.py:1479] 2026-11-01 10:46:49,462 >>   Number of trainable parameters = 494,032,768",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Model training paused, starting the 1th dynamic data mixture...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Model training paused, starting the 1th dynamic data mixture...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Model training paused, starting the 1th dynamic data mixture...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Model training paused, starting the 1th dynamic data mixture...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "\r  0%|          | 0/20 [00:00<?, ?it/s]\r  5%|▌         | 1/20 [00:01<00:23,  1.23s/it]\r 10%|█         | 2/20 [00:01<00:11,  1.58it/s]\r 15%|█▌        | 3/20 [00:01<00:07,  2.31it/s]\r 20%|██        | 4/20 [00:01<00:05,  2.97it/s]\r 25%|██▌       | 5/20 [00:02<00:04,  3.39it/s]INFO:dataflex.utils.logging:[Dataflex] Model training paused, starting the 1th dynamic data mixture...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Model training paused, starting the 1th dynamic data mixture...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Model training paused, starting the 1th dynamic data mixture...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Model training paused, starting the 1th dynamic data mixture...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|configuration_utils.py:769] 2026-11-01 10:46:51,620 >> loading configuration file /mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1/config.json",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[WARNING|logging.py:340] 2026-11-01 10:46:51,621 >> `torch_dtype` is deprecated! Use `dtype` instead!",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[transformers] `torch_dtype` is deprecated! Use `dtype` instead!",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|configuration_utils.py:847] 2026-11-01 10:46:51,622 >> Model config Qwen2Config {",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"architectures\": [",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"Qwen2ForCausalLM\"",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  ],",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"attention_dropout\": 0.0,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"bos_token_id\": null,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"dtype\": \"float32\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"eos_token_id\": 151645,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"hidden_act\": \"silu\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"hidden_size\": 896,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"initializer_range\": 0.02,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"intermediate_size\": 4864,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"layer_types\": [",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"full_attention\"",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  ],",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"max_position_embeddings\": 32768,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"max_window_layers\": 24,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"model_type\": \"qwen2\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"num_attention_heads\": 14,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"num_hidden_layers\": 24,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"num_key_value_heads\": 2,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"pad_token_id\": 151643,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"rms_norm_eps\": 1e-06,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"rope_parameters\": {",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"rope_theta\": 1000000.0,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    \"rope_type\": \"default\"",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  },",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"sliding_window\": null,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"tie_word_embeddings\": true,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"transformers_version\": \"5.6.0\",",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_cache\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_mrope\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_sliding_window\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"vocab_size\": 151936",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|modeling_utils.py:748] 2026-11-01 10:46:51,625 >> loading weights file /mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1/model.safetensors",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|modeling_utils.py:821] 2026-11-01 10:46:51,625 >> Will use dtype=torch.float32 as defined in model's config object",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|configuration_utils.py:1027] 2026-11-01 10:46:51,626 >> Generate config GenerationConfig {",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"eos_token_id\": 151645,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"output_attentions\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"output_hidden_states\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"pad_token_id\": 151643,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_cache\": false",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "\rLoading weights:   0%|          | 0/290 [00:00<?, ?it/s]\u001b[A\rLoading weights:   0%|          | 0/290 [00:00<?, ?it/s]\rLoading weights:   0%|          | 0/290 [00:00<?, ?it/s]\rLoading weights:   0%|          | 0/290 [00:00<?, ?it/s]\rLoading weights:   4%|▍         | 11/290 [00:00<00:02, 95.02it/s]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "\rLoading weights:   2%|▏         | 6/290 [00:00<00:05, 51.72it/s]\u001b[A\rLoading weights:   2%|▏         | 5/290 [00:00<00:06, 43.04it/s]\rLoading weights:   8%|▊         | 24/290 [00:00<00:01, 198.41it/s]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "\rLoading weights:  15%|█▍        | 43/290 [00:00<00:01, 225.97it/s]\u001b[A\rLoading weights:  12%|█▏        | 36/290 [00:00<00:01, 172.80it/s]\rLoading weights:  12%|█▏        | 35/290 [00:00<00:01, 174.53it/s]\rLoading weights:  18%|█▊        | 53/290 [00:00<00:01, 125.98it/s]\rLoading weights:  22%|██▏       | 64/290 [00:00<00:01, 160.82it/s]\rLoading weights:  19%|█▊        | 54/290 [00:00<00:02, 116.27it/s]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "\rLoading weights:  23%|██▎       | 67/290 [00:00<00:02, 96.26it/s] \u001b[A\rLoading weights:  24%|██▍       | 70/290 [00:00<00:02, 107.61it/s]\rLoading weights:  23%|██▎       | 68/290 [00:00<00:02, 94.43it/s] \rLoading weights:  28%|██▊       | 81/290 [00:00<00:01, 123.82it/s]\rLoading weights:  36%|███▌      | 104/290 [00:00<00:01, 157.52it/s]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "\rLoading weights:  35%|███▍      | 101/290 [00:00<00:01, 142.99it/s]\u001b[A\rLoading weights:  29%|██▊       | 83/290 [00:00<00:01, 110.39it/s]\rLoading weights:  32%|███▏      | 94/290 [00:00<00:01, 113.72it/s]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "\rLoading weights:  45%|████▍     | 130/290 [00:00<00:00, 169.74it/s]\u001b[A\rLoading weights:  41%|████      | 118/290 [00:00<00:01, 165.42it/s]\rLoading weights:  45%|████▌     | 131/290 [00:00<00:00, 170.19it/s]\rLoading weights:  47%|████▋     | 137/290 [00:00<00:00, 187.58it/s]\rLoading weights:  65%|██████▌   | 189/290 [00:00<00:00, 303.47it/s]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "\rLoading weights:  59%|█████▉    | 172/290 [00:00<00:00, 225.31it/s]\u001b[A\rLoading weights:  71%|███████   | 205/290 [00:00<00:00, 307.95it/s]\rLoading weights:  67%|██████▋   | 193/290 [00:00<00:00, 270.67it/s]\rLoading weights: 100%|██████████| 290/290 [00:01<00:00, 277.34it/s]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "\rLoading weights: 100%|██████████| 290/290 [00:01<00:00, 282.99it/s]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "\rLoading weights: 100%|██████████| 290/290 [00:01<00:00, 277.02it/s]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "\rLoading weights: 100%|██████████| 290/290 [00:00<00:00, 291.79it/s]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|configuration_utils.py:978] 2026-11-01 10:46:52,997 >> loading configuration file /mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1/generation_config.json",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|configuration_utils.py:1027] 2026-11-01 10:46:52,998 >> Generate config GenerationConfig {",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"eos_token_id\": [",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    151645,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "    151643",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  ],",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"output_attentions\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"output_hidden_states\": false,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"pad_token_id\": 151643,",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  \"use_cache\": false",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|dynamic_module_utils.py:406] 2026-11-01 10:46:52,999 >> Could not locate the custom_generate/generate.py inside /mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Reference model loaded successfully with 494,032,768 parameters",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Reference model loaded successfully with 494,032,768 parameters",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Reference model device: cuda:3, dtype: torch.float32",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Reference model device: cuda:3, dtype: torch.float32",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Reference model loaded successfully with 494,032,768 parameters",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Reference model loaded successfully with 494,032,768 parameters",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Reference model device: cuda:0, dtype: torch.float32",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Reference model device: cuda:0, dtype: torch.float32",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Reference model loaded successfully with 494,032,768 parameters",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Reference model loaded successfully with 494,032,768 parameters",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Reference model device: cuda:2, dtype: torch.float32",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Reference model device: cuda:2, dtype: torch.float32",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Reference model loaded successfully with 494,032,768 parameters",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Reference model loaded successfully with 494,032,768 parameters",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Reference model device: cuda:1, dtype: torch.float32",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Reference model device: cuda:1, dtype: torch.float32",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Step 5 - α_t: [0.51181635 0.48818365], λ_t: [2.73559697 2.64009315]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Step 5 - α_t: [0.51181635 0.48818365], λ_t: [2.73559697 2.64009315]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Returning uniform weights for sampling: [0.5 0.5]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Returning uniform weights for sampling: [0.5 0.5]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.train.data.loader:[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 80, 111), ('c4_demo', 0.5, 80, 78)]; total=160",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Step 5 - α_t: [0.51181635 0.48818365], λ_t: [2.73559697 2.64009315]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Step 5 - α_t: [0.51181635 0.48818365], λ_t: [2.73559697 2.64009315]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 80, 111), ('c4_demo', 0.5, 80, 78)]; total=160",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Step 5 - α_t: [0.51181635 0.48818365], λ_t: [2.73559697 2.64009315]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Step 5 - α_t: [0.51181635 0.48818365], λ_t: [2.73559697 2.64009315]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Returning uniform weights for sampling: [0.5 0.5]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.train.data.loader:[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 80, 111), ('c4_demo', 0.5, 80, 78)]; total=160",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Returning uniform weights for sampling: [0.5 0.5]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 80, 111), ('c4_demo', 0.5, 80, 78)]; total=160",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Step 5 - α_t: [0.51181635 0.48818365], λ_t: [2.73559697 2.64009315]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Step 5 - α_t: [0.51181635 0.48818365], λ_t: [2.73559697 2.64009315]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Returning uniform weights for sampling: [0.5 0.5]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Returning uniform weights for sampling: [0.5 0.5]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.train.data.loader:[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 80, 111), ('c4_demo', 0.5, 80, 78)]; total=160",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 80, 111), ('c4_demo', 0.5, 80, 78)]; total=160",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Returning uniform weights for sampling: [0.5 0.5]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Returning uniform weights for sampling: [0.5 0.5]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.train.data.loader:[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 80, 111), ('c4_demo', 0.5, 80, 78)]; total=160",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 80, 111), ('c4_demo', 0.5, 80, 78)]; total=160",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Updated dataloader at step 5, new mixture proportions generated.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Mixture proportions: [0.5 0.5] | sources=['wiki_demo', 'c4_demo']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Updated dataloader at step 5, new mixture proportions generated.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Mixture proportions: [0.5 0.5] | sources=['wiki_demo', 'c4_demo']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "{'loss': '5.648', 'grad_norm': '1.184', 'learning_rate': '3.114e-05', 'epoch': '2'}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "\r 30%|███       | 6/20 [00:06<00:22,  1.61s/it]\r 35%|███▌      | 7/20 [00:06<00:14,  1.15s/it]\r 40%|████      | 8/20 [00:06<00:10,  1.19it/s]\r 45%|████▌     | 9/20 [00:06<00:06,  1.57it/s]\r 50%|█████     | 10/20 [00:06<00:04,  2.01it/s]\r                                               \r\r 50%|█████     | 10/20 [00:06<00:04,  2.01it/s]\r 55%|█████▌    | 11/20 [00:07<00:03,  2.48it/s]\r 60%|██████    | 12/20 [00:07<00:02,  2.95it/s]\r 65%|██████▌   | 13/20 [00:07<00:02,  3.42it/s]\r 70%|███████   | 14/20 [00:07<00:01,  3.63it/s]\r 75%|███████▌  | 15/20 [00:08<00:01,  3.75it/s]INFO:dataflex.utils.logging:[Dataflex] Model training paused, starting the 2th dynamic data mixture...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Model training paused, starting the 2th dynamic data mixture...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Model training paused, starting the 2th dynamic data mixture...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Model training paused, starting the 2th dynamic data mixture...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Model training paused, starting the 2th dynamic data mixture...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Model training paused, starting the 2th dynamic data mixture...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Model training paused, starting the 2th dynamic data mixture...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Model training paused, starting the 2th dynamic data mixture...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Step 15 - α_t: [0.50816485 0.49183515], λ_t: [2.26359101 2.29215487]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Step 15 - α_t: [0.50816485 0.49183515], λ_t: [2.26359101 2.29215487]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Step 15 - α_t: [0.50816485 0.49183515], λ_t: [2.26359101 2.29215487]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Step 15 - α_t: [0.50816485 0.49183515], λ_t: [2.26359101 2.29215487]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Step 15 - α_t: [0.50816485 0.49183515], λ_t: [2.26359101 2.29215487]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Returning uniform weights for sampling: [0.5 0.5]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Step 15 - α_t: [0.50816485 0.49183515], λ_t: [2.26359101 2.29215487]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Returning uniform weights for sampling: [0.5 0.5]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Returning uniform weights for sampling: [0.5 0.5]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Step 15 - α_t: [0.50816485 0.49183515], λ_t: [2.26359101 2.29215487]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Returning uniform weights for sampling: [0.5 0.5]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Step 15 - α_t: [0.50816485 0.49183515], λ_t: [2.26359101 2.29215487]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Returning uniform weights for sampling: [0.5 0.5]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Returning uniform weights for sampling: [0.5 0.5]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 80, 111), ('c4_demo', 0.5, 80, 78)]; total=160",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 80, 111), ('c4_demo', 0.5, 80, 78)]; total=160",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 80, 111), ('c4_demo', 0.5, 80, 78)]; total=160",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.train.data.loader:[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 80, 111), ('c4_demo', 0.5, 80, 78)]; total=160",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.train.data.loader:[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 80, 111), ('c4_demo', 0.5, 80, 78)]; total=160",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.train.data.loader:[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 80, 111), ('c4_demo', 0.5, 80, 78)]; total=160",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Returning uniform weights for sampling: [0.5 0.5]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Returning uniform weights for sampling: [0.5 0.5]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.train.data.loader:[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 80, 111), ('c4_demo', 0.5, 80, 78)]; total=160",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Updated dataloader at step 15, new mixture proportions generated.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Mixture] plan (name, prob, take, cap): [('wiki_demo', 0.5, 80, 111), ('c4_demo', 0.5, 80, 78)]; total=160",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Updated dataloader at step 15, new mixture proportions generated.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Mixture proportions: [0.5 0.5] | sources=['wiki_demo', 'c4_demo']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Mixture proportions: [0.5 0.5] | sources=['wiki_demo', 'c4_demo']",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "{'loss': '5.233', 'grad_norm': '1.041', 'learning_rate': '3.41e-07', 'epoch': '4'}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "\r 80%|████████  | 16/20 [00:08<00:01,  3.03it/s]\r 85%|████████▌ | 17/20 [00:08<00:00,  3.41it/s]\r 90%|█████████ | 18/20 [00:08<00:00,  3.78it/s]\r 95%|█████████▌| 19/20 [00:23<00:04,  4.60s/it]\r100%|██████████| 20/20 [00:23<00:00,  3.28s/it]\r                                               \r\r100%|██████████| 20/20 [00:23<00:00,  3.28s/it][INFO|trainer.py:1823] 2026-11-01 10:47:13,298 >> ",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Training completed. Do not forget to share your model on huggingface.co/models =)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "{'train_runtime': '23.84', 'train_samples_per_second': '13.43', 'train_steps_per_second': '0.839', 'train_loss': '5.441', 'epoch': '4'}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "\r                                               \r\r100%|██████████| 20/20 [00:23<00:00,  3.28s/it]\r100%|██████████| 20/20 [00:23<00:00,  1.19s/it]",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] Saving DoReMi average weights for Step 2...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] Saving DoReMi average weights for Step 2...",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[DoremiMixer] Saved average weights for Step 3",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[DoremiMixer] Saved average weights for Step 3",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] DoReMi Step 2 complete. Use the saved average weights for Step 2.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "INFO:dataflex.utils.logging:[Dataflex] DoReMi Step 2 complete. Use the saved average weights for Step 2.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[Dataflex] DATAFLEX_SKIP_MODEL_SAVE is enabled; skipping model serialization.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "***** train metrics *****",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  epoch                    =        4.0",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  total_flos               =  1310662GF",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  train_loss               =     5.4407",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  train_runtime            = 0:00:23.83",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  train_samples_per_second =     13.425",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  train_steps_per_second   =      0.839",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "WARNING:dataflex.utils.logging:[Dataflex] DATAFLEX_SKIP_MODEL_SAVE is enabled; skipping model serialization.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[INFO|modelcard.py:263] 2026-11-01 10:47:13,443 >> Dropping the following result as it does not have all the necessary fields:",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "{'task': {'name': 'Causal Language Modeling', 'type': 'text-generation'}}",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/dill-0.3.9-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/lightning_utilities-0.14.0-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/looseversion-1.3.0-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/nvfuser-0.2.26a0+c5e1555-py3.12-linux-x86_64.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/opt_einsum-3.4.0-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "DEPRECATION: Loading egg at /usr/local/lib/python3.12/dist-packages/lightning_thunder-0.2.2.dev0-py3.12.egg is deprecated. pip 25.1 will enforce this behaviour change. A possible replacement is to use pip for package installation. Discussion can be found at https://github.com/pypa/pip/issues/12330",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Looking in indexes: http://mirrors.cloud.aliyuncs.com/pypi/simple/",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting oss2==2.19.1",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/df/b5/f2cb1950dda46ac2284d6c950489fdacd0e743c2d79a347924d3cc44b86f/oss2-2.19.1.tar.gz (298 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Preparing metadata (setup.py): started",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Preparing metadata (setup.py): finished with status 'done'",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting alibabacloud-credentials==1.0.12",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/89/40/8efa0f2efb400876f9355bde104fe98b621648182d4f076150f26c64e770/alibabacloud_credentials-1.0.12-py3-none-any.whl (52 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: requests!=2.9.0 in /usr/local/lib/python3.12/dist-packages (from oss2==2.19.1) (2.32.3)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting crcmod>=1.7 (from oss2==2.19.1)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/6b/b0/e595ce2a2527e169c3bcd6c33d2473c1918e0b7f6826a043ca1245dd4e5b/crcmod-1.7.tar.gz (89 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Preparing metadata (setup.py): started",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Preparing metadata (setup.py): finished with status 'done'",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting pycryptodome>=3.4.7 (from oss2==2.19.1)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/18/88/33df6b1176b63aed427745696d88ed38f7877104cf0f6004ee9ad600f897/pycryptodome-4.2.0-cp39-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.0 MB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 563.1 MB/s eta 0:00:00",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting aliyun-python-sdk-kms>=2.4.1 (from oss2==2.19.1)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/11/5c/0132193d7da2c735669a1ed103b142fd63c9455984d48c5a88a1a516efaa/aliyun_python_sdk_kms-2.16.5-py2.py3-none-any.whl (99 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting aliyun-python-sdk-core>=2.13.12 (from oss2==2.19.1)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/ea/38/eb3be49159d6442e68189f21a2205a199b51ca46cf42a3f874e695ff0ba9/aliyun_python_sdk_core-2.16.1-py3-none-any.whl (521 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: six in /usr/local/lib/python3.12/dist-packages (from oss2==2.19.1) (1.16.0)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting APScheduler<4.0.0,>=3.10.0 (from alibabacloud-credentials==1.0.12)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/42/c9/8638db32514dbb9157b3d82680c6faea89283523edf9ed2415ea3884f2ae/apscheduler-3.11.3-py3-none-any.whl (66 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting aiofiles<25.0.0,>=22.1.0 (from alibabacloud-credentials==1.0.12)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/a5/45/30bb92d442636f570cb5651bc661f52b610e2eec3f891a5dc3a4c3667db0/aiofiles-24.1.0-py3-none-any.whl (15 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting alibabacloud-tea>=0.4.0 (from alibabacloud-credentials==1.0.12)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/9a/7d/b22cb9a0d4f396ee0f3f9d7f26b76b9ed93d4101add7867a2c87ed2534f5/alibabacloud-tea-0.4.3.tar.gz (8.8 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Preparing metadata (setup.py): started",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Preparing metadata (setup.py): finished with status 'done'",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting alibabacloud-credentials-api<2.0.0,>=1.0.0 (from alibabacloud-credentials==1.0.12)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/0b/49/ff401af96d77d40ab918096d831bd3360f3eec60f10e65125e5789c4e617/alibabacloud_credentials_api-1.0.1-py3-none-any.whl (2.2 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: aiohttp<4.0.0,>=3.7.0 in /usr/local/lib/python3.12/dist-packages (from alibabacloud-tea>=0.4.0->alibabacloud-credentials==1.0.12) (3.11.13)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: cryptography>=3.0.0 in /usr/lib/python3/dist-packages (from aliyun-python-sdk-core>=2.13.12->oss2==2.19.1) (41.0.7)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting jmespath<2.0.0,>=0.9.3 (from aliyun-python-sdk-core>=2.13.12->oss2==2.19.1)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/14/2f/967ba146e6d58cf6a652da73885f52fc68001525b4197effc174321d70b4/jmespath-1.1.0-py3-none-any.whl (20 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Collecting tzlocal>=3.0 (from APScheduler<4.0.0,>=3.10.0->alibabacloud-credentials==1.0.12)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Downloading http://mirrors.cloud.aliyuncs.com/pypi/packages/7b/c1/9be4e1a8a30db8729a86628073910e56f85aaf8a659e053f376a2e6ea5a8/tzlocal-5.4.5-py3-none-any.whl (18 kB)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: charset-normalizer<4,>=2 in /usr/local/lib/python3.12/dist-packages (from requests!=2.9.0->oss2==2.19.1) (3.4.1)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: idna<4,>=2.5 in /usr/local/lib/python3.12/dist-packages (from requests!=2.9.0->oss2==2.19.1) (3.10)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/local/lib/python3.12/dist-packages (from requests!=2.9.0->oss2==2.19.1) (2.0.7)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: certifi>=2017.4.17 in /usr/local/lib/python3.12/dist-packages (from requests!=2.9.0->oss2==2.19.1) (2025.1.31)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: aiohappyeyeballs>=2.3.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp<4.0.0,>=3.7.0->alibabacloud-tea>=0.4.0->alibabacloud-credentials==1.0.12) (2.5.0)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: aiosignal>=1.1.2 in /usr/local/lib/python3.12/dist-packages (from aiohttp<4.0.0,>=3.7.0->alibabacloud-tea>=0.4.0->alibabacloud-credentials==1.0.12) (1.3.2)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: attrs>=17.3.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp<4.0.0,>=3.7.0->alibabacloud-tea>=0.4.0->alibabacloud-credentials==1.0.12) (25.1.0)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: frozenlist>=1.1.1 in /usr/local/lib/python3.12/dist-packages (from aiohttp<4.0.0,>=3.7.0->alibabacloud-tea>=0.4.0->alibabacloud-credentials==1.0.12) (1.5.0)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: multidict<7.0,>=4.5 in /usr/local/lib/python3.12/dist-packages (from aiohttp<4.0.0,>=3.7.0->alibabacloud-tea>=0.4.0->alibabacloud-credentials==1.0.12) (6.1.0)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: propcache>=0.2.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp<4.0.0,>=3.7.0->alibabacloud-tea>=0.4.0->alibabacloud-credentials==1.0.12) (0.3.0)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Requirement already satisfied: yarl<2.0,>=1.17.0 in /usr/local/lib/python3.12/dist-packages (from aiohttp<4.0.0,>=3.7.0->alibabacloud-tea>=0.4.0->alibabacloud-credentials==1.0.12) (1.18.3)",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Building wheels for collected packages: oss2, alibabacloud-tea, crcmod",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Building wheel for oss2 (setup.py): started",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Building wheel for oss2 (setup.py): finished with status 'done'",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Created wheel for oss2: filename=oss2-2.19.1-py3-none-any.whl size=124001 sha256=9071b1d4e908f163bace6ce2902ded37ef75998ea2cba546bac1c144fb006582",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Stored in directory: /tmp/pip-ephem-wheel-cache-fpl9t7ur/wheels/8f/c8/e4/48cf1b8977df0f6bbcf5b36dbd4fa4ba8f1040eaab8e399f08",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Building wheel for alibabacloud-tea (setup.py): started",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Building wheel for alibabacloud-tea (setup.py): finished with status 'done'",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Created wheel for alibabacloud-tea: filename=alibabacloud_tea-0.4.3-py3-none-any.whl size=8444 sha256=c7f30d88e26692d6f1d5ff2832c321b115e513f36f9ef0911bb8fcb31b7ff292",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Stored in directory: /tmp/pip-ephem-wheel-cache-fpl9t7ur/wheels/43/d4/98/6ce76f041b863264cb0f151476513404ae26ff18e0a7d6d6d5",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Building wheel for crcmod (setup.py): started",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Building wheel for crcmod (setup.py): finished with status 'done'",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Created wheel for crcmod: filename=crcmod-1.7-cp312-cp312-linux_x86_64.whl size=31796 sha256=416f45c1becb3b89c4f03a5747833f66ce0be64662d61a5fc06831847db61c4f",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "  Stored in directory: /tmp/pip-ephem-wheel-cache-fpl9t7ur/wheels/fa/d0/8e/c503f35995a4ea08c85af7ffd361c9f4f4572520474799c1a2",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Successfully built oss2 alibabacloud-tea crcmod",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Installing collected packages: crcmod, tzlocal, pycryptodome, jmespath, alibabacloud-credentials-api, aiofiles, APScheduler, aliyun-python-sdk-core, aliyun-python-sdk-kms, alibabacloud-tea, oss2, alibabacloud-credentials",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "Successfully installed APScheduler-3.11.3 aiofiles-24.1.0 alibabacloud-credentials-1.0.12 alibabacloud-credentials-api-1.0.1 alibabacloud-tea-0.4.3 aliyun-python-sdk-core-2.16.1 aliyun-python-sdk-kms-2.16.5 crcmod-1.7 jmespath-1.1.0 oss2-2.19.1 pycryptodome-4.2.0 tzlocal-5.4.5",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  },
+  {
+    "log": "[profile-upload] uploaded 30 files to oss://ai-oss-h200-1020/users/liangluocheng/dataflex-profiles-v17/dlc1m1my2z1x2ctj/profile.tgz",
+    "pod": "dlc1m1my2z1x2ctj-master-0"
+  }
+]

@@ -1,0 +1,690 @@
+[
+  {
+    "event": "2026-11-02 11:49:38 HandleServiceUpdateSucceed",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:49:38 HandleServiceUpdateSucceed",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:49:38 HandleServiceUpdateSucceed",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:49:38 Successfully assigned t5974191806864907/dlc1kubrpnx8jzvu-master-0 to e01-cn-bd84pdd8f01",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:49:38 Start connecting to the ANSM network. Start to probe proxy, dockerauth-vpc.us-southeast-1.aliyuncs.com<ID=,Name=pai-vpc-3uffpfiuntcrxdhicodvc,Engine=NETWORK_SERVICE,Interface=>",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:49:38 Start connecting to the ANSM network. Start to probe proxy, dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com<ID=,Name=pai-vpc-3uffpfiuntcrxdhicodvc,Engine=NETWORK_SERVICE,Interface=>",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:49:38 dockerauth-vpc.us-southeast-1.aliyuncs.com<ID=,Name=pai-vpc-3uffpfiuntcrxdhicodvc,Engine=NETWORK_SERVICE,Interface=> health check passed",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:49:38 pod sub status changed from Scheduling to NetworkInitializing",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:49:38 dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com<ID=,Name=pai-vpc-3uffpfiuntcrxdhicodvc,Engine=NETWORK_SERVICE,Interface=> health check passed",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:49:38 create enis hdeni-3fcdyk2q",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:49:45 Successfully configured netpila network",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:49:59 attached eni hdeni-3fcdyk2q",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:01 Alloc IP 10.11.3.105/22",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:02 attached eni hdeni-3fcdyk2q",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:02 Operation cannot be fulfilled on podenis.network.alibabacloud.com \"dlc1kubrpnx8jzvu-master-0\": the object has been modified; please apply your changes to the latest version and try again",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:02 Operation cannot be fulfilled on podenis.network.alibabacloud.com \"dlc1kubrpnx8jzvu-master-0\": the object has been modified; please apply your changes to the latest version and try again",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:02 CniCreateENIError: Operation cannot be fulfilled on podenis.network.alibabacloud.com \"dlc1kubrpnx8jzvu-master-0\": the object has been modified; please apply your changes to the latest version and try again, elapsedTime: 3.093167696s",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:11 Successfully create pod sandbox, elapsedTime 32.132506924s",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:11 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai-common/alpine:3.10\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:11 Created container pod-init-indicator",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:14 Started container pod-init-indicator",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:16 Pulling image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761\"",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:16 HandleServiceUpdateSucceed",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:16 pod sub status changed from NetworkInitializing to ImagePulling",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:16 Successfully pulled image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761\" in 159ms (159ms including waiting)",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:16 Created container warmup",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:19 Started container warmup",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:21 pod sub status changed from ImagePulling to WaitingForRun",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:28 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/rdma_exporter:nusa-lite-1.0.3-4-20250623191954\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:28 Created container nusa-rdma-exporter",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:29 Started container nusa-rdma-exporter",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:29 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/egpu-exporter:3.5.0-ubuntu22.04-all_accelerated\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:29 Created container gpu-exporter",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:30 Started container gpu-exporter",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:32 Waiting for previous container to be running or completed or started",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:34 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai-common/credential-server:release-20260721143543-6c88aff4\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:34 Created container credential-sidecar",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:34 Started container credential-sidecar",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:34 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai-common/ossfs2:2.0.6\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:34 (combined from similar events): Created container fluid-fuse-0",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:35 (combined from similar events): Started container fluid-fuse-0",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:36 Pulling image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761\"",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:36 Successfully pulled image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761\" in 147ms (147ms including waiting)",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:36 (combined from similar events): Created container pytorch",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:38 (combined from similar events): Started container pytorch",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:40 pod sub status changed from WaitingForRun to Running",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:50:40 HandleServiceUpdateSucceed",
+    "pod": "dlc1kubrpnx8jzvu-master-0"
+  },
+  {
+    "event": "2026-11-02 11:49:38 Successfully assigned t5974191806864907/dlc1kubrpnx8jzvu-worker-0 to e01-cn-bd84pdd8f01",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:49:38 dockerauth-vpc.us-southeast-1.aliyuncs.com<ID=,Name=pai-vpc-3uffpfiuntcrxdhicodvc,Engine=NETWORK_SERVICE,Interface=> health check passed",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:49:38 pod sub status changed from Scheduling to NetworkInitializing",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:49:38 dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com<ID=,Name=pai-vpc-3uffpfiuntcrxdhicodvc,Engine=NETWORK_SERVICE,Interface=> health check passed",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:49:39 create enis hdeni-tv70m7su",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:49:45 Successfully configured netpila network",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:49:57 attached eni hdeni-tv70m7su",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:00 attached eni hdeni-tv70m7su",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:00 Operation cannot be fulfilled on podenis.network.alibabacloud.com \"dlc1kubrpnx8jzvu-worker-0\": the object has been modified; please apply your changes to the latest version and try again",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:00 Operation cannot be fulfilled on podenis.network.alibabacloud.com \"dlc1kubrpnx8jzvu-worker-0\": the object has been modified; please apply your changes to the latest version and try again",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:00 CniCreateENIError: Operation cannot be fulfilled on podenis.network.alibabacloud.com \"dlc1kubrpnx8jzvu-worker-0\": the object has been modified; please apply your changes to the latest version and try again, elapsedTime: 3.072615784s",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:01 Alloc IP 10.11.3.103/22",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:11 Successfully create pod sandbox, elapsedTime 32.379641384s",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:11 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai-common/alpine:3.10\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:11 Created container pod-init-indicator",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:14 Started container pod-init-indicator",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:16 Pulling image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761\"",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:16 pod sub status changed from NetworkInitializing to ImagePulling",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:16 Successfully pulled image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761\" in 153ms (153ms including waiting)",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:16 Created container warmup",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:19 Started container warmup",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:21 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai-common/alpine:3.10\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:21 Created container master-waiter",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:21 pod sub status changed from ImagePulling to WaitingForMaster",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:22 Started container master-waiter",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:42 pod sub status changed from WaitingForMaster to WaitingForRun",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:47 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/rdma_exporter:nusa-lite-1.0.3-4-20250623191954\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:47 Created container nusa-rdma-exporter",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:47 Started container nusa-rdma-exporter",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:47 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/egpu-exporter:3.5.0-ubuntu22.04-all_accelerated\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:47 Created container gpu-exporter",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:48 Started container gpu-exporter",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:50 Waiting for previous container to be running or completed or started",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:52 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai-common/credential-server:release-20260721143543-6c88aff4\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:52 (combined from similar events): Created container credential-sidecar",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:52 (combined from similar events): Started container credential-sidecar",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:52 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai-common/ossfs2:2.0.6\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:52 (combined from similar events): Created container fluid-fuse-0",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:53 (combined from similar events): Started container fluid-fuse-0",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:54 Pulling image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761\"",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:54 Successfully pulled image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761\" in 120ms (120ms including waiting)",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:54 (combined from similar events): Created container pytorch",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:57 (combined from similar events): Started container pytorch",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:50:58 pod sub status changed from WaitingForRun to Running",
+    "pod": "dlc1kubrpnx8jzvu-worker-0"
+  },
+  {
+    "event": "2026-11-02 11:49:38 Successfully assigned t5974191806864907/dlc1kubrpnx8jzvu-worker-1 to e01-cn-qiz4pdd8t01",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:49:38 pod sub status changed from Scheduling to NetworkInitializing",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:49:38 dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com<ID=,Name=pai-vpc-3uffpfiuntcrxdhicodvc,Engine=NETWORK_SERVICE,Interface=> health check passed",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:49:39 create enis hdeni-tibgeovk",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:49:45 Successfully configured netpila network",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:49:57 attached eni hdeni-tibgeovk",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:00 Alloc IP 10.11.3.106/22",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:10 Successfully create pod sandbox, elapsedTime 31.671139004s",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:10 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai-common/alpine:3.10\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:10 Created container pod-init-indicator",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:13 Started container pod-init-indicator",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:14 Pulling image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761\"",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:14 pod sub status changed from NetworkInitializing to ImagePulling",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:15 Successfully pulled image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761\" in 194ms (194ms including waiting)",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:15 Created container warmup",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:16 Started container warmup",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:17 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai-common/alpine:3.10\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:17 Created container master-waiter",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:17 pod sub status changed from ImagePulling to WaitingForMaster",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:19 Started container master-waiter",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:42 pod sub status changed from WaitingForMaster to WaitingForRun",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:47 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/rdma_exporter:nusa-lite-1.0.3-4-20250623191954\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:47 Created container nusa-rdma-exporter",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:48 Started container nusa-rdma-exporter",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:48 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/egpu-exporter:3.5.0-ubuntu22.04-all_accelerated\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:48 Created container gpu-exporter",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:48 Started container gpu-exporter",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:50 Waiting for previous container to be running or completed or started",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:52 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai-common/credential-server:release-20260721143543-6c88aff4\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:52 (combined from similar events): Created container credential-sidecar",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:52 (combined from similar events): Started container credential-sidecar",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:52 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai-common/ossfs2:2.0.6\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:52 (combined from similar events): Created container fluid-fuse-0",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:53 (combined from similar events): Started container fluid-fuse-0",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:54 Pulling image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761\"",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:54 Successfully pulled image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761\" in 126ms (126ms including waiting)",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:54 (combined from similar events): Created container pytorch",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:57 (combined from similar events): Started container pytorch",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:50:58 pod sub status changed from WaitingForRun to Running",
+    "pod": "dlc1kubrpnx8jzvu-worker-1"
+  },
+  {
+    "event": "2026-11-02 11:49:38 Successfully assigned t5974191806864907/dlc1kubrpnx8jzvu-worker-2 to e01-cn-qiz4pdd8t01",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:49:38 Start connecting to the ANSM network. Start to probe proxy, dockerauth-vpc.us-southeast-1.aliyuncs.com<ID=,Name=pai-vpc-3uffpfiuntcrxdhicodvc,Engine=NETWORK_SERVICE,Interface=>",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:49:38 Start connecting to the ANSM network. Start to probe proxy, dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com<ID=,Name=pai-vpc-3uffpfiuntcrxdhicodvc,Engine=NETWORK_SERVICE,Interface=>",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:49:38 dockerauth-vpc.us-southeast-1.aliyuncs.com<ID=,Name=pai-vpc-3uffpfiuntcrxdhicodvc,Engine=NETWORK_SERVICE,Interface=> health check passed",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:49:38 pod sub status changed from Scheduling to NetworkInitializing",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:49:38 dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com<ID=,Name=pai-vpc-3uffpfiuntcrxdhicodvc,Engine=NETWORK_SERVICE,Interface=> health check passed",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:49:38 create enis hdeni-kkslwmlj",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:49:45 Successfully configured netpila network",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:49:58 attached eni hdeni-kkslwmlj",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:00 Alloc IP 10.11.3.104/22",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:10 Successfully create pod sandbox, elapsedTime 31.834016435s",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:10 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai-common/alpine:3.10\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:10 Created container pod-init-indicator",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:13 Started container pod-init-indicator",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:14 Pulling image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761\"",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:14 pod sub status changed from NetworkInitializing to ImagePulling",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:15 Successfully pulled image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761\" in 199ms (199ms including waiting)",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:15 Created container warmup",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:16 Started container warmup",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:17 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai-common/alpine:3.10\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:17 Created container master-waiter",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:17 pod sub status changed from ImagePulling to WaitingForMaster",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:19 Started container master-waiter",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:42 pod sub status changed from WaitingForMaster to WaitingForRun",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:47 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/rdma_exporter:nusa-lite-1.0.3-4-20250623191954\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:47 Created container nusa-rdma-exporter",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:48 Started container nusa-rdma-exporter",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:48 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/egpu-exporter:3.5.0-ubuntu22.04-all_accelerated\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:48 Created container gpu-exporter",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:48 Started container gpu-exporter",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:50 Waiting for previous container to be running or completed or started",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:52 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai-common/credential-server:release-20260721143543-6c88aff4\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:52 (combined from similar events): Created container credential-sidecar",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:52 (combined from similar events): Started container credential-sidecar",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:52 Container image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai-common/ossfs2:2.0.6\" already present on machine",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:52 (combined from similar events): Created container fluid-fuse-0",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:53 (combined from similar events): Started container fluid-fuse-0",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:54 Pulling image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761\"",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:54 Successfully pulled image \"dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761\" in 143ms (143ms including waiting)",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:54 (combined from similar events): Created container pytorch",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:57 (combined from similar events): Started container pytorch",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  },
+  {
+    "event": "2026-11-02 11:50:59 pod sub status changed from WaitingForRun to Running",
+    "pod": "dlc1kubrpnx8jzvu-worker-2"
+  }
+]

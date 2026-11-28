@@ -22,6 +22,7 @@ per domain (`compute_loss`), and ODM attributes a bandit reward per batch
 """
 
 import functools
+import os
 from typing import Any, List, Optional
 
 import torch
@@ -35,7 +36,7 @@ from typing_extensions import override
 # Registers the built-in mixers into REGISTRY as a side effect.
 import dataflex.train.mixer  # noqa: F401
 from dataflex.core.registry import REGISTRY
-from dataflex.train.hooks import WHOLE_DATASET, DataflexTrainerMixin, group_by_length_requested
+from dataflex.train.hooks import WHOLE_DATASET, DataflexTrainerMixin, group_by_length_requested, performance_scope
 from dataflex.utils.load_component import load_component
 from dataflex.utils.logging import logger
 
@@ -49,6 +50,7 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
         self.mixture_manager = kwargs.pop("mixture_manager", None)
         self.mixer = None
         self._last_batch = None
+        self._last_doremi_loss_update = None
 
         # The pt stage passes `model_args`, the sft stage passes `gen_kwargs`.
         if gen_kwargs is None and model_args is not None:
@@ -105,6 +107,43 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
         steps_per_epoch = max(1, source_size // self._total_train_batch_size)
         return int(steps_per_epoch * self.args.num_train_epochs)
 
+    def _independent_doremi_plan_steps(self) -> Optional[int]:
+        """Optional finite-plan lifetime, independent of loss-weight updates.
+
+        Algorithm 1 samples uniformly throughout Stage 2. Its per-step alpha
+        update therefore does not require replacing the input sampling plan.
+        Keep the legacy schedule unless this explicit override is supplied.
+        """
+        value = os.getenv("DATAFLEX_DOREMI_PLAN_STEPS")
+        if value is None:
+            return None
+        if (
+            self.finetuning_args.static_mix
+            or getattr(self.mixer, "scoring_timing", None) != "same_step"
+            or not hasattr(self.mixer, "get_current_doremi_weights")
+        ):
+            raise ValueError("DATAFLEX_DOREMI_PLAN_STEPS requires same-step DoReMi")
+        if self.mixture_manager.sample_rule not in {"mixture", "uniform"}:
+            raise ValueError("independent DoReMi plans require uniform domain sampling")
+        if value == "full":
+            budget = self.dataflex_step_budget()
+            if budget is None or budget <= 0:
+                raise ValueError("a full DoReMi plan requires a positive training budget")
+            return budget
+        try:
+            steps = int(value)
+        except ValueError as error:
+            raise ValueError("DATAFLEX_DOREMI_PLAN_STEPS must be positive or 'full'") from error
+        if steps <= 0:
+            raise ValueError("DATAFLEX_DOREMI_PLAN_STEPS must be positive or 'full'")
+        return steps
+
+    def _draw_mixture_plan(self, steps: int) -> None:
+        self.train_dataset = self.mixture_manager.rebuild(
+            num_samples=self._total_train_batch_size * steps
+        )
+        self._dataflex_plan_build_count = getattr(self, "_dataflex_plan_build_count", 0) + 1
+
     def _ensure_initial_snapshot(self) -> None:
         """Draw the opening snapshot if it has not been drawn yet.
 
@@ -118,15 +157,19 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
 
         self.print_mixture_info()
         fa = self.finetuning_args
-        if fa.static_mix:
+        independent_steps = self._independent_doremi_plan_steps()
+        if independent_steps is not None:
+            k = len(self.mixture_manager.names)
+            self.mixture_manager.set_proportions([1.0 / k] * k)
+            steps = independent_steps
+            logger.info(f"[Dataflex] Independent uniform DoReMi plan: {steps} optimizer steps.")
+        elif fa.static_mix:
             logger.info("[Dataflex] Initial static mix data with initial mixture proportions.")
             steps = fa.train_step if fa.train_step > 0 else self._steps_for_one_pass()
         else:
             logger.info("[Dataflex] Initial warmup data with initial mixture proportions.")
             steps = fa.warmup_step
-        self.train_dataset = self.mixture_manager.rebuild(
-            num_samples=self._total_train_batch_size * steps
-        )
+        self._draw_mixture_plan(steps)
 
     @override
     def dataflex_step_budget(self) -> Optional[int]:
@@ -145,15 +188,28 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
 
     @override
     def dataflex_next_indices(self, model, step_id: int) -> Optional[Any]:
+        if getattr(self, "_doremi_prefetched_boundary", None) == step_id:
+            self._doremi_prefetched_boundary = None
+            return None
+        # The plan and CPU requests were prepared after the previous forward.
+        # Consume them at the original boundary without a second policy update
+        # or a reset that would throw away the prefetched batches.
+        if getattr(self, "_odm_prefetched_boundary", None) == step_id:
+            self._odm_prefetched_boundary = None
+            return None
         fa = self.finetuning_args
         if fa.static_mix or self.mixer is None or step_id == 0:
             return None
         if step_id >= self.state.max_steps:
             return None
 
-        at_boundary = step_id == fa.warmup_step or (
-            step_id > fa.warmup_step and (step_id - fa.warmup_step) % fa.update_step == 0
-        )
+        independent_steps = self._independent_doremi_plan_steps()
+        if independent_steps is not None:
+            at_boundary = step_id % independent_steps == 0
+        else:
+            at_boundary = step_id == fa.warmup_step or (
+                step_id > fa.warmup_step and (step_id - fa.warmup_step) % fa.update_step == 0
+            )
         if not at_boundary:
             return None
 
@@ -163,28 +219,35 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
         if torch.distributed.is_initialized():
             torch.distributed.barrier()
 
-        update_times = (step_id - fa.warmup_step) // fa.update_step + 1
+        update_times = (step_id // independent_steps if independent_steps is not None
+                        else (step_id - fa.warmup_step) // fa.update_step + 1)
         logger.info(f"[Dataflex] Model training paused, starting the {update_times}th dynamic data mixture...")
 
         # DoReMi compares per-token losses on a real batch, so the mixer needs one.
         # A planning boundary has no batch of its own; the last one trained on is
         # the closest thing, and it is what the vendored loop passed too.
-        batch = self._last_batch
-        probs = self.mixer.mix(
-            model=model,
-            step_id=step_id,
-            batch=batch,
-            # A collated batch is a BatchEncoding, i.e. a UserDict -- `isinstance(_, dict)`
-            # is False for it and would silently drop the domain ids.
-            domain_ids=batch.get('domain_id') if hasattr(batch, 'get') else None,
-            data_collator=self.data_collator,
-            dataset=self.train_dataset,
-        )
+        if getattr(self.mixer, "scoring_timing", "boundary") == "same_step":
+            # Loss-space updates now happen on the incoming live batch before
+            # backward.  This opt-in protocol must not also score the preceding
+            # batch after its optimizer update (the legacy boundary protocol).
+            k = len(self.mixture_manager.names)
+            probs = [1.0 / k] * k
+        else:
+            batch = self._last_batch
+            probs = self.mixer.mix(
+                model=model,
+                step_id=step_id,
+                batch=batch,
+                # BatchEncoding is a UserDict, not a built-in dict.
+                domain_ids=batch.get('domain_id') if hasattr(batch, 'get') else None,
+                data_collator=self.data_collator,
+                dataset=self.train_dataset,
+            )
 
         self.mixture_manager.set_proportions(probs)
-        self.train_dataset = self.mixture_manager.rebuild(
-            num_samples=self._total_train_batch_size * fa.update_step
-        )
+        steps = (min(independent_steps, self.state.max_steps - step_id)
+                 if independent_steps is not None else fa.update_step)
+        self._draw_mixture_plan(steps)
         if self.accelerator.is_main_process:
             logger.info(
                 f"[Dataflex] Updated dataloader at step {step_id}, new mixture proportions generated."
@@ -196,15 +259,82 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
     # Loss space
     # ------------------------------------------------------------------
 
-    @override
-    def training_step(self, model, inputs, num_items_in_batch=None):
-        loss = super().training_step(model, inputs, num_items_in_batch=num_items_in_batch)
+    def _odm_forward_prefetch_enabled(self):
+        return os.getenv("DATAFLEX_ODM_FORWARD_PREFETCH", "0") == "1"
 
-        # Remember the batch for the next planning boundary.
-        self._last_batch = inputs
+    def _doremi_forward_prefetch_enabled(self):
+        return os.getenv("DATAFLEX_DOREMI_FORWARD_PREFETCH", "0") == "1"
 
-        # ODM attributes its bandit reward per batch, which needs the loss and the
-        # batch's domain together -- a pairing only `training_step` sees.
+    def _validate_doremi_forward_prefetch(self):
+        if self._independent_doremi_plan_steps() is None:
+            raise ValueError("DoReMi forward prefetch requires an independent same-step uniform plan")
+        if self.args.gradient_accumulation_steps != 1 or self.args.n_gpu > 1:
+            raise ValueError("DoReMi forward prefetch requires accumulation=1 and one GPU per process")
+        if str(self.accelerator.distributed_type).split(".")[-1] not in {"NO", "MULTI_GPU", "MULTI_CPU"}:
+            raise ValueError("DoReMi forward prefetch supports single-process or DDP training")
+        if os.getenv("DATAFLEX_REUSE_MIXTURE_LOADER", "0") != "1" or getattr(self, "_dataflex_reusable_loader", None) is None:
+            raise ValueError("DoReMi forward prefetch requires the reusable mixture loader")
+
+    def _doremi_prepare_after_forward(self, model):
+        if not getattr(self, "_doremi_in_training_step", False):
+            return
+        window = self._independent_doremi_plan_steps()
+        boundary = int(self.state.global_step) + 1
+        if boundary >= self.state.max_steps or boundary % window:
+            return
+        from dataflex.train.data.forward_prefetch import prime_cpu_workers
+        with performance_scope("doremi_forward_cpu_prefetch"):
+            # Alpha was already updated from this forward. Uniform Stage-2
+            # input plans do not depend on alpha; preserve the original draw
+            # and boundary while queuing CPU tasks before backward.
+            changed = self.dataflex_next_indices(model, boundary)
+            if changed is not WHOLE_DATASET:
+                raise RuntimeError("expected a new independent DoReMi plan")
+            self._dataflex_open_stage(None)
+            prime_cpu_workers(self._dataflex_iterator.dataloader)
+            self._doremi_prefetched_boundary = boundary
+            self._doremi_forward_prefetch_count = getattr(self, "_doremi_forward_prefetch_count", 0) + 1
+
+    def _validate_odm_forward_prefetch(self):
+        from dataflex.train.mixer.odm_mixer import ODMMixer
+        if self.finetuning_args.static_mix or not isinstance(self.mixer, ODMMixer):
+            raise ValueError("DATAFLEX_ODM_FORWARD_PREFETCH requires dynamic ODM")
+        if self.args.gradient_accumulation_steps != 1 or self.args.n_gpu > 1:
+            raise ValueError("ODM forward prefetch currently requires accumulation=1 and one GPU per process")
+        if str(self.accelerator.distributed_type).split(".")[-1] not in {"NO", "MULTI_GPU", "MULTI_CPU"}:
+            raise ValueError("ODM forward prefetch currently supports single-process or DDP training")
+        if os.getenv("DATAFLEX_REUSE_MIXTURE_LOADER", "0") != "1":
+            raise ValueError("ODM forward prefetch requires DATAFLEX_REUSE_MIXTURE_LOADER=1")
+        if getattr(self, "_dataflex_reusable_loader", None) is None:
+            raise ValueError("ODM forward prefetch requires the reusable mixture loader (seedable sampler)")
+
+    def _odm_prepare_after_forward(self, model, inputs, loss):
+        if not getattr(self, "_odm_in_training_step", False):
+            return
+        boundary = int(self.state.global_step) + 1
+        fa = self.finetuning_args
+        due = boundary == fa.warmup_step or (
+            boundary > fa.warmup_step and (boundary - fa.warmup_step) % fa.update_step == 0
+        )
+        if not due or boundary >= self.state.max_steps:
+            return
+        self._validate_odm_forward_prefetch()
+        from dataflex.train.data.forward_prefetch import prime_cpu_workers
+        with performance_scope("odm_forward_feedback_prefetch"):
+            # Accumulation=1 and one device per process make compute_loss and
+            # training_step's detached reporting loss identical. Keep the
+            # original first-domain/last-local-batch feedback protocol.
+            self._record_odm_feedback(inputs, loss)
+            self._last_batch = inputs
+            changed = self.dataflex_next_indices(model, boundary)
+            if changed is not WHOLE_DATASET:
+                raise RuntimeError("expected a new ODM window after forward feedback")
+            self._dataflex_open_stage(None)
+            prime_cpu_workers(self._dataflex_iterator.dataloader)
+            self._odm_prefetched_boundary = boundary
+            self._odm_forward_prefetch_count = getattr(self, "_odm_forward_prefetch_count", 0) + 1
+
+    def _record_odm_feedback(self, inputs, loss):
         if (
             not self.finetuning_args.static_mix
             and self.mixer is not None
@@ -215,6 +345,28 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
                 domain_id = int(domain_id.view(-1)[0].item()) if domain_id.numel() else None
             if domain_id is not None:
                 self.mixer.update_batch_info(float(loss.detach().float().cpu()), domain_id)
+
+    @override
+    def training_step(self, model, inputs, num_items_in_batch=None):
+        self._odm_in_training_step = self._odm_forward_prefetch_enabled()
+        self._doremi_in_training_step = self._doremi_forward_prefetch_enabled()
+        try:
+            if self._odm_in_training_step:
+                self._validate_odm_forward_prefetch()
+            if self._doremi_in_training_step:
+                self._validate_doremi_forward_prefetch()
+            loss = super().training_step(model, inputs, num_items_in_batch=num_items_in_batch)
+        finally:
+            self._odm_in_training_step = False
+            self._doremi_in_training_step = False
+
+        # Remember the batch for the next planning boundary.
+        self._last_batch = inputs
+
+        # ODM attributes its bandit reward per batch, which needs the loss and the
+        # batch's domain together -- a pairing only `training_step` sees.
+        if getattr(self, "_odm_prefetched_boundary", None) != int(self.state.global_step) + 1:
+            self._record_odm_feedback(inputs, loss)
 
         return loss
 
@@ -227,9 +379,12 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
             and not self.finetuning_args.static_mix
         )
         if not is_doremi:
-            return super().compute_loss(
+            result = super().compute_loss(
                 model, inputs, return_outputs=return_outputs, num_items_in_batch=num_items_in_batch
             )
+            if self._odm_forward_prefetch_enabled():
+                self._odm_prepare_after_forward(model, inputs, result[0] if return_outputs else result)
+            return result
 
         domain_ids = inputs.get('domain_id')
         if domain_ids is None:
@@ -238,39 +393,66 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
                 model, inputs, return_outputs=return_outputs, num_items_in_batch=num_items_in_batch
             )
 
-        domain_weights = self.mixer.get_current_doremi_weights()
-
-        labels = inputs.pop("labels") if (self.label_smoother is not None and "labels" in inputs) else None
-        outputs = model(**inputs)
-
+        # Keep labels even when no label smoother is configured.  Previously
+        # that common case silently returned the unweighted scalar model loss.
+        # Also keep the input batch intact for scoring at the next boundary.
+        model_inputs = {k: v for k, v in inputs.items() if k != "domain_id"}
+        labels = model_inputs.get("labels")
         if labels is None:
-            loss = outputs["loss"] if isinstance(outputs, dict) and "loss" in outputs else outputs[0]
-            return (loss, outputs) if return_outputs else loss
+            return super().compute_loss(
+                model, model_inputs, return_outputs=return_outputs, num_items_in_batch=num_items_in_batch
+            )
+
+        # The unreduced CE below is the only loss calculation needed.  Asking
+        # the model for a scalar CE as well materializes another large loss op.
+        with performance_scope("proxy_train_forward"):
+            outputs = model(**{k: v for k, v in model_inputs.items() if k != "labels"})
 
         logits = getattr(outputs, "logits", None)
         if logits is None:
             # Nothing to reduce per sample; report the model's own loss unweighted.
-            loss = outputs["loss"] if isinstance(outputs, dict) else outputs[0]
-            logger.warning("[DoremiMixer] Model returned scalar loss, cannot apply per-sample reweighting")
-            return (loss, outputs) if return_outputs else loss
+            raise ValueError("DoReMi requires model logits to form per-domain token losses")
+
+        per_token_loss, valid_mask = self.mixer.per_token_loss_from_logits(logits, labels)
+
+        step_id = int(self.state.global_step)
+        fa = self.finetuning_args
+        due = step_id >= fa.warmup_step and (step_id - fa.warmup_step) % fa.update_step == 0
+        if (
+            getattr(self.mixer, "scoring_timing", "boundary") == "same_step"
+            and model.training and torch.is_grad_enabled() and due
+            and self._last_doremi_loss_update != step_id
+        ):
+            # Both A/B paths score the SAME parameter snapshot and batch, before
+            # applying the updated alpha to this backward pass.  Only the reuse
+            # path skips an extra proxy forward; it never reuses a pre-update
+            # cache for post-update boundary scoring.
+            reuse = self.mixer.reuse_proxy_loss and self.mixer.can_reuse_proxy_loss(model)
+            self.mixer.mix(
+                model=model, step_id=step_id, batch=model_inputs, domain_ids=domain_ids,
+                proxy_token_losses=per_token_loss.detach() if reuse else None,
+                valid_mask=valid_mask.detach() if reuse else None,
+            )
+            self._last_doremi_loss_update = step_id
 
         if self.label_smoother is not None:
-            per_sample_loss = self.label_smoother(outputs, labels, shift_labels=True)
-        else:
+            # HF LabelSmoother returns a scalar, so calling it directly loses
+            # the domain dimension.  Use its epsilon with unreduced causal CE.
+            epsilon = float(getattr(self.label_smoother, "epsilon", 0.0))
             shift_logits = logits[..., :-1, :].contiguous()
-            shift_labels = labels[..., 1:].contiguous()
-            loss_fct = torch.nn.CrossEntropyLoss(reduction='none', ignore_index=-100)
-            per_token_loss = loss_fct(
-                shift_logits.view(-1, shift_logits.size(-1)), shift_labels.view(-1)
+            shift_labels = labels[..., 1:].contiguous().long()
+            per_token_loss = torch.nn.functional.cross_entropy(
+                shift_logits.view(-1, shift_logits.size(-1)).float(), shift_labels.view(-1),
+                reduction="none", ignore_index=-100, label_smoothing=epsilon,
             ).view(shift_labels.size())
-            valid_mask = (shift_labels != -100)
-            per_sample_loss = (
-                (per_token_loss * valid_mask.float()).sum(dim=1) / valid_mask.sum(dim=1).clamp(min=1)
-            )
+
+        per_sample_loss = per_token_loss.sum(dim=1) / valid_mask.sum(dim=1).clamp(min=1)
+        domain_weights = self.mixer.get_current_doremi_weights()
 
         domain_weights_tensor = torch.tensor(
             domain_weights, dtype=per_sample_loss.dtype, device=per_sample_loss.device
         )
+        domain_ids = domain_ids.to(device=per_sample_loss.device, dtype=torch.long).reshape(-1)
         sample_weights = domain_weights_tensor[domain_ids]
         weighted_loss = (per_sample_loss * sample_weights).mean()
 
@@ -281,6 +463,8 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
                 f"weighted loss: {weighted_loss.item():.4f}"
             )
 
+        if self._doremi_forward_prefetch_enabled():
+            self._doremi_prepare_after_forward(model)
         return (weighted_loss, outputs) if return_outputs else weighted_loss
 
     # ------------------------------------------------------------------
@@ -335,6 +519,15 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
     def get_train_dataloader(self, indices: Optional[List[int]] = None) -> DataLoader:
         """Training DataLoader over the current mixture snapshot."""
         self._ensure_initial_snapshot()
+        if (
+            os.getenv("DATAFLEX_REUSE_MIXTURE_LOADER", "0") == "1"
+            and indices is None
+            and not group_by_length_requested(self.args)
+        ):
+            from dataflex.train.data.reusable_mixture import reusable_mixture_dataloader
+            reusable = reusable_mixture_dataloader(self)
+            if reusable is not None:
+                return reusable
         if self.train_dataset is None:
             raise ValueError("Trainer: training requires a train_dataset.")
 

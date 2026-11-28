@@ -1,0 +1,310 @@
+{
+  "job_id": "dlcn13x8rzr75yzo",
+  "source_roots": [
+    "/mnt/workspace/dataflex-odm-forward-1x4-v22"
+  ],
+  "files": [
+    {
+      "path": "root-0/checkpoints/odm/w1/r1-early/all_results.json",
+      "bytes": 203,
+      "sha256": "1800e27b5d49c14cf2d9569049b4850e4264a6256ae89c69bfb784cf9f4b9f28"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r1-early/odm_weights.jsonl",
+      "bytes": 42065,
+      "sha256": "cf88db3139829b2fb204b8d49a5195f1d759e2e4212e646759b50f954c8c8198"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r1-early/steady_state_timing.json",
+      "bytes": 723,
+      "sha256": "bb4e1296cb0d75a0de1e027544c548165072d44bf9a756c5264fbf9cb76e1bff"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r1-early/train_results.json",
+      "bytes": 203,
+      "sha256": "1800e27b5d49c14cf2d9569049b4850e4264a6256ae89c69bfb784cf9f4b9f28"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r1-early/trainer_state.json",
+      "bytes": 2703,
+      "sha256": "bbbb64b73a8b53ad1114cdd7f1a87b04bbdc89006ae6d62a0585ee8b7dbd345f"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r1-late/all_results.json",
+      "bytes": 203,
+      "sha256": "70af4dc503417cc1ff51cc91b34e4c4150e14680ab30fabe3b2b3714d0a4ad56"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r1-late/odm_weights.jsonl",
+      "bytes": 41986,
+      "sha256": "8b75e5e7eeadabf03b12f3508455c5e0dfa31d1feac047004c64d3f0bef76ef9"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r1-late/steady_state_timing.json",
+      "bytes": 723,
+      "sha256": "fe7d7aa6c2eeaaca09525a4f2b51018e7f048b1d083429a856d31d8a5eeb6356"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r1-late/train_results.json",
+      "bytes": 203,
+      "sha256": "70af4dc503417cc1ff51cc91b34e4c4150e14680ab30fabe3b2b3714d0a4ad56"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r1-late/trainer_state.json",
+      "bytes": 2702,
+      "sha256": "d1e778665f72497c9ab8a2b3bd9fc68950fd56d17537109d82d3a001aa4b6861"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r2-early/all_results.json",
+      "bytes": 198,
+      "sha256": "47e8d132aab01a8a0a1680edfb0c0ff32e3dbdfad940d45ba1a82912c3f8c56a"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r2-early/odm_weights.jsonl",
+      "bytes": 42052,
+      "sha256": "ec8f46226971b4b8cd4f73b37a4564584c1313e1a0debac1b88ecc388955d6d5"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r2-early/steady_state_timing.json",
+      "bytes": 722,
+      "sha256": "b5e0348f3adcb6dd0130a9b670ffb7447108f32582ef23d59cd2c149fce76102"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r2-early/train_results.json",
+      "bytes": 198,
+      "sha256": "47e8d132aab01a8a0a1680edfb0c0ff32e3dbdfad940d45ba1a82912c3f8c56a"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r2-early/trainer_state.json",
+      "bytes": 2706,
+      "sha256": "dec63ed9b68990c376e8e59578dda1a879a6f97d672bffbeff574d6d83b0311c"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r2-late/all_results.json",
+      "bytes": 202,
+      "sha256": "87a1771027069d486f6bb6cfd4ea5edfb88256380cb320add60b2a4f9f23bb0d"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r2-late/odm_weights.jsonl",
+      "bytes": 42019,
+      "sha256": "837c9f7f7624429ca4585bc46bb6d35c825017a52c7a0c9b00b5267125ae71dc"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r2-late/steady_state_timing.json",
+      "bytes": 724,
+      "sha256": "aba95c3734d222f81e9075dcd28d417426b92dd100e55c454328f1f41bab0397"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r2-late/train_results.json",
+      "bytes": 202,
+      "sha256": "87a1771027069d486f6bb6cfd4ea5edfb88256380cb320add60b2a4f9f23bb0d"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r2-late/trainer_state.json",
+      "bytes": 2710,
+      "sha256": "80b37d144dc74e9d6a314ef88f3fd76bee129f649705545275385c82a39c37a9"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r3-early/all_results.json",
+      "bytes": 202,
+      "sha256": "90b1b6b8cbf48a8000574cbb7a25eee6f0459bdbb56d364dfd07bafa4de07344"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r3-early/odm_weights.jsonl",
+      "bytes": 42015,
+      "sha256": "20bdd3e7716a61712d0b1931673c3bd2d44bddcf2ab1e3df9fd14fd6d8becec6"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r3-early/steady_state_timing.json",
+      "bytes": 723,
+      "sha256": "4da05cb1cedf68787f1f6d6799cdc2d6feed07f5b78d13aac75b49a4a500b5eb"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r3-early/train_results.json",
+      "bytes": 202,
+      "sha256": "90b1b6b8cbf48a8000574cbb7a25eee6f0459bdbb56d364dfd07bafa4de07344"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r3-early/trainer_state.json",
+      "bytes": 2706,
+      "sha256": "7c8562824b518cc24976bc44f22de839e69ec05d8a1e04126835e5da9f135950"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r3-late/all_results.json",
+      "bytes": 203,
+      "sha256": "3b0b44612003c602f1b2b55ce15b2a9e8366aa71d4f2008f5d13c17bb63f9cf9"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r3-late/odm_weights.jsonl",
+      "bytes": 42018,
+      "sha256": "100f4a7a78243346320be82f9358693a186714af7fc71fce37f5f74b24ab9c6a"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r3-late/steady_state_timing.json",
+      "bytes": 723,
+      "sha256": "0ffb8653b2d6864c7e58bb6fa5814b8e191dcae70b79e4df7475ae58a6b9491c"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r3-late/train_results.json",
+      "bytes": 203,
+      "sha256": "3b0b44612003c602f1b2b55ce15b2a9e8366aa71d4f2008f5d13c17bb63f9cf9"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w1/r3-late/trainer_state.json",
+      "bytes": 2707,
+      "sha256": "9a85c10b354a800afa5e3f86538e7ba1ca502fd69c494d0279fa99753f2b1dae"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r1-early/all_results.json",
+      "bytes": 202,
+      "sha256": "586692e25adf18c9068a4bddaab5faa940e20c16029711a56903b2b2cf41f0db"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r1-early/odm_weights.jsonl",
+      "bytes": 4031,
+      "sha256": "8c95d3dd744220db901a7d9e76dc0edf77ff9cad16626c537d550a8dffdbcd02"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r1-early/steady_state_timing.json",
+      "bytes": 722,
+      "sha256": "dbcb493de78abb06b4e478641e2c80d64194d24a26f3b39fb01a70a276febe9b"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r1-early/train_results.json",
+      "bytes": 202,
+      "sha256": "586692e25adf18c9068a4bddaab5faa940e20c16029711a56903b2b2cf41f0db"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r1-early/trainer_state.json",
+      "bytes": 2705,
+      "sha256": "cdfacf9085d9dea207fe291eb0dc3c708b10d88a972b4f9ad382b3f3bf6ba367"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r1-late/all_results.json",
+      "bytes": 202,
+      "sha256": "e48015604314d594417151d6fc3661657810e03caf07b999e722b8c36f8def9a"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r1-late/odm_weights.jsonl",
+      "bytes": 4044,
+      "sha256": "39fa61c9ef47c84eb836b3e51a23ae55a62a502450479ef41c62bb49cb88b09d"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r1-late/steady_state_timing.json",
+      "bytes": 722,
+      "sha256": "86b8a28a181938646683de8dd92d89811e46923443a3e2fc571b4fd5b3f64cbe"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r1-late/train_results.json",
+      "bytes": 202,
+      "sha256": "e48015604314d594417151d6fc3661657810e03caf07b999e722b8c36f8def9a"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r1-late/trainer_state.json",
+      "bytes": 2709,
+      "sha256": "788bf07565362f320843bdf1e93a7c52eab3f372eb8b104ea51e0e9839d9305e"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r2-early/all_results.json",
+      "bytes": 203,
+      "sha256": "8f34404aadca7b64c2061f58b8df0a5a33b5234760139a045c02fcf698f6f7e6"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r2-early/odm_weights.jsonl",
+      "bytes": 4033,
+      "sha256": "60e9061a8f91cf8d8211a87a8a9898e9d1699be05b652675e4073f1740660af1"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r2-early/steady_state_timing.json",
+      "bytes": 721,
+      "sha256": "8bfa6fa3c85ae8a700ca85aa048999a35fb4127f85545a8a08a1148afaf748ac"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r2-early/train_results.json",
+      "bytes": 203,
+      "sha256": "8f34404aadca7b64c2061f58b8df0a5a33b5234760139a045c02fcf698f6f7e6"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r2-early/trainer_state.json",
+      "bytes": 2704,
+      "sha256": "21d7401f374f8bbedc1bd8224694c8b5ba6a2b215edd26650d234d4b2a3bf096"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r2-late/all_results.json",
+      "bytes": 202,
+      "sha256": "d7d31796a6c1e8f471ec03936725acae1c48ee45e67242e5377fdcf98d5ee469"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r2-late/odm_weights.jsonl",
+      "bytes": 4032,
+      "sha256": "8c25bdce647416bca919fd5bc78409e2fdbac3ab6ac7a2320dcf06eeb334a7a0"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r2-late/steady_state_timing.json",
+      "bytes": 721,
+      "sha256": "36c163cd7f3adf60b1ab62750396ea867cd265c3ae5f208bce8ef0f358058559"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r2-late/train_results.json",
+      "bytes": 202,
+      "sha256": "d7d31796a6c1e8f471ec03936725acae1c48ee45e67242e5377fdcf98d5ee469"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r2-late/trainer_state.json",
+      "bytes": 2705,
+      "sha256": "83a1d7f6ed314fc9e20a9b69b4f5ec1f6b3ce3c079c09506900d149b62d3f501"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r3-early/all_results.json",
+      "bytes": 202,
+      "sha256": "a68dcd657d8b874d6d5ec387959ce5eb49677ebc9af5b1f3b99e9e2e58547a39"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r3-early/odm_weights.jsonl",
+      "bytes": 4038,
+      "sha256": "8f6f05d731c70eee360a82900f87aae5e1f51345d2c12fe6bf4a59bd936b2367"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r3-early/steady_state_timing.json",
+      "bytes": 722,
+      "sha256": "85be536bdf3df246e7d31be5f9956b64f61d623cdea610baa11394a9fd52a1ab"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r3-early/train_results.json",
+      "bytes": 202,
+      "sha256": "a68dcd657d8b874d6d5ec387959ce5eb49677ebc9af5b1f3b99e9e2e58547a39"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r3-early/trainer_state.json",
+      "bytes": 2709,
+      "sha256": "5c472f2dade028fdfb35b369dd06f834ff961469c3cecdd20631a4c9722513ec"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r3-late/all_results.json",
+      "bytes": 202,
+      "sha256": "f90355800c6797703ae27a40a565353c130259737181b0479705d452b741d77d"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r3-late/odm_weights.jsonl",
+      "bytes": 4044,
+      "sha256": "a7b6167126d998410dff1c8438473cafecda4cec008f724a68013209fdd85069"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r3-late/steady_state_timing.json",
+      "bytes": 719,
+      "sha256": "8b713a385285e59d6097913aacc07ee4376902e51d463027fe7af64adb42a16b"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r3-late/train_results.json",
+      "bytes": 202,
+      "sha256": "f90355800c6797703ae27a40a565353c130259737181b0479705d452b741d77d"
+    },
+    {
+      "path": "root-0/checkpoints/odm/w10/r3-late/trainer_state.json",
+      "bytes": 2703,
+      "sha256": "ec3bee0dab9381fb9e3c903b31a07198ec4f7dd7b7b6370a1479d668d4f76995"
+    }
+  ],
+  "archive_sha256": "340299d0b5ded81e92cea11e2878f166dca401087ec9af0b486b10e24e32fe40",
+  "archive_bytes": 55986
+}

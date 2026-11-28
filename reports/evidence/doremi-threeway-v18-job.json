@@ -1,0 +1,536 @@
+{
+  "accessibility": "PRIVATE",
+  "cluster_id": "asi_us-southeast-1_pai-serverless-sale_prd01.1079135428626537",
+  "code_source": {
+    "code_source_id": "",
+    "mount_path": ""
+  },
+  "credential_config": {
+    "aliyun_env_role_key": "0",
+    "credential_config_items": [
+      {
+        "key": "0",
+        "roles": [
+          {
+            "assume_role_for": "5974191806864907",
+            "assume_user_info": {
+              "access_key_id": "",
+              "id": "",
+              "security_token": "",
+              "type": ""
+            },
+            "policy": "",
+            "role_arn": "acs:ram::5974191806864907:role/pai-data-liangluocheng",
+            "role_type": "service"
+          }
+        ],
+        "type": "Role"
+      }
+    ],
+    "enable_credential_inject": true
+  },
+  "custom_envs": [
+    {
+      "key": "NPROC_PER_NODE",
+      "value": "4",
+      "visible": "public"
+    },
+    {
+      "key": "UCX_TLS",
+      "value": "sm,self,tcp",
+      "visible": "public"
+    },
+    {
+      "key": "TORCH_NCCL_ASYNC_ERROR_HANDLING",
+      "value": "1",
+      "visible": "public"
+    },
+    {
+      "key": "WARMUP_STEP",
+      "value": "5",
+      "visible": "public"
+    },
+    {
+      "key": "NCCL_IB_DISABLE",
+      "value": "0",
+      "visible": "public"
+    },
+    {
+      "key": "MODEL_ROOT",
+      "value": "/mnt/workspace/dataflex-4x4-speed-v10/models/qwen25-0.5b-from-scratch",
+      "visible": "public"
+    },
+    {
+      "key": "DATAFLEX_SKIP_MODEL_SAVE",
+      "value": "1",
+      "visible": "public"
+    },
+    {
+      "key": "TOKENIZED_PATH",
+      "value": "/mnt/workspace/dataflex-4x4-speed-v10/tokenized/speed-qwen25-0.5b-c2048",
+      "visible": "public"
+    },
+    {
+      "key": "DATAFLEX_DEBUG_STACK_SECONDS",
+      "value": "120",
+      "visible": "public"
+    },
+    {
+      "key": "DATAFLEX_PROFILE_OSS_URI",
+      "value": "oss://ai-oss-h200-1020/users/liangluocheng/dataflex-doremi-threeway-artifacts-v18",
+      "visible": "public"
+    },
+    {
+      "key": "DATAFLEX_SAVE_WAIT_SECONDS",
+      "value": "1800",
+      "visible": "public"
+    },
+    {
+      "key": "SAVE_STEPS",
+      "value": "1000000",
+      "visible": "public"
+    },
+    {
+      "key": "UPDATE_STEP",
+      "value": "1",
+      "visible": "public"
+    },
+    {
+      "key": "WORKSPACE_ROOT",
+      "value": "/mnt/workspace/dataflex-doremi-threeway-v18",
+      "visible": "public"
+    },
+    {
+      "key": "DATAFLEX_PROFILE_DIR",
+      "value": "/mnt/workspace/dataflex-doremi-threeway-v18",
+      "visible": "public"
+    },
+    {
+      "key": "NCCL_IB_HCA",
+      "value": "mlx5",
+      "visible": "public"
+    },
+    {
+      "key": "SMOKE_STAGES",
+      "value": "doremi-step2",
+      "visible": "public"
+    },
+    {
+      "key": "NCCL_P2P_DISABLE",
+      "value": "1",
+      "visible": "public"
+    },
+    {
+      "key": "DATA_ROOT",
+      "value": "/mnt/workspace/dataflex-4x4-speed-v10/raw",
+      "visible": "public"
+    },
+    {
+      "key": "NCCL_DEBUG",
+      "value": "WARN",
+      "visible": "public"
+    },
+    {
+      "key": "SPEED_BENCHMARK",
+      "value": "1",
+      "visible": "public"
+    },
+    {
+      "key": "NCCL_SOCKET_IFNAME",
+      "value": "net0",
+      "visible": "public"
+    },
+    {
+      "key": "REFERENCE_CHECKPOINT",
+      "value": "/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1",
+      "visible": "public"
+    },
+    {
+      "key": "TRAIN_STEPS",
+      "value": "100",
+      "visible": "public"
+    },
+    {
+      "key": "DATAFLEX_ARTIFACTS_ONLY",
+      "value": "1",
+      "visible": "public"
+    },
+    {
+      "key": "CUDA_VISIBLE_DEVICES",
+      "value": "0,1,2,3",
+      "visible": "public"
+    },
+    {
+      "key": "NNODES",
+      "value": "4",
+      "visible": "public"
+    },
+    {
+      "key": "DOREMI_SCORING_TIMING",
+      "value": "same_step",
+      "visible": "public"
+    },
+    {
+      "key": "DATAFLEX_PROFILE",
+      "value": "0",
+      "visible": "public"
+    },
+    {
+      "key": "NCCL_SHM_DISABLE",
+      "value": "1",
+      "visible": "public"
+    },
+    {
+      "key": "NCCL_NET",
+      "value": "IB",
+      "visible": "public"
+    },
+    {
+      "key": "BENCHMARK_AB",
+      "value": "doremi-threeway",
+      "visible": "public"
+    },
+    {
+      "key": "UCX_MEMTYPE_CACHE",
+      "value": "n",
+      "visible": "public"
+    }
+  ],
+  "data_sources": [
+    {
+      "data_source_id": "",
+      "mount_path": "/mnt/input",
+      "uri": "oss://ai-oss-h200-1020.oss-us-southeast-1-internal.aliyuncs.com/users/liangluocheng/dataflex-pai-smoke-v18/"
+    },
+    {
+      "data_source_id": "",
+      "mount_path": "/mnt/workspace",
+      "uri": "bmcpfs://cpfs-450013d67spyphid5xwud-000001.us-southeast-1.cpfs.aliyuncs.com/users/liangluocheng/"
+    }
+  ],
+  "description": null,
+  "display_name": "dataflex-doremi-threeway-100-v18-20261102",
+  "duration": 368,
+  "elastic_spec": {
+    "ai_master_docker_image": "",
+    "ai_master_type": "",
+    "elastic_strategy": "",
+    "enable_ai_master": false,
+    "enable_elastic_training": false,
+    "enable_ps_job_elastic_ps": false,
+    "enable_ps_job_elastic_worker": false,
+    "enable_ps_resource_estimate": false,
+    "max_parallelism": 0,
+    "min_parallelism": 0,
+    "ps_max_parallelism": 0,
+    "ps_min_parallelism": 0
+  },
+  "enabled_debugger": false,
+  "envs": {
+    "benchmark_ab": "doremi-threeway",
+    "cuda_visible_devices": "0,1,2,3",
+    "data_root": "/mnt/workspace/dataflex-4x4-speed-v10/raw",
+    "dataflex_artifacts_only": "1",
+    "dataflex_debug_stack_seconds": "120",
+    "dataflex_profile": "0",
+    "dataflex_profile_dir": "/mnt/workspace/dataflex-doremi-threeway-v18",
+    "dataflex_profile_oss_uri": "oss://ai-oss-h200-1020/users/liangluocheng/dataflex-doremi-threeway-artifacts-v18",
+    "dataflex_save_wait_seconds": "1800",
+    "dataflex_skip_model_save": "1",
+    "doremi_scoring_timing": "same_step",
+    "model_root": "/mnt/workspace/dataflex-4x4-speed-v10/models/qwen25-0.5b-from-scratch",
+    "nccl_debug": "WARN",
+    "nccl_ib_disable": "0",
+    "nccl_ib_hca": "mlx5",
+    "nccl_net": "IB",
+    "nccl_p2_p_disable": "1",
+    "nccl_shm_disable": "1",
+    "nccl_socket_ifname": "net0",
+    "nnodes": "4",
+    "nproc_per_node": "4",
+    "reference_checkpoint": "/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1",
+    "save_steps": "1000000",
+    "smoke_stages": "doremi-step2",
+    "speed_benchmark": "1",
+    "tokenized_path": "/mnt/workspace/dataflex-4x4-speed-v10/tokenized/speed-qwen25-0.5b-c2048",
+    "torch_nccl_async_error_handling": "1",
+    "train_steps": "100",
+    "ucx_memtype_cache": "n",
+    "ucx_tls": "sm,self,tcp",
+    "update_step": "1",
+    "warmup_step": "5",
+    "workspace_root": "/mnt/workspace/dataflex-doremi-threeway-v18"
+  },
+  "gmt_create_time": "2026-11-02T01:15:59Z",
+  "gmt_failed_time": null,
+  "gmt_finish_time": "2026-11-02T01:22:07Z",
+  "gmt_running_time": "2026-11-02T01:17:03Z",
+  "gmt_stopped_time": null,
+  "gmt_submitted_time": "2026-11-02T01:16:04Z",
+  "gmt_successed_time": "2026-11-02T01:22:07Z",
+  "job_id": "dlc1lcwe17u5xc6u",
+  "job_replica_statuses": null,
+  "job_specs": [
+    {
+      "assign_node_spec": {
+        "anti_affinity_node_names": "",
+        "enable_assign_node": false,
+        "node_names": ""
+      },
+      "ecs_spec": "",
+      "image": "dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761",
+      "image_config": {
+        "auth": "",
+        "docker_registry": "",
+        "password": "",
+        "username": ""
+      },
+      "oversold_type": "AcceptQuotaOverSold",
+      "pod_count": 4,
+      "resource_config": {
+        "cpu": "64",
+        "gpu": "4",
+        "gpu_type": "",
+        "memory": "512Gi",
+        "shared_memory": "256Gi"
+      },
+      "type": "Worker"
+    }
+  ],
+  "job_type": "PyTorchJob",
+  "pods": [
+    {
+      "duration": 362,
+      "gmt_create_time": "2026-11-02T01:16:04Z",
+      "gmt_finish_time": "2026-11-02T01:22:06Z",
+      "gmt_start_time": "2026-11-02T01:17:02Z",
+      "ip": "11.1.18.18",
+      "node_name": "lingj1tl5xcbhxxr-mg1q2crnvg5b4oiz-0",
+      "pod_id": "dlc1lcwe17u5xc6u-master-0",
+      "pod_ips": [
+        {
+          "interface_name": "eth0",
+          "ip": "22.1.68.124"
+        },
+        {
+          "interface_name": "eth1",
+          "ip": "22.1.68.33"
+        },
+        {
+          "interface_name": "eth2",
+          "ip": "22.1.78.17"
+        },
+        {
+          "interface_name": "eth3",
+          "ip": "22.1.72.79"
+        },
+        {
+          "interface_name": "net0",
+          "ip": "10.11.3.89"
+        }
+      ],
+      "pod_uid": "400f3d71-4aaf-495a-9caf-af74f2501595",
+      "resource_type": "Normal",
+      "status": "Succeeded",
+      "sub_status": "Succeeded",
+      "type": "master"
+    },
+    {
+      "duration": 355,
+      "gmt_create_time": "2026-11-02T01:16:05Z",
+      "gmt_finish_time": "2026-11-02T01:22:00Z",
+      "gmt_start_time": "2026-11-02T01:17:18Z",
+      "ip": "11.1.18.18",
+      "node_name": "lingj1tl5xcbhxxr-mg1q2crnvg5b4oiz-0",
+      "pod_id": "dlc1lcwe17u5xc6u-worker-0",
+      "pod_ips": [
+        {
+          "interface_name": "eth2",
+          "ip": "22.1.70.190"
+        },
+        {
+          "interface_name": "eth3",
+          "ip": "22.1.77.32"
+        },
+        {
+          "interface_name": "net0",
+          "ip": "10.11.3.87"
+        },
+        {
+          "interface_name": "eth0",
+          "ip": "22.1.72.115"
+        },
+        {
+          "interface_name": "eth1",
+          "ip": "22.1.68.45"
+        }
+      ],
+      "pod_uid": "e6e0eecf-c1dc-43a4-92f7-205c2714c01d",
+      "resource_type": "Normal",
+      "status": "Succeeded",
+      "sub_status": "Succeeded",
+      "type": "worker"
+    },
+    {
+      "duration": 355,
+      "gmt_create_time": "2026-11-02T01:16:05Z",
+      "gmt_finish_time": "2026-11-02T01:22:00Z",
+      "gmt_start_time": "2026-11-02T01:17:20Z",
+      "ip": "11.1.18.23",
+      "node_name": "lingj1tl5xcbhxxr-mg1q2crnvsq803oc-0",
+      "pod_id": "dlc1lcwe17u5xc6u-worker-1",
+      "pod_ips": [
+        {
+          "interface_name": "eth0",
+          "ip": "22.1.74.181"
+        },
+        {
+          "interface_name": "eth1",
+          "ip": "22.1.74.80"
+        },
+        {
+          "interface_name": "eth2",
+          "ip": "22.1.73.147"
+        },
+        {
+          "interface_name": "eth3",
+          "ip": "22.1.74.90"
+        },
+        {
+          "interface_name": "net0",
+          "ip": "10.11.3.86"
+        }
+      ],
+      "pod_uid": "98986b29-25c8-438a-8e14-6d123b61beef",
+      "resource_type": "Normal",
+      "status": "Succeeded",
+      "sub_status": "Succeeded",
+      "type": "worker"
+    },
+    {
+      "duration": 355,
+      "gmt_create_time": "2026-11-02T01:16:05Z",
+      "gmt_finish_time": "2026-11-02T01:22:00Z",
+      "gmt_start_time": "2026-11-02T01:17:20Z",
+      "ip": "11.1.18.23",
+      "node_name": "lingj1tl5xcbhxxr-mg1q2crnvsq803oc-0",
+      "pod_id": "dlc1lcwe17u5xc6u-worker-2",
+      "pod_ips": [
+        {
+          "interface_name": "eth0",
+          "ip": "22.1.75.48"
+        },
+        {
+          "interface_name": "eth1",
+          "ip": "22.1.65.137"
+        },
+        {
+          "interface_name": "eth2",
+          "ip": "22.1.65.11"
+        },
+        {
+          "interface_name": "eth3",
+          "ip": "22.1.78.116"
+        },
+        {
+          "interface_name": "net0",
+          "ip": "10.11.3.88"
+        }
+      ],
+      "pod_uid": "83237b99-1bf6-4fce-9142-de48e3a3cc65",
+      "resource_type": "Normal",
+      "status": "Succeeded",
+      "sub_status": "Succeeded",
+      "type": "worker"
+    }
+  ],
+  "priority": 6,
+  "reason_code": "JobSucceeded",
+  "reason_message": "PyTorchJob dlc1lcwe17u5xc6u is successfully completed.",
+  "request_id": "01A199DA-0C55-8C95-AACD-15E4A79817FD",
+  "resource_id": "quota6ansazrfpce",
+  "resource_level": null,
+  "resource_type": "Lingjun",
+  "restart_record": null,
+  "restart_times": "",
+  "role_system_envs": null,
+  "scheduling_strategy": "Auto",
+  "settings": {
+    "allocate_all_rdma_devices": false,
+    "allow_unschedulable_nodes": false,
+    "business_user_id": "",
+    "caller": "",
+    "disable_ecs_stock_check": false,
+    "driver": "",
+    "enable_dsw_dev": false,
+    "enable_error_monitoring_in_ai_master": false,
+    "enable_oss_append": false,
+    "enable_rdma": true,
+    "enable_sanity_check": false,
+    "enable_tide_resource": true,
+    "error_monitoring_args": "",
+    "job_reserved_minutes": 0,
+    "job_reserved_policy": "",
+    "oversold_type": "AcceptQuotaOverSold",
+    "pipeline_id": "",
+    "sanity_check_args": ""
+  },
+  "status": "Succeeded",
+  "status_history": [
+    {
+      "end_time": "2026-11-02T01:16:00Z",
+      "reason_code": "JobCreating",
+      "reason_message": "Job is creating",
+      "start_time": "2026-11-02T01:15:59Z",
+      "status": "Creating"
+    },
+    {
+      "end_time": "2026-11-02T01:16:04Z",
+      "start_time": "2026-11-02T01:16:00Z",
+      "status": "Creating"
+    },
+    {
+      "end_time": "2026-11-02T01:16:05Z",
+      "reason_code": "JobEnqueued",
+      "reason_message": "sync enqueue status from queueUnit status",
+      "start_time": "2026-11-02T01:16:04Z",
+      "status": "Queuing"
+    },
+    {
+      "end_time": "2026-11-02T01:17:03Z",
+      "reason_code": "JobPreparing",
+      "reason_message": "PyTorchJob dlc1lcwe17u5xc6u has been successfully scheduled and is now entering the preparation phase.",
+      "start_time": "2026-11-02T01:16:05Z",
+      "status": "EnvPreparing"
+    },
+    {
+      "end_time": "2026-11-02T01:22:07Z",
+      "reason_code": "JobRunning",
+      "reason_message": "PyTorchJob dlc1lcwe17u5xc6u is running.",
+      "start_time": "2026-11-02T01:17:03Z",
+      "status": "Running"
+    },
+    {
+      "end_time": "2026-11-02T01:22:07Z",
+      "reason_code": "JobSucceeded",
+      "reason_message": "PyTorchJob dlc1lcwe17u5xc6u is successfully completed.",
+      "start_time": "2026-11-02T01:22:07Z",
+      "status": "Succeeded"
+    }
+  ],
+  "sub_status": "",
+  "supported_profiling_types": null,
+  "tenant_id": "5974191806864907",
+  "thirdparty_lib_dir": "",
+  "thirdparty_libs": null,
+  "user_command": "mkdir -p /tmp/dataflex-package && tar -xzf /mnt/input/dataflex-bundle.tgz -C /tmp/dataflex-package && timeout --signal=TERM 600 bash /tmp/dataflex-package/dataflex-bundle/pai_bootstrap.sh",
+  "user_id": "210153392681527970",
+  "user_vpc": {
+    "default_route": "eth0",
+    "security_group_id": "sg-3uf67tgn1atarz7w0wm3",
+    "switch_id": "vsw-3ufjqced83137z81bnqrx",
+    "vpc_id": "vpc-3uftr9dfv0rd5dtncu784"
+  },
+  "workspace_id": "253",
+  "workspace_name": "pai_ws_h200"
+}

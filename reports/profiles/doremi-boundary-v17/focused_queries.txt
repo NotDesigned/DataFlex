@@ -1,0 +1,67 @@
+| name | calls | inclusive_total_ms | average_ms | maximum_ms |
+|---|---|---|---|---|
+| dataflex/train_microbatch | 4 | 652.37 | 163.092 | 189.902 |
+| ProfilerStep#15 | 1 | 478.48 | 478.48 | 478.48 |
+| ProfilerStep#14 | 1 | 246.369 | 246.369 | 246.369 |
+| ProfilerStep#16 | 1 | 205.327 | 205.327 | 205.327 |
+| ProfilerStep#17 | 1 | 199.021 | 199.021 | 199.021 |
+| dataflex/proxy_train_forward | 4 | 151.684 | 37.921 | 46.441 |
+| dataflex/mixture_update | 4 | 146.552 | 36.638 | 146.481 |
+| dataflex/data_wait | 4 | 140.516 | 35.129 | 93.597 |
+| dataflex/proxy_score_forward | 1 | 44.672 | 44.672 | 44.672 |
+| dataflex/reference_forward | 1 | 32.702 | 32.702 | 32.702 |
+| dataflex/open_dataloader | 1 | 3.724 | 3.724 | 3.724 |
+
+(11 rows)
+
+| name | start_ms | elapsed_ms |
+|---|---|---|
+| ProfilerStep#14 | 0.503 | 246.369 |
+| dataflex/mixture_update | 0.545 | 0.024 |
+| dataflex/data_wait | 0.581 | 40.523 |
+| dataflex/train_microbatch | 41.181 | 158.003 |
+| dataflex/proxy_train_forward | 42.439 | 40.368 |
+| ProfilerStep#15 | 246.906 | 478.48 |
+| dataflex/mixture_update | 247.022 | 146.481 |
+| dataflex/proxy_score_forward | 280.247 | 44.672 |
+| dataflex/reference_forward | 324.966 | 32.702 |
+| dataflex/open_dataloader | 393.549 | 3.724 |
+| dataflex/data_wait | 397.305 | 93.597 |
+| dataflex/train_microbatch | 491.217 | 189.902 |
+| dataflex/proxy_train_forward | 493.118 | 46.441 |
+| ProfilerStep#16 | 725.475 | 205.327 |
+| dataflex/mixture_update | 725.522 | 0.026 |
+| dataflex/data_wait | 725.559 | 2.021 |
+| dataflex/train_microbatch | 727.662 | 159.378 |
+| dataflex/proxy_train_forward | 728.538 | 33.502 |
+| ProfilerStep#17 | 930.848 | 199.021 |
+| dataflex/mixture_update | 930.883 | 0.021 |
+| dataflex/data_wait | 930.913 | 4.375 |
+| dataflex/train_microbatch | 935.358 | 145.087 |
+| dataflex/proxy_train_forward | 936.201 | 31.373 |
+
+(23 rows)
+
+| name | calls | summed_kernel_ms |
+|---|---|---|
+| ncclDevKernel_AllReduce_Sum_f32_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 148 | 568.475 |
+| void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 8, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::oper…(+217 chars) | 1651 | 20.613 |
+| void at::native::vectorized_elementwise_kernel<8, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>) | 4262 | 18.261 |
+| nvjet_tst_320x128_64x3_1x2_h_bz_coopB_TNT | 437 | 17.724 |
+| void pytorch_flash::flash_fwd_kernel<pytorch_flash::Flash_fwd_kernel_traits<64, 128, 128, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<64, 128, 128, 4, cutlass::bfloat16_t> >, false, true, false, false, true, true, false>(pytorch_flash::Flash_fwd_params) | 216 | 12.768 |
+| void pytorch_flash::flash_bwd_dq_dk_dv_loop_seqk_parallel_kernel<pytorch_flash::Flash_bwd_kernel_traits<64, 128, 128, 8, 4, 4, 4, false, false, cutlass::bfloat16_t, pytorch_flash::Flash_kernel_traits<64, 128, 128, 8, cutlass::bfloat16_t> >, false, true, false, false, true, true>(pytorch_flash::Flash_bwd_params) | 96 | 12.581 |
+| ncclDevKernel_AllGather_RING_LL(ncclDevKernelArgsStorage<4096ul>) | 4 | 12.291 |
+| void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::B…(+108 chars) | 1844 | 12.048 |
+| void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(anonymous namespace)::TensorListScalarListMetadata<float, 3>, at::native::(anonymous namespace)::PointwiseOpScalarListFunctor<float, 3, 3, 0>, std::divides<float> >(at::native::(anonymous namespace)::TensorListScalarListMetadata<float, 3>, at::native::(anonymous namespace)::PointwiseOpScalarListFunctor<float, 3, 3, 0>, std::divides<float>) | 135 | 10.228 |
+| nvjet_tst_192x192_64x3_1x2_h_bz_coopB_NTN | 192 | 9.433 |
+| void at::native::(anonymous namespace)::cunn_SoftMaxForward<4, float, float, float, at::native::(anonymous namespace)::LogSoftMaxForwardEpilogue>(float*, float const*, int) | 6 | 7.147 |
+| nvjet_tst_112x128_64x7_2x1_v_bz_TNN | 432 | 7.117 |
+| void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor<f…(+94 chars) | 864 | 6.981 |
+| void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}) | 504 | 6.946 |
+| void at::native::vectorized_elementwise_kernel<8, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul> >(int, at::native::BinaryFunctor<c10::BFloat16, c10::BFloat16, c10::BFloat16, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul>) | 408 | 6.418 |
+
+(15 rows)
+
+| kernel_active_ms | kernel_span_ms | kernel_span_active_percent |
+|---|---|---|
+| 755.011 | 1133.623 | 66.602 |

@@ -1,0 +1,7 @@
+{
+  "bundle": "v17",
+  "oss_key": "users/liangluocheng/dataflex-pai-smoke-v17/dataflex-bundle.tgz",
+  "sha256": "41567d14a182d7fb661ac41f9fa67063ba83a0a5dec16612cea1d5e1dadec411",
+  "bytes": 9080946,
+  "changes_since_v15": "metric/policy/state/manifest artifact export supports explicit extra roots and unprofiled systems runs"
+}

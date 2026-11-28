@@ -1,0 +1,21 @@
+[
+  {
+    "resources": {
+      "submitted": {
+        "cpu": 96,
+        "gpu": 12,
+        "memory": "786432Mi",
+        "memory_mib": 786432
+      },
+      "used": {
+        "cpu": 32,
+        "gpu": 4,
+        "memory": "262144Mi",
+        "memory_mib": 262144
+      }
+    },
+    "user_id": "210153392681527970",
+    "username": "梁骆城",
+    "workload_count": 5
+  }
+]

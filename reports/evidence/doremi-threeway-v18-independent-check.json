@@ -1,0 +1,106 @@
+{
+  "variants": {
+    "no-reuse": {
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.621119194030761,
+        "train_runtime": 50.9232,
+        "train_samples_per_second": 31.42,
+        "train_steps_per_second": 1.964
+      },
+      "state_global_step": 100,
+      "update_count": 95,
+      "proxy_loss_reuse_count": 0,
+      "average": {
+        "description": "DoReMi Step 2: average domain weights for Step 3",
+        "update_times": 95,
+        "domain_names": [
+          "wiki_demo",
+          "c4_demo"
+        ],
+        "average_weights": [
+          0.5647802948142627,
+          0.4352197051857372
+        ]
+      }
+    },
+    "loader-only": {
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.621122436523438,
+        "train_runtime": 31.9493,
+        "train_samples_per_second": 50.079,
+        "train_steps_per_second": 3.13
+      },
+      "state_global_step": 100,
+      "update_count": 95,
+      "proxy_loss_reuse_count": 0,
+      "average": {
+        "description": "DoReMi Step 2: average domain weights for Step 3",
+        "update_times": 95,
+        "domain_names": [
+          "wiki_demo",
+          "c4_demo"
+        ],
+        "average_weights": [
+          0.5647937013176675,
+          0.4352062986823325
+        ]
+      }
+    },
+    "loader-and-proxy": {
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.6211200714111325,
+        "train_runtime": 31.2324,
+        "train_samples_per_second": 51.229,
+        "train_steps_per_second": 3.202
+      },
+      "state_global_step": 100,
+      "update_count": 95,
+      "proxy_loss_reuse_count": 95,
+      "average": {
+        "description": "DoReMi Step 2: average domain weights for Step 3",
+        "update_times": 95,
+        "domain_names": [
+          "wiki_demo",
+          "c4_demo"
+        ],
+        "average_weights": [
+          0.5647892942464634,
+          0.43521070575353665
+        ]
+      }
+    }
+  },
+  "comparisons": {
+    "no-reuse_to_loader-only": {
+      "throughput_gain_percent": 59.38574156588159,
+      "runtime_reduction_percent": 37.25983441731863,
+      "absolute_train_loss_difference": 3.2424926761365214e-06,
+      "max_policy_weight_abs_difference": 9.51407323782627e-05,
+      "max_score_abs_difference": 0.0003697442379473337,
+      "max_average_weight_abs_difference": 1.340650340475591e-05
+    },
+    "no-reuse_to_loader-and-proxy": {
+      "throughput_gain_percent": 63.04583068109484,
+      "runtime_reduction_percent": 38.66764068243944,
+      "absolute_train_loss_difference": 8.773803710226957e-07,
+      "max_policy_weight_abs_difference": 0.00012173032562523556,
+      "max_score_abs_difference": 0.0005649404521097523,
+      "max_average_weight_abs_difference": 8.999432200673674e-06
+    },
+    "loader-only_to_loader-and-proxy": {
+      "throughput_gain_percent": 2.2963717326623945,
+      "runtime_reduction_percent": 2.2438676277727554,
+      "absolute_train_loss_difference": 2.3651123051138256e-06,
+      "max_policy_weight_abs_difference": 4.270034825315516e-05,
+      "max_score_abs_difference": 0.00025141594406452583,
+      "max_average_weight_abs_difference": 4.407071204137747e-06
+    }
+  },
+  "note": "Independent read-back of exported artifacts; single sequential A/B/C allocation, same-step scoring fixed; gains from reported samples/s."
+}

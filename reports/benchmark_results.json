@@ -1,0 +1,2984 @@
+{
+  "schema_version": 1,
+  "common_configuration": {
+    "model": "Qwen2.5-0.5B",
+    "parameters": 494032768,
+    "initialization": "scratch",
+    "sources": [
+      "wiki_demo",
+      "c4_demo"
+    ],
+    "cutoff_len": 2048,
+    "per_gpu_batch": 1,
+    "gradient_accumulation": 1,
+    "global_batch": 16,
+    "world_size": 16,
+    "pods": 4,
+    "gpus_per_pod": 4,
+    "gpu": "H200",
+    "precision": "bf16/tf32",
+    "learning_rate": 5e-05,
+    "scheduler": "cosine",
+    "lr_warmup_ratio": 0.05,
+    "seed": 42,
+    "model_serialization": false,
+    "placement_policy": "AcceptQuotaOverSold with EnableTideResource; four pods may share physical nodes",
+    "throughput_definition": "Trainer training interval; nominal tokens/s = samples/s * cutoff_len (not separately counted valid tokens)"
+  },
+  "results": [
+    {
+      "method": "Baseline",
+      "job_id": "dlc134yl1ncfua8l",
+      "status": "Succeeded",
+      "training_steps": 100,
+      "dynamic_updates": 0,
+      "train_runtime_seconds": 20.11,
+      "train_samples_per_second": 79.576,
+      "train_steps_per_second": 4.974,
+      "nominal_tokens_per_second": 162971.648,
+      "job_wall_seconds": 193,
+      "physical_hosts_reported_by_previous_inspection": 2,
+      "pod_node_names": [
+        "lingj1tl5xcbhxxr-mg1q2crnv0bh00n6-0",
+        "lingj1tl5xcbhxxr-mg1q2crnv0bh00n6-0",
+        "lingj1tl5xcbhxxr-mg1q2crnvf8gjs2s-0",
+        "lingj1tl5xcbhxxr-mg1q2crnvf8gjs2s-0"
+      ],
+      "bundle": "v10",
+      "job_evidence": "baseline-v10-job.json",
+      "log_evidence": "baseline-v10-logs.json"
+    },
+    {
+      "method": "ODM",
+      "job_id": "dlc1c1ox6zb5wq4o",
+      "status": "Succeeded",
+      "training_steps": 100,
+      "dynamic_updates": 10,
+      "dynamic_update_steps": [
+        5,
+        15,
+        25,
+        35,
+        45,
+        55,
+        65,
+        75,
+        85,
+        95
+      ],
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 10,
+      "mixer_warmup_steps": 2,
+      "components_config": "configs/components_smoke.yaml",
+      "reward_scale": 1.0,
+      "train_runtime_seconds": 21.88,
+      "train_samples_per_second": 73.124,
+      "train_steps_per_second": 4.57,
+      "nominal_tokens_per_second": 149757.952,
+      "job_wall_seconds": 193,
+      "pod_node_names": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "bundle": "v11",
+      "job_evidence": "odm-v11-job.json",
+      "log_evidence": "odm-v11-logs.json",
+      "algorithm_limitation": "rank-local reward and policy in measured unoptimized code; speed evidence only"
+    },
+    {
+      "method": "DoReMi Stage 2 (boundary)",
+      "job_id": "dlc1mbe423lq8y35",
+      "status": "Succeeded",
+      "training_steps": 100,
+      "dynamic_updates": 10,
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 10,
+      "scoring_timing": "boundary",
+      "reuse_proxy_loss": false,
+      "reuse_mixture_loader": false,
+      "reference_checkpoint": "/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1",
+      "reference_job_id": "dlc15nznyj09x9bd",
+      "train_runtime_seconds": 26.95,
+      "bundle": "v13",
+      "job_wall_seconds": 223,
+      "job_evidence": "doremi-boundary-v13-job.json",
+      "log_evidence": "doremi-boundary-v13-logs.json",
+      "train_loss": 4.6218,
+      "train_samples_per_second": 59.37,
+      "train_steps_per_second": 3.711,
+      "nominal_tokens_per_second": 121589.76,
+      "pod_node_names": [
+        "lingj1tl5xcbhxxr-mg1q2crnv0bh00n6-0",
+        "lingj1tl5xcbhxxr-mg1q2crnv0bh00n6-0",
+        "lingj1tl5xcbhxxr-mg1q2crnvf8gjs2s-0",
+        "lingj1tl5xcbhxxr-mg1q2crnvf8gjs2s-0"
+      ],
+      "reference_storage_dtype": "torch.float32",
+      "proxy_training_precision": "BF16 autocast with FP32 parameter storage",
+      "scoring_autocast_context": "boundary callback outside training_step autocast"
+    },
+    {
+      "method": "ODM loader A/B rebuild",
+      "job_id": "dlczkbeob3vhg19f",
+      "status": "Succeeded",
+      "training_steps": 100,
+      "dynamic_updates": 10,
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 10,
+      "reuse_mixture_loader": false,
+      "train_runtime_seconds": 22.45,
+      "bundle": "v13",
+      "job_wall_seconds": 262,
+      "evidence_status": "provisional_invalid_for_final_equivalence_claim",
+      "limitation": "rank-local policy and wrapper hid Accelerate seedable sampler; random input order differs; replaced by v14",
+      "job_evidence": "odm-loader-ab-v13-job.json",
+      "log_evidence": "odm-loader-ab-v13-logs.json",
+      "train_loss": 9.2193,
+      "train_samples_per_second": 71.276,
+      "train_steps_per_second": 4.455,
+      "nominal_tokens_per_second": 145973.248,
+      "pod_node_names": [
+        "lingj1tl5xcbhxxr-mg1uf4phnue2mopi-0",
+        "lingj1tl5xcbhxxr-mg1uf4phnue2mopi-0",
+        "lingj1tl5xcbhxxr-mg1q2crnvsq803oc-0",
+        "lingj1tl5xcbhxxr-mg1q2crnvsq803oc-0"
+      ]
+    },
+    {
+      "method": "ODM loader A/B reuse",
+      "job_id": "dlczkbeob3vhg19f",
+      "status": "Succeeded",
+      "training_steps": 100,
+      "dynamic_updates": 10,
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 10,
+      "reuse_mixture_loader": true,
+      "train_runtime_seconds": 20.78,
+      "bundle": "v13",
+      "job_wall_seconds": 262,
+      "evidence_status": "provisional_invalid_for_final_equivalence_claim",
+      "limitation": "rank-local policy and wrapper hid Accelerate seedable sampler; random input order differs; replaced by v14",
+      "job_evidence": "odm-loader-ab-v13-job.json",
+      "log_evidence": "odm-loader-ab-v13-logs.json",
+      "train_loss": 9.2321,
+      "train_samples_per_second": 76.994,
+      "train_steps_per_second": 4.812,
+      "nominal_tokens_per_second": 157683.712,
+      "pod_node_names": [
+        "lingj1tl5xcbhxxr-mg1uf4phnue2mopi-0",
+        "lingj1tl5xcbhxxr-mg1uf4phnue2mopi-0",
+        "lingj1tl5xcbhxxr-mg1q2crnvsq803oc-0",
+        "lingj1tl5xcbhxxr-mg1q2crnvsq803oc-0"
+      ]
+    },
+    {
+      "train_loss": 9.237595291137696,
+      "train_samples_per_second": 73.234,
+      "train_steps_per_second": 4.577,
+      "method": "ODM A/B rebuild",
+      "job_id": "dlc1rlc0lni2u4pi",
+      "status": "Succeeded",
+      "bundle": "v15",
+      "training_steps": 100,
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 10,
+      "dynamic_updates": 10,
+      "nominal_tokens_per_second": 149983.232,
+      "job_wall_seconds": 240,
+      "pod_node_names": [
+        "lingj1tl5xcbhxxr-mg1q2crnv0bh00n6-0",
+        "lingj1tl5xcbhxxr-mg1q2crnv0bh00n6-0",
+        "lingj1tl5xcbhxxr-mg1q2crnvf8gjs2s-0",
+        "lingj1tl5xcbhxxr-mg1q2crnvf8gjs2s-0"
+      ],
+      "job_evidence": "odm-loader-ab-v15-job.json",
+      "log_evidence": "odm-loader-ab-v15-logs.json",
+      "tokenized_path": "/mnt/workspace/dataflex-4x4-speed-v10/tokenized/speed-qwen25-0.5b-c2048",
+      "reuse_mixture_loader": false,
+      "policy_sync": "global_last_batch_mean",
+      "train_runtime_seconds": 21.8479,
+      "train_metrics_artifact_root": "profiles/doremi-boundary-v17/root-1",
+      "planning_boundaries": 10,
+      "feedback_updates": 9,
+      "mixer_warmup_steps": 5,
+      "min_exploration_rate": 0.05,
+      "policy_sync_count": 9,
+      "physical_hosts_from_pod_metadata": [
+        "lingj1tl5xcbhxxr-mg1q2crnv0bh00n6-0",
+        "lingj1tl5xcbhxxr-mg1q2crnvf8gjs2s-0"
+      ]
+    },
+    {
+      "train_loss": 9.237563095092774,
+      "train_samples_per_second": 77.503,
+      "train_steps_per_second": 4.844,
+      "method": "ODM A/B reuse",
+      "job_id": "dlc1rlc0lni2u4pi",
+      "status": "Succeeded",
+      "bundle": "v15",
+      "training_steps": 100,
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 10,
+      "dynamic_updates": 10,
+      "nominal_tokens_per_second": 158726.144,
+      "job_wall_seconds": 240,
+      "pod_node_names": [
+        "lingj1tl5xcbhxxr-mg1q2crnv0bh00n6-0",
+        "lingj1tl5xcbhxxr-mg1q2crnv0bh00n6-0",
+        "lingj1tl5xcbhxxr-mg1q2crnvf8gjs2s-0",
+        "lingj1tl5xcbhxxr-mg1q2crnvf8gjs2s-0"
+      ],
+      "job_evidence": "odm-loader-ab-v15-job.json",
+      "log_evidence": "odm-loader-ab-v15-logs.json",
+      "tokenized_path": "/mnt/workspace/dataflex-4x4-speed-v10/tokenized/speed-qwen25-0.5b-c2048",
+      "reuse_mixture_loader": true,
+      "policy_sync": "global_last_batch_mean",
+      "train_runtime_seconds": 20.6444,
+      "train_metrics_artifact_root": "profiles/doremi-boundary-v17/root-1",
+      "planning_boundaries": 10,
+      "feedback_updates": 9,
+      "mixer_warmup_steps": 5,
+      "min_exploration_rate": 0.05,
+      "policy_sync_count": 9,
+      "physical_hosts_from_pod_metadata": [
+        "lingj1tl5xcbhxxr-mg1q2crnv0bh00n6-0",
+        "lingj1tl5xcbhxxr-mg1q2crnvf8gjs2s-0"
+      ]
+    },
+    {
+      "train_loss": 4.621121978759765,
+      "train_samples_per_second": 47.054,
+      "train_steps_per_second": 2.941,
+      "method": "DoReMi A/B same-step-recompute",
+      "job_id": "dlc1rvblzfimc1yz",
+      "status": "Succeeded",
+      "bundle": "v15",
+      "training_steps": 100,
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 1,
+      "dynamic_updates": 95,
+      "nominal_tokens_per_second": 96366.592,
+      "job_wall_seconds": 259,
+      "pod_node_names": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "job_evidence": "doremi-proxy-ab-v15-job.json",
+      "log_evidence": "doremi-proxy-ab-v15-logs.json",
+      "tokenized_path": "/mnt/workspace/dataflex-4x4-speed-v10/tokenized/speed-qwen25-0.5b-c2048",
+      "scoring_timing": "same_step",
+      "reuse_proxy_loss": false,
+      "reuse_mixture_loader": true,
+      "reference_checkpoint": "/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1",
+      "timing_limitation": "first reference loading inside training interval; sequential A->B order can favor shared page cache",
+      "reference_storage_dtype": "torch.float32",
+      "proxy_training_precision": "BF16 autocast with FP32 parameter storage",
+      "scoring_autocast_context": "inside training_step BF16 autocast",
+      "train_runtime_seconds": 34.0033,
+      "train_metrics_artifact_root": "profiles/doremi-boundary-v17/root-2",
+      "proxy_loss_reuse_count": 0,
+      "pod_scheduler_node_names": {
+        "dlc1rvblzfimc1yz-master-0": "e01-cn-2rn4jm03d04",
+        "dlc1rvblzfimc1yz-worker-0": "e01-cn-2rn4jm03d04",
+        "dlc1rvblzfimc1yz-worker-1": "e01-cn-7xh4ov84n03",
+        "dlc1rvblzfimc1yz-worker-2": "e01-cn-7xh4ov84n03"
+      },
+      "physical_hosts_from_scheduling_events": [
+        "e01-cn-2rn4jm03d04",
+        "e01-cn-7xh4ov84n03"
+      ]
+    },
+    {
+      "train_loss": 4.621137084960938,
+      "train_samples_per_second": 54.04,
+      "train_steps_per_second": 3.377,
+      "method": "DoReMi A/B same-step-reuse",
+      "job_id": "dlc1rvblzfimc1yz",
+      "status": "Succeeded",
+      "bundle": "v15",
+      "training_steps": 100,
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 1,
+      "dynamic_updates": 95,
+      "nominal_tokens_per_second": 110673.92,
+      "job_wall_seconds": 259,
+      "pod_node_names": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "job_evidence": "doremi-proxy-ab-v15-job.json",
+      "log_evidence": "doremi-proxy-ab-v15-logs.json",
+      "tokenized_path": "/mnt/workspace/dataflex-4x4-speed-v10/tokenized/speed-qwen25-0.5b-c2048",
+      "scoring_timing": "same_step",
+      "reuse_proxy_loss": true,
+      "reuse_mixture_loader": true,
+      "reference_checkpoint": "/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1",
+      "timing_limitation": "first reference loading inside training interval; sequential A->B order can favor shared page cache",
+      "reference_storage_dtype": "torch.float32",
+      "proxy_training_precision": "BF16 autocast with FP32 parameter storage",
+      "scoring_autocast_context": "inside training_step BF16 autocast",
+      "train_runtime_seconds": 29.6078,
+      "train_metrics_artifact_root": "profiles/doremi-boundary-v17/root-2",
+      "proxy_loss_reuse_count": 95,
+      "pod_scheduler_node_names": {
+        "dlc1rvblzfimc1yz-master-0": "e01-cn-2rn4jm03d04",
+        "dlc1rvblzfimc1yz-worker-0": "e01-cn-2rn4jm03d04",
+        "dlc1rvblzfimc1yz-worker-1": "e01-cn-7xh4ov84n03",
+        "dlc1rvblzfimc1yz-worker-2": "e01-cn-7xh4ov84n03"
+      },
+      "physical_hosts_from_scheduling_events": [
+        "e01-cn-2rn4jm03d04",
+        "e01-cn-7xh4ov84n03"
+      ]
+    },
+    {
+      "method": "Baseline",
+      "job_id": "dlc1mlm4ujv30awz",
+      "status": "Succeeded",
+      "bundle": "v17",
+      "dataset_snapshot": "slimpajama-short-v1",
+      "sources": [
+        "slimpajama_common_crawl",
+        "slimpajama_c4",
+        "slimpajama_stackexchange",
+        "slimpajama_wikipedia",
+        "slimpajama_github",
+        "slimpajama_arxiv",
+        "slimpajama_book"
+      ],
+      "input_snapshot_sizes": [
+        32,
+        32,
+        33,
+        32,
+        33,
+        37,
+        45
+      ],
+      "training_steps": 100,
+      "global_step": 100,
+      "train_runtime_seconds": 20.0058,
+      "train_loss": 9.48649932861328,
+      "train_samples_per_second": 79.977,
+      "train_steps_per_second": 4.999,
+      "nominal_tokens_per_second": 163792.896,
+      "job_wall_seconds": 350,
+      "job_evidence": "seven-methods-v17-job.json",
+      "log_evidence": "seven-methods-v17-logs.json",
+      "policy_artifact_root": "benchmarks/seven-domain-v17/root-0/checkpoints/baseline",
+      "pod_node_names": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "pod_scheduler_node_names": {
+        "dlc1mlm4ujv30awz-master-0": "e01-cn-ejb4ov85003",
+        "dlc1mlm4ujv30awz-worker-0": "e01-cn-ejb4ov85003",
+        "dlc1mlm4ujv30awz-worker-1": "e01-cn-s8p4ov84x02",
+        "dlc1mlm4ujv30awz-worker-2": "e01-cn-s8p4ov84x02"
+      },
+      "physical_hosts_from_scheduling_events": [
+        "e01-cn-ejb4ov85003",
+        "e01-cn-s8p4ov84x02"
+      ],
+      "reuse_mixture_loader": false,
+      "dynamic_updates": 0,
+      "initial_mixture_proportions": [
+        0.13114754098360656,
+        0.13114754098360656,
+        0.13524590163934427,
+        0.13114754098360656,
+        0.13524590163934427,
+        0.15163934426229508,
+        0.18442622950819673
+      ]
+    },
+    {
+      "method": "ODM",
+      "job_id": "dlc1mlm4ujv30awz",
+      "status": "Succeeded",
+      "bundle": "v17",
+      "dataset_snapshot": "slimpajama-short-v1",
+      "sources": [
+        "slimpajama_common_crawl",
+        "slimpajama_c4",
+        "slimpajama_stackexchange",
+        "slimpajama_wikipedia",
+        "slimpajama_github",
+        "slimpajama_arxiv",
+        "slimpajama_book"
+      ],
+      "input_snapshot_sizes": [
+        32,
+        32,
+        33,
+        32,
+        33,
+        37,
+        45
+      ],
+      "training_steps": 100,
+      "global_step": 100,
+      "train_runtime_seconds": 22.6804,
+      "train_loss": 9.52266860961914,
+      "train_samples_per_second": 70.545,
+      "train_steps_per_second": 4.409,
+      "nominal_tokens_per_second": 144476.16,
+      "job_wall_seconds": 350,
+      "job_evidence": "seven-methods-v17-job.json",
+      "log_evidence": "seven-methods-v17-logs.json",
+      "policy_artifact_root": "benchmarks/seven-domain-v17/root-0/checkpoints/odm",
+      "pod_node_names": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "pod_scheduler_node_names": {
+        "dlc1mlm4ujv30awz-master-0": "e01-cn-ejb4ov85003",
+        "dlc1mlm4ujv30awz-worker-0": "e01-cn-ejb4ov85003",
+        "dlc1mlm4ujv30awz-worker-1": "e01-cn-s8p4ov84x02",
+        "dlc1mlm4ujv30awz-worker-2": "e01-cn-s8p4ov84x02"
+      },
+      "physical_hosts_from_scheduling_events": [
+        "e01-cn-ejb4ov85003",
+        "e01-cn-s8p4ov84x02"
+      ],
+      "reuse_mixture_loader": false,
+      "planning_boundaries": 10,
+      "feedback_updates": 10,
+      "policy_sync_count": 10,
+      "dynamic_update_steps": [
+        5,
+        15,
+        25,
+        35,
+        45,
+        55,
+        65,
+        75,
+        85,
+        95
+      ],
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 10,
+      "mixer_warmup_steps": 2,
+      "reward_scale": 1.0,
+      "min_exploration_rate": 0.03,
+      "policy_sync": "global_last_batch_mean",
+      "initial_mixture_proportions": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "final_domain_weights": [
+        0.5726774634052253,
+        0.07391662380940298,
+        0.05816303557346837,
+        0.06386987309408276,
+        0.10506497085871766,
+        0.06814499768563449,
+        0.05816303557346837
+      ]
+    },
+    {
+      "method": "DoReMi Stage 2 (boundary)",
+      "job_id": "dlc1mlm4ujv30awz",
+      "status": "Succeeded",
+      "bundle": "v17",
+      "dataset_snapshot": "slimpajama-short-v1",
+      "sources": [
+        "slimpajama_common_crawl",
+        "slimpajama_c4",
+        "slimpajama_stackexchange",
+        "slimpajama_wikipedia",
+        "slimpajama_github",
+        "slimpajama_arxiv",
+        "slimpajama_book"
+      ],
+      "input_snapshot_sizes": [
+        32,
+        32,
+        33,
+        32,
+        33,
+        37,
+        45
+      ],
+      "training_steps": 100,
+      "global_step": 100,
+      "train_runtime_seconds": 26.9984,
+      "train_loss": 1.3987130165100097,
+      "train_samples_per_second": 59.263,
+      "train_steps_per_second": 3.704,
+      "nominal_tokens_per_second": 121370.624,
+      "job_wall_seconds": 350,
+      "job_evidence": "seven-methods-v17-job.json",
+      "log_evidence": "seven-methods-v17-logs.json",
+      "policy_artifact_root": "benchmarks/seven-domain-v17/root-0/checkpoints/doremi/step2",
+      "pod_node_names": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "pod_scheduler_node_names": {
+        "dlc1mlm4ujv30awz-master-0": "e01-cn-ejb4ov85003",
+        "dlc1mlm4ujv30awz-worker-0": "e01-cn-ejb4ov85003",
+        "dlc1mlm4ujv30awz-worker-1": "e01-cn-s8p4ov84x02",
+        "dlc1mlm4ujv30awz-worker-2": "e01-cn-s8p4ov84x02"
+      },
+      "physical_hosts_from_scheduling_events": [
+        "e01-cn-ejb4ov85003",
+        "e01-cn-s8p4ov84x02"
+      ],
+      "reuse_mixture_loader": false,
+      "dynamic_updates": 10,
+      "dynamic_update_steps": [
+        5,
+        15,
+        25,
+        35,
+        45,
+        55,
+        65,
+        75,
+        85,
+        95
+      ],
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 10,
+      "scoring_timing": "boundary",
+      "reuse_proxy_loss": false,
+      "proxy_loss_reuse_count": 0,
+      "reference_storage_dtype": "torch.float32",
+      "proxy_training_precision": "BF16 autocast with FP32 parameter storage",
+      "scoring_autocast_context": "boundary callback outside training_step autocast",
+      "reference_checkpoint": "/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1",
+      "reference_data_limitation": "genuine 100-step reference trained on two demo domains; not seven-domain model-quality protocol",
+      "initial_mixture_proportions": [
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285,
+        0.14285714285714285
+      ],
+      "final_domain_weights": [
+        0.27263190071853693,
+        0.312022885587969,
+        0.08354754676542142,
+        0.03783024905810176,
+        0.017761410624989586,
+        0.0341838442881744,
+        0.24202216295680687
+      ]
+    },
+    {
+      "method": "DoReMi three-way no-reuse",
+      "job_id": "dlc1lcwe17u5xc6u",
+      "status": "Succeeded",
+      "bundle": "v18",
+      "training_steps": 100,
+      "train_runtime_seconds": 50.9232,
+      "train_samples_per_second": 31.42,
+      "train_loss": 4.621119194030761,
+      "reuse_mixture_loader": false,
+      "reuse_proxy_loss": false,
+      "scoring_timing": "same_step",
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 1,
+      "dynamic_updates": 95,
+      "proxy_loss_reuse_count": 0,
+      "artifact_dir": "reports/benchmarks/doremi-threeway-v18/root-0/checkpoints/doremi/step2/no-reuse",
+      "evidence": "evidence/doremi-threeway-v18-summary.json"
+    },
+    {
+      "method": "DoReMi three-way loader-only",
+      "job_id": "dlc1lcwe17u5xc6u",
+      "status": "Succeeded",
+      "bundle": "v18",
+      "training_steps": 100,
+      "train_runtime_seconds": 31.9493,
+      "train_samples_per_second": 50.079,
+      "train_loss": 4.621122436523438,
+      "reuse_mixture_loader": true,
+      "reuse_proxy_loss": false,
+      "scoring_timing": "same_step",
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 1,
+      "dynamic_updates": 95,
+      "proxy_loss_reuse_count": 0,
+      "artifact_dir": "reports/benchmarks/doremi-threeway-v18/root-0/checkpoints/doremi/step2/loader-only",
+      "evidence": "evidence/doremi-threeway-v18-summary.json"
+    },
+    {
+      "method": "DoReMi three-way loader-and-proxy",
+      "job_id": "dlc1lcwe17u5xc6u",
+      "status": "Succeeded",
+      "bundle": "v18",
+      "training_steps": 100,
+      "train_runtime_seconds": 31.2324,
+      "train_samples_per_second": 51.229,
+      "train_loss": 4.6211200714111325,
+      "reuse_mixture_loader": true,
+      "reuse_proxy_loss": true,
+      "scoring_timing": "same_step",
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 1,
+      "dynamic_updates": 95,
+      "proxy_loss_reuse_count": 95,
+      "artifact_dir": "reports/benchmarks/doremi-threeway-v18/root-0/checkpoints/doremi/step2/loader-and-proxy",
+      "evidence": "evidence/doremi-threeway-v18-summary.json"
+    },
+    {
+      "method": "DoReMi balanced r1-no-reuse",
+      "job_id": "dlc1qmuakr4vyraw",
+      "status": "Succeeded",
+      "bundle": "v19",
+      "round": 1,
+      "execution_position": 1,
+      "training_steps": 100,
+      "train_runtime_seconds": 50.9503,
+      "train_samples_per_second": 31.403,
+      "train_loss": 4.621125831604004,
+      "reuse_mixture_loader": false,
+      "reuse_proxy_loss": false,
+      "scoring_timing": "same_step",
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 1,
+      "dynamic_updates": 95,
+      "proxy_loss_reuse_count": 0,
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r1-no-reuse",
+      "evidence": "evidence/doremi-balanced-v19-records.json"
+    },
+    {
+      "method": "DoReMi balanced r1-loader-only",
+      "job_id": "dlc1qmuakr4vyraw",
+      "status": "Succeeded",
+      "bundle": "v19",
+      "round": 1,
+      "execution_position": 2,
+      "training_steps": 100,
+      "train_runtime_seconds": 32.0827,
+      "train_samples_per_second": 49.871,
+      "train_loss": 4.621124420166016,
+      "reuse_mixture_loader": true,
+      "reuse_proxy_loss": false,
+      "scoring_timing": "same_step",
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 1,
+      "dynamic_updates": 95,
+      "proxy_loss_reuse_count": 0,
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r1-loader-only",
+      "evidence": "evidence/doremi-balanced-v19-records.json"
+    },
+    {
+      "method": "DoReMi balanced r1-loader-and-proxy",
+      "job_id": "dlc1qmuakr4vyraw",
+      "status": "Succeeded",
+      "bundle": "v19",
+      "round": 1,
+      "execution_position": 3,
+      "training_steps": 100,
+      "train_runtime_seconds": 30.6491,
+      "train_samples_per_second": 52.204,
+      "train_loss": 4.621122360229492,
+      "reuse_mixture_loader": true,
+      "reuse_proxy_loss": true,
+      "scoring_timing": "same_step",
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 1,
+      "dynamic_updates": 95,
+      "proxy_loss_reuse_count": 95,
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r1-loader-and-proxy",
+      "evidence": "evidence/doremi-balanced-v19-records.json"
+    },
+    {
+      "method": "DoReMi balanced r2-loader-only",
+      "job_id": "dlc1qmuakr4vyraw",
+      "status": "Succeeded",
+      "bundle": "v19",
+      "round": 2,
+      "execution_position": 4,
+      "training_steps": 100,
+      "train_runtime_seconds": 32.0527,
+      "train_samples_per_second": 49.918,
+      "train_loss": 4.621132965087891,
+      "reuse_mixture_loader": true,
+      "reuse_proxy_loss": false,
+      "scoring_timing": "same_step",
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 1,
+      "dynamic_updates": 95,
+      "proxy_loss_reuse_count": 0,
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r2-loader-only",
+      "evidence": "evidence/doremi-balanced-v19-records.json"
+    },
+    {
+      "method": "DoReMi balanced r2-loader-and-proxy",
+      "job_id": "dlc1qmuakr4vyraw",
+      "status": "Succeeded",
+      "bundle": "v19",
+      "round": 2,
+      "execution_position": 5,
+      "training_steps": 100,
+      "train_runtime_seconds": 30.2728,
+      "train_samples_per_second": 52.853,
+      "train_loss": 4.621133079528809,
+      "reuse_mixture_loader": true,
+      "reuse_proxy_loss": true,
+      "scoring_timing": "same_step",
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 1,
+      "dynamic_updates": 95,
+      "proxy_loss_reuse_count": 95,
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r2-loader-and-proxy",
+      "evidence": "evidence/doremi-balanced-v19-records.json"
+    },
+    {
+      "method": "DoReMi balanced r2-no-reuse",
+      "job_id": "dlc1qmuakr4vyraw",
+      "status": "Succeeded",
+      "bundle": "v19",
+      "round": 2,
+      "execution_position": 6,
+      "training_steps": 100,
+      "train_runtime_seconds": 49.8486,
+      "train_samples_per_second": 32.097,
+      "train_loss": 4.621126403808594,
+      "reuse_mixture_loader": false,
+      "reuse_proxy_loss": false,
+      "scoring_timing": "same_step",
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 1,
+      "dynamic_updates": 95,
+      "proxy_loss_reuse_count": 0,
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r2-no-reuse",
+      "evidence": "evidence/doremi-balanced-v19-records.json"
+    },
+    {
+      "method": "DoReMi balanced r3-loader-and-proxy",
+      "job_id": "dlc1qmuakr4vyraw",
+      "status": "Succeeded",
+      "bundle": "v19",
+      "round": 3,
+      "execution_position": 7,
+      "training_steps": 100,
+      "train_runtime_seconds": 29.5293,
+      "train_samples_per_second": 54.184,
+      "train_loss": 4.621128883361816,
+      "reuse_mixture_loader": true,
+      "reuse_proxy_loss": true,
+      "scoring_timing": "same_step",
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 1,
+      "dynamic_updates": 95,
+      "proxy_loss_reuse_count": 95,
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r3-loader-and-proxy",
+      "evidence": "evidence/doremi-balanced-v19-records.json"
+    },
+    {
+      "method": "DoReMi balanced r3-no-reuse",
+      "job_id": "dlc1qmuakr4vyraw",
+      "status": "Succeeded",
+      "bundle": "v19",
+      "round": 3,
+      "execution_position": 8,
+      "training_steps": 100,
+      "train_runtime_seconds": 48.771,
+      "train_samples_per_second": 32.806,
+      "train_loss": 4.6211339950561525,
+      "reuse_mixture_loader": false,
+      "reuse_proxy_loss": false,
+      "scoring_timing": "same_step",
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 1,
+      "dynamic_updates": 95,
+      "proxy_loss_reuse_count": 0,
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r3-no-reuse",
+      "evidence": "evidence/doremi-balanced-v19-records.json"
+    },
+    {
+      "method": "DoReMi balanced r3-loader-only",
+      "job_id": "dlc1qmuakr4vyraw",
+      "status": "Succeeded",
+      "bundle": "v19",
+      "round": 3,
+      "execution_position": 9,
+      "training_steps": 100,
+      "train_runtime_seconds": 32.973,
+      "train_samples_per_second": 48.525,
+      "train_loss": 4.621123809814453,
+      "reuse_mixture_loader": true,
+      "reuse_proxy_loss": false,
+      "scoring_timing": "same_step",
+      "trainer_warmup_step": 5,
+      "trainer_update_step": 1,
+      "dynamic_updates": 95,
+      "proxy_loss_reuse_count": 0,
+      "artifact_dir": "reports/benchmarks/doremi-balanced-v19/root-0/checkpoints/doremi/step2/r3-loader-only",
+      "evidence": "evidence/doremi-balanced-v19-records.json"
+    }
+  ],
+  "comparison": {
+    "odm_runtime_increase_fraction": 0.08801591248135243,
+    "odm_nominal_throughput_decrease_fraction": 0.08107972252940587
+  },
+  "limitations": [
+    "two demo sources, not seven-domain SlimPajama",
+    "input pages are small and likely cached; does not characterize 100B token CPFS IO",
+    "single run per method, no repeat confidence interval yet",
+    "dynamic timings not separately instrumented in these runs",
+    "physical host placement may differ despite identical pod shape"
+  ],
+  "reference_dependency": {
+    "job_id": "dlc15nznyj09x9bd",
+    "status": "Succeeded",
+    "training_steps": 100,
+    "train_runtime_seconds": 20.14,
+    "checkpoint": "/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1",
+    "final_model_write": true,
+    "purpose": "genuine short-trained frozen reference; systems benchmark, not quality validation"
+  },
+  "provisional_v13_loader_comparison": {
+    "throughput_increase_fraction": 0.0802233570907458,
+    "valid_for_equivalence_claim": false
+  },
+  "failed_attempts": [
+    {
+      "job_id": "dlc17c01e38bkg41",
+      "status": "Failed",
+      "reason": "JobEvicted: worker-0 Preempted before training",
+      "bundle": "v13"
+    },
+    {
+      "job_id": "dlc1sf6l1n0ef1g0",
+      "status": "Stopped",
+      "reason": "Stopped before training to replace with v14 distributed sampler correction",
+      "bundle": "v13"
+    },
+    {
+      "job_id": "dlc13g9xqjneu6nx",
+      "status": "Failed",
+      "bundle": "v14",
+      "reason": "snapshot signature tokenizer path mismatch before training; v15 uses identical existing MODEL_ROOT and TOKENIZED_PATH"
+    },
+    {
+      "job_id": "dlc13q9j4brtwwg1",
+      "status": "Failed",
+      "bundle": "v14",
+      "reason": "snapshot signature tokenizer path mismatch before training; v15 uses identical existing MODEL_ROOT and TOKENIZED_PATH"
+    }
+  ],
+  "v15_paired_comparison": {
+    "odm_throughput_increase_fraction": 0.05829259633503581,
+    "doremi_throughput_increase_fraction": 0.14846771794108893,
+    "validation": "full precision train metrics and all policy JSONL rows retrieved and SHA-verified; global_step100 per variant",
+    "odm_max_console_weight_absolute_difference": 9.341e-05,
+    "doremi_max_console_alpha_absolute_difference": 6.525e-05,
+    "doremi_max_console_score_absolute_difference": 0.00030783,
+    "limitation": "single ordered pair per method, numerical closeness not bitwise equivalence; no confidence interval",
+    "exact_equivalence_evidence": "v15-exact-equivalence.json",
+    "numeric_validation": {
+      "ODM": {
+        "steps": [
+          100,
+          100
+        ],
+        "feedback_updates": [
+          9,
+          9
+        ],
+        "max_policy_weight_abs_difference": 9.341025261389024e-05,
+        "absolute_train_loss_difference": 3.219604492166184e-05,
+        "metrics": [
+          {
+            "epoch": 20.0,
+            "total_flos": 7036563032637440.0,
+            "train_loss": 9.237595291137696,
+            "train_runtime": 21.8479,
+            "train_samples_per_second": 73.234,
+            "train_steps_per_second": 4.577
+          },
+          {
+            "epoch": 20.0,
+            "total_flos": 7036563032637440.0,
+            "train_loss": 9.237563095092774,
+            "train_runtime": 20.6444,
+            "train_samples_per_second": 77.503,
+            "train_steps_per_second": 4.844
+          }
+        ],
+        "throughput_increase_fraction": 0.05829259633503581,
+        "policy_sync_counts": [
+          9,
+          9
+        ],
+        "planning_boundaries_per_variant": 10,
+        "warmup_note": "step5 is a warmup return; learned policy updates at15,...95 (9)"
+      },
+      "DoReMi": {
+        "steps": [
+          100,
+          100
+        ],
+        "feedback_updates": [
+          95,
+          95
+        ],
+        "max_policy_weight_abs_difference": 6.52545176842434e-05,
+        "absolute_train_loss_difference": 1.510620117262107e-05,
+        "metrics": [
+          {
+            "epoch": 20.0,
+            "total_flos": 7036563032637440.0,
+            "train_loss": 4.621121978759765,
+            "train_runtime": 34.0033,
+            "train_samples_per_second": 47.054,
+            "train_steps_per_second": 2.941
+          },
+          {
+            "epoch": 20.0,
+            "total_flos": 7036563032637440.0,
+            "train_loss": 4.621137084960938,
+            "train_runtime": 29.6078,
+            "train_samples_per_second": 54.04,
+            "train_steps_per_second": 3.377
+          }
+        ],
+        "throughput_increase_fraction": 0.14846771794108893,
+        "max_score_abs_difference": 0.0003078294836955653,
+        "final_proxy_loss_reuse_count": [
+          0,
+          95
+        ],
+        "max_average_weight_abs_difference": 1.420530285378696e-05
+      }
+    }
+  },
+  "actual_execution_environment": {
+    "source": "PAI public image plus infra/pai_bootstrap.sh; the repository Dockerfile was not the measured runtime",
+    "image": "dsw-registry-vpc.us-southeast-1.cr.aliyuncs.com/pai/pytorch:2.7.0-gpu-py312-cu128-ubuntu24.04-ngc25.03-deep-ep-4d7302ff-1770029761",
+    "image_digest": "not recorded",
+    "python": "3.12",
+    "transformers": "5.6.0",
+    "accelerate": "1.11.0",
+    "llamafactory": "0.9.5",
+    "torch_build": "image tag identifies PyTorch2.7.0/CUDA12.8/NGC25.03; exact torch.__version__ not separately recorded",
+    "gradient_checkpointing": true,
+    "parameter_storage_dtype": "FP32",
+    "training_autocast_dtype": "BF16",
+    "reference_storage_dtype": "FP32 (DoReMi only)",
+    "dataloader_num_workers": 4,
+    "bootstrap_timeout_seconds": 600,
+    "pai_max_running_time_minutes": 10,
+    "priority": 6,
+    "oversold_type": "AcceptQuotaOverSold",
+    "enable_tide_resource": true
+  },
+  "input_snapshots": {
+    "demo": {
+      "sources": [
+        "wiki_demo",
+        "c4_demo"
+      ],
+      "sizes": [
+        111,
+        78
+      ],
+      "manifest": "profiles/doremi-boundary-v17/root-3/dataflex_tokenized.json"
+    },
+    "slimpajama-short-v1": {
+      "source": {
+        "repository": "iankur/SlimPajama-100M",
+        "revision": "d23efbee7356c0a23cb31038619d951b1dc213a8",
+        "file": "data/train-00000-of-00001.parquet",
+        "sha256": "eaa845f9506289c2b573507bf890d98d1253413a8ae3bc95ad1d8f25230bc098",
+        "bytes": 239098908
+      },
+      "manifest": "benchmarks/seven-domain-v17/root-0/results/input_manifest.json",
+      "manifest_sha256": "c20ff20578a6e842b5e6a7043a9c5170a4ad4a0c1392f733ef2c511563f7feec",
+      "domains": [
+        "slimpajama_common_crawl",
+        "slimpajama_c4",
+        "slimpajama_stackexchange",
+        "slimpajama_wikipedia",
+        "slimpajama_github",
+        "slimpajama_arxiv",
+        "slimpajama_book"
+      ],
+      "packed_sequences_by_domain": [
+        32,
+        32,
+        33,
+        32,
+        33,
+        37,
+        45
+      ],
+      "packed_sequences_total": 244,
+      "nominal_tokens": 499712,
+      "valid_next_token_targets": 499468,
+      "sample_reuse": "100steps*16sequences=1600 sequence presentations; short snapshot sampling repeats sequences",
+      "not_paper_100b_subset": true
+    }
+  },
+  "completed_jobs": {
+    "odm_loader_ab_v15": "dlc1rlc0lni2u4pi",
+    "doremi_same_step_ab_v15": "dlc1rvblzfimc1yz",
+    "independent_profile_v17": "dlc1m1my2z1x2ctj",
+    "seven_domain_suite_v17": "dlc1mlm4ujv30awz",
+    "doremi_threeway_v18": "dlc1lcwe17u5xc6u",
+    "doremi_balanced_v19": "dlc1qmuakr4vyraw",
+    "doremi_plan_v20": {
+      "job_id": "dlc1kubrpnx8jzvu",
+      "status": "Succeeded",
+      "wall_seconds": 2477
+    }
+  },
+  "final_activity_check": {
+    "checked_after_job": "dlc1kubrpnx8jzvu",
+    "evidence": "reports/evidence/doremi-plan-v20-own-jobs-final.json",
+    "active_own_jobs": [],
+    "query_complete": true,
+    "date": "2026-11-02",
+    "own_jobs_running": 0,
+    "scope": "workspace253/us-southeast-1; own jobs created in past7d; all statuses; complete listing"
+  },
+  "profile_artifacts": {
+    "job_id": "dlc1m1my2z1x2ctj",
+    "status": "Succeeded",
+    "settings": "evidence/profile-v17-settings.json",
+    "trace": "profiles/doremi-boundary-v17/root-0/doremi/step2/profile/trace.json",
+    "operators": "profiles/doremi-boundary-v17/root-0/doremi/step2/profile/operators.json",
+    "manifest": "profiles/doremi-boundary-v17/manifest.json",
+    "all_artifact_hashes_verified": true,
+    "job_wall_seconds": 193,
+    "pod_node_names": [
+      "lingj1tl5xcbhxxr-mg1uf4phnue2mopi-0",
+      "lingj1tl5xcbhxxr-mg1uf4phnue2mopi-0",
+      "lingj1tl5xcbhxxr-mg1q2crnvsq803oc-0",
+      "lingj1tl5xcbhxxr-mg1q2crnvsq803oc-0"
+    ],
+    "not_used_for_throughput_comparison": true
+  },
+  "reproduction_commands": "reproduce_commands.sh",
+  "bundle_manifests": [
+    "evidence/v15-bundle.json",
+    "evidence/v17-bundle.json"
+  ],
+  "doremi_threeway_comparison": {
+    "evidence": "evidence/doremi-threeway-v18-summary.json",
+    "independent_check": "evidence/doremi-threeway-v18-independent-check.json",
+    "same_allocation": true,
+    "order": [
+      "no-reuse",
+      "loader-only",
+      "loader-and-proxy"
+    ],
+    "comparisons": {
+      "no-reuse_to_loader-only": {
+        "throughput_gain_percent": 59.38574156588159,
+        "runtime_reduction_percent": 37.25983441731863,
+        "absolute_train_loss_difference": 3.2424926761365214e-06,
+        "max_policy_weight_abs_difference": 9.51407323782627e-05,
+        "max_score_abs_difference": 0.0003697442379473337,
+        "max_average_weight_abs_difference": 1.340650340475591e-05
+      },
+      "no-reuse_to_loader-and-proxy": {
+        "throughput_gain_percent": 63.04583068109484,
+        "runtime_reduction_percent": 38.66764068243944,
+        "absolute_train_loss_difference": 8.773803710226957e-07,
+        "max_policy_weight_abs_difference": 0.00012173032562523556,
+        "max_score_abs_difference": 0.0005649404521097523,
+        "max_average_weight_abs_difference": 8.999432200673674e-06
+      },
+      "loader-only_to_loader-and-proxy": {
+        "throughput_gain_percent": 2.2963717326623945,
+        "runtime_reduction_percent": 2.2438676277727554,
+        "absolute_train_loss_difference": 2.3651123051138256e-06,
+        "max_policy_weight_abs_difference": 4.270034825315516e-05,
+        "max_score_abs_difference": 0.00025141594406452583,
+        "max_average_weight_abs_difference": 4.407071204137747e-06
+      }
+    },
+    "limitation": "One fixed-order triple at update1. C/B estimates proxy reuse conditional on loader reuse; no proxy-only configuration or interaction estimate. Do not combine gains with older allocation results."
+  },
+  "doremi_balanced_comparison": {
+    "evidence": "evidence/doremi-balanced-v19-records.json",
+    "independent_check": "evidence/doremi-balanced-v19-independent-check.json",
+    "same_allocation": true,
+    "execution_order": [
+      "r1-no-reuse",
+      "r1-loader-only",
+      "r1-loader-and-proxy",
+      "r2-loader-only",
+      "r2-loader-and-proxy",
+      "r2-no-reuse",
+      "r3-loader-and-proxy",
+      "r3-no-reuse",
+      "r3-loader-only"
+    ],
+    "median_groups": {
+      "no-reuse": {
+        "runtime_median": 49.8486,
+        "runtime_min": 48.771,
+        "runtime_max": 50.9503,
+        "samples_per_second_median": 32.0971902922048,
+        "samples_per_second_min": 31.403151698812373,
+        "samples_per_second_max": 32.80638084107359,
+        "train_loss_median": 4.621126403808594
+      },
+      "loader-only": {
+        "runtime_median": 32.0827,
+        "runtime_min": 32.0527,
+        "runtime_max": 32.973,
+        "samples_per_second_median": 49.87111433888045,
+        "samples_per_second_min": 48.5245503897128,
+        "samples_per_second_max": 49.91779163689798,
+        "train_loss_median": 4.621124420166016
+      },
+      "loader-and-proxy": {
+        "runtime_median": 30.2728,
+        "runtime_min": 29.5293,
+        "runtime_max": 30.6491,
+        "samples_per_second_median": 52.85272587933723,
+        "samples_per_second_min": 52.203816751552246,
+        "samples_per_second_max": 54.18347200915701,
+        "train_loss_median": 4.621128883361816
+      }
+    },
+    "gains_from_medians": {
+      "loader_from_medians_percent": 55.37532688956974,
+      "proxy_conditional_from_medians_percent": 5.978634285563289,
+      "total_from_medians_percent": 64.6646494542956,
+      "loader_runtime_reduction_percent": 35.63971706326756,
+      "total_runtime_reduction_percent": 39.27051110763391
+    },
+    "within_round_paired_gains": {
+      "loader": {
+        "round_gains_percent": [
+          58.80926480626629,
+          55.520751761942044,
+          47.911927941042684
+        ],
+        "median_percent": 55.520751761942044,
+        "min_percent": 47.911927941042684,
+        "max_percent": 58.80926480626629
+      },
+      "proxy_conditional": {
+        "round_gains_percent": [
+          4.677461980939079,
+          5.879535424539517,
+          11.661976409870878
+        ],
+        "median_percent": 5.879535424539517,
+        "min_percent": 4.677461980939079,
+        "max_percent": 11.661976409870878
+      },
+      "total": {
+        "round_gains_percent": [
+          66.23750778978828,
+          64.6646494542956,
+          65.16138208491229
+        ],
+        "median_percent": 65.16138208491229,
+        "min_percent": 64.6646494542956,
+        "max_percent": 66.23750778978828
+      }
+    },
+    "numerical_checks_across_all_nine": {
+      "max_train_loss_abs_difference": 1.1634826660333886e-05,
+      "max_policy_weight_abs_difference": 0.0001241640975968572,
+      "max_score_abs_difference": 0.0004870438494213314,
+      "max_average_weight_abs_difference": 4.5329775560654095e-05
+    },
+    "limitation": "Three measurements per configuration on one allocation; position-balanced orders do not fully balance carryover; medians and ranges are descriptive, not confidence intervals."
+  },
+  "doremi_plan_lifetime_comparison": {
+    "schema_version": 1,
+    "job_id": "dlc1kubrpnx8jzvu",
+    "protocol": {
+      "optimizer_steps": 100,
+      "excluded_startup_steps": 20,
+      "alpha_update_interval": 1,
+      "policy_warmup_steps": 0,
+      "plan_lifetimes": [
+        "10",
+        "50",
+        "full"
+      ],
+      "variants": [
+        "no-reuse",
+        "loader-only",
+        "loader-and-proxy"
+      ],
+      "repetitions_per_variant_and_lifetime": 3,
+      "note": "10/50 are chosen systems sensitivity points; complete-run loader follows fixed-uniform Stage-2 lifecycle. Finite quota plans are not iid paper domain draws."
+    },
+    "summaries": {
+      "10": {
+        "groups": {
+          "no-reuse": {
+            "steady_samples_per_second": {
+              "median": 56.534289892576076,
+              "min": 55.14897377723647,
+              "max": 56.99514028318141,
+              "values": [
+                56.534289892576076,
+                56.99514028318141,
+                55.14897377723647
+              ]
+            },
+            "steady_nominal_tokens_per_second": {
+              "median": 115782.2256999958,
+              "min": 112945.09829578029,
+              "max": 116726.04729995552,
+              "values": [
+                115782.2256999958,
+                116726.04729995552,
+                112945.09829578029
+              ]
+            },
+            "steady_runtime_seconds": {
+              "median": 22.64112634,
+              "min": 22.45805508400008,
+              "max": 23.209860716000094,
+              "values": [
+                22.64112634,
+                22.45805508400008,
+                23.209860716000094
+              ]
+            },
+            "full_runtime_seconds": {
+              "median": 30.2335,
+              "min": 29.5378,
+              "max": 33.2463,
+              "values": [
+                33.2463,
+                29.5378,
+                30.2335
+              ]
+            },
+            "full_interval_samples_per_second": {
+              "median": 52.92142821704401,
+              "min": 48.12565608804589,
+              "max": 54.16787980147472,
+              "values": [
+                48.12565608804589,
+                54.16787980147472,
+                52.92142821704401
+              ]
+            }
+          },
+          "loader-only": {
+            "steady_samples_per_second": {
+              "median": 61.00991498725009,
+              "min": 60.61892829388958,
+              "max": 61.583867892726275,
+              "values": [
+                60.61892829388958,
+                61.00991498725009,
+                61.583867892726275
+              ]
+            },
+            "steady_nominal_tokens_per_second": {
+              "median": 124948.30589388819,
+              "min": 124147.56514588586,
+              "max": 126123.76144430341,
+              "values": [
+                124147.56514588586,
+                124948.30589388819,
+                126123.76144430341
+              ]
+            },
+            "steady_runtime_seconds": {
+              "median": 20.980196419999857,
+              "min": 20.784663967999677,
+              "max": 21.11551682000001,
+              "values": [
+                21.11551682000001,
+                20.980196419999857,
+                20.784663967999677
+              ]
+            },
+            "full_runtime_seconds": {
+              "median": 27.6939,
+              "min": 27.4179,
+              "max": 28.2249,
+              "values": [
+                28.2249,
+                27.6939,
+                27.4179
+              ]
+            },
+            "full_interval_samples_per_second": {
+              "median": 57.77445574657235,
+              "min": 56.68753476540218,
+              "max": 58.356037479165074,
+              "values": [
+                56.68753476540218,
+                57.77445574657235,
+                58.356037479165074
+              ]
+            }
+          },
+          "loader-and-proxy": {
+            "steady_samples_per_second": {
+              "median": 67.4917532019223,
+              "min": 65.78049030609576,
+              "max": 67.53923370033874,
+              "values": [
+                67.53923370033874,
+                65.78049030609576,
+                67.4917532019223
+              ]
+            },
+            "steady_nominal_tokens_per_second": {
+              "median": 138223.11055753686,
+              "min": 134718.4441468841,
+              "max": 138320.35061829374,
+              "values": [
+                138320.35061829374,
+                134718.4441468841,
+                138223.11055753686
+              ]
+            },
+            "steady_runtime_seconds": {
+              "median": 18.965280041999904,
+              "min": 18.95194733300002,
+              "max": 19.45865702800006,
+              "values": [
+                18.95194733300002,
+                19.45865702800006,
+                18.965280041999904
+              ]
+            },
+            "full_runtime_seconds": {
+              "median": 25.4133,
+              "min": 25.3756,
+              "max": 25.9802,
+              "values": [
+                25.3756,
+                25.9802,
+                25.4133
+              ]
+            },
+            "full_interval_samples_per_second": {
+              "median": 62.95915918042915,
+              "min": 61.58536115965235,
+              "max": 63.05269629092514,
+              "values": [
+                63.05269629092514,
+                61.58536115965235,
+                62.95915918042915
+              ]
+            }
+          }
+        },
+        "steady_gains_from_variant_medians_percent": {
+          "loader": 7.916655720233501,
+          "proxy_conditional": 10.624237414569059,
+          "total": 19.381977433814225
+        },
+        "full_interval_gains_from_variant_medians_percent": {
+          "loader": 9.170250488374698,
+          "proxy_conditional": 8.974041151680412,
+          "total": 18.967233692594032
+        },
+        "within_round_steady_gains_percent": {
+          "loader": {
+            "median": 7.225063601355841,
+            "min": 7.044064957330054,
+            "max": 11.668202823650553,
+            "values": [
+              7.225063601355841,
+              7.044064957330054,
+              11.668202823650553
+            ]
+          },
+          "proxy_conditional": {
+            "median": 9.593235227587593,
+            "min": 7.819344314514498,
+            "max": 11.416080094485492,
+            "values": [
+              11.416080094485492,
+              7.819344314514498,
+              9.593235227587593
+            ]
+          },
+          "total": {
+            "median": 19.465962743449627,
+            "min": 15.414208964596243,
+            "max": 22.380796194942953,
+            "values": [
+              19.465962743449627,
+              15.414208964596243,
+              22.380796194942953
+            ]
+          }
+        },
+        "numerical_checks_within_lifetime": {
+          "max_train_loss_abs_difference": 2.8953552246413494e-05,
+          "max_policy_weight_abs_difference": 0.0002650152491808222,
+          "max_score_abs_difference": 0.0009791923489406162,
+          "max_average_weight_abs_difference": 8.74378472126569e-05
+        }
+      },
+      "50": {
+        "groups": {
+          "no-reuse": {
+            "steady_samples_per_second": {
+              "median": 62.98916066411825,
+              "min": 62.29119282568388,
+              "max": 63.236079232366976,
+              "values": [
+                62.29119282568388,
+                63.236079232366976,
+                62.98916066411825
+              ]
+            },
+            "steady_nominal_tokens_per_second": {
+              "median": 129001.80104011418,
+              "min": 127572.36290700058,
+              "max": 129507.49026788757,
+              "values": [
+                127572.36290700058,
+                129507.49026788757,
+                129001.80104011418
+              ]
+            },
+            "steady_runtime_seconds": {
+              "median": 20.320956598000066,
+              "min": 20.24160914999993,
+              "max": 20.548651292999978,
+              "values": [
+                20.548651292999978,
+                20.24160914999993,
+                20.320956598000066
+              ]
+            },
+            "full_runtime_seconds": {
+              "median": 26.9766,
+              "min": 26.9261,
+              "max": 27.6504,
+              "values": [
+                27.6504,
+                26.9766,
+                26.9261
+              ]
+            },
+            "full_interval_samples_per_second": {
+              "median": 59.31066183284772,
+              "min": 57.865347336747384,
+              "max": 59.421899198175744,
+              "values": [
+                57.865347336747384,
+                59.31066183284772,
+                59.421899198175744
+              ]
+            }
+          },
+          "loader-only": {
+            "steady_samples_per_second": {
+              "median": 63.33372685332231,
+              "min": 62.16872676030563,
+              "max": 63.80783064556934,
+              "values": [
+                63.80783064556934,
+                62.16872676030563,
+                63.33372685332231
+              ]
+            },
+            "steady_nominal_tokens_per_second": {
+              "median": 129707.4725956041,
+              "min": 127321.55240510593,
+              "max": 130678.437162126,
+              "values": [
+                130678.437162126,
+                127321.55240510593,
+                129707.4725956041
+              ]
+            },
+            "steady_runtime_seconds": {
+              "median": 20.21040073899985,
+              "min": 20.06023378399999,
+              "max": 20.589130044999933,
+              "values": [
+                20.06023378399999,
+                20.589130044999933,
+                20.21040073899985
+              ]
+            },
+            "full_runtime_seconds": {
+              "median": 26.8914,
+              "min": 26.6907,
+              "max": 27.3082,
+              "values": [
+                26.6907,
+                27.3082,
+                26.8914
+              ]
+            },
+            "full_interval_samples_per_second": {
+              "median": 59.49857575284292,
+              "min": 58.59046000834914,
+              "max": 59.945973691210796,
+              "values": [
+                59.945973691210796,
+                58.59046000834914,
+                59.49857575284292
+              ]
+            }
+          },
+          "loader-and-proxy": {
+            "steady_samples_per_second": {
+              "median": 67.91523836023524,
+              "min": 53.92888510489374,
+              "max": 68.63713636796659,
+              "values": [
+                67.91523836023524,
+                68.63713636796659,
+                53.92888510489374
+              ]
+            },
+            "steady_nominal_tokens_per_second": {
+              "median": 139090.40816176176,
+              "min": 110446.35669482237,
+              "max": 140568.85528159558,
+              "values": [
+                139090.40816176176,
+                140568.85528159558,
+                110446.35669482237
+              ]
+            },
+            "steady_runtime_seconds": {
+              "median": 18.847022124999967,
+              "min": 18.648796668000045,
+              "max": 23.734961282999848,
+              "values": [
+                18.847022124999967,
+                18.648796668000045,
+                23.734961282999848
+              ]
+            },
+            "full_runtime_seconds": {
+              "median": 25.2402,
+              "min": 25.0198,
+              "max": 30.0638,
+              "values": [
+                25.2402,
+                25.0198,
+                30.0638
+              ]
+            },
+            "full_interval_samples_per_second": {
+              "median": 63.39093984992195,
+              "min": 53.22015181048304,
+              "max": 63.9493521131264,
+              "values": [
+                63.39093984992195,
+                63.9493521131264,
+                53.22015181048304
+              ]
+            }
+          }
+        },
+        "steady_gains_from_variant_medians_percent": {
+          "loader": 0.5470245762464021,
+          "proxy_conditional": 7.233920589456977,
+          "total": 7.82051648915385
+        },
+        "full_interval_gains_from_variant_medians_percent": {
+          "loader": 0.3168299158839094,
+          "proxy_conditional": 6.54194499251195,
+          "total": 6.879501747212791
+        },
+        "within_round_steady_gains_percent": {
+          "loader": {
+            "median": 0.5470245762464021,
+            "min": -1.6878852784962484,
+            "max": 2.4347548202032776,
+            "values": [
+              2.4347548202032776,
+              -1.6878852784962484,
+              0.5470245762464021
+            ]
+          },
+          "proxy_conditional": {
+            "median": 6.437153047062738,
+            "min": -14.849657861141996,
+            "max": 10.40460364034832,
+            "values": [
+              6.437153047062738,
+              10.40460364034832,
+              -14.849657861141996
+            ]
+          },
+          "total": {
+            "median": 8.541100588720752,
+            "min": -14.38386456288454,
+            "max": 9.028636761363252,
+            "values": [
+              9.028636761363252,
+              8.541100588720752,
+              -14.38386456288454
+            ]
+          }
+        },
+        "numerical_checks_within_lifetime": {
+          "max_train_loss_abs_difference": 2.368927001938914e-05,
+          "max_policy_weight_abs_difference": 0.00011180032517976723,
+          "max_score_abs_difference": 0.00024721176378550425,
+          "max_average_weight_abs_difference": 5.32312503658261e-05
+        }
+      },
+      "full": {
+        "groups": {
+          "no-reuse": {
+            "steady_samples_per_second": {
+              "median": 63.18155809773894,
+              "min": 62.33079108535638,
+              "max": 64.88454352270628,
+              "values": [
+                64.88454352270628,
+                63.18155809773894,
+                62.33079108535638
+              ]
+            },
+            "steady_nominal_tokens_per_second": {
+              "median": 129395.83098416936,
+              "min": 127653.46014280987,
+              "max": 132883.54513450246,
+              "values": [
+                132883.54513450246,
+                129395.83098416936,
+                127653.46014280987
+              ]
+            },
+            "steady_runtime_seconds": {
+              "median": 20.25907620099997,
+              "min": 19.727348463999988,
+              "max": 20.535596897000005,
+              "values": [
+                19.727348463999988,
+                20.25907620099997,
+                20.535596897000005
+              ]
+            },
+            "full_runtime_seconds": {
+              "median": 26.8282,
+              "min": 26.3934,
+              "max": 27.3057,
+              "values": [
+                26.3934,
+                26.8282,
+                27.3057
+              ]
+            },
+            "full_interval_samples_per_second": {
+              "median": 59.63873834249037,
+              "min": 58.59582431506974,
+              "max": 60.62121591003812,
+              "values": [
+                60.62121591003812,
+                59.63873834249037,
+                58.59582431506974
+              ]
+            }
+          },
+          "loader-only": {
+            "steady_samples_per_second": {
+              "median": 63.08478013760029,
+              "min": 62.52128141994041,
+              "max": 63.709825067797695,
+              "values": [
+                63.08478013760029,
+                63.709825067797695,
+                62.52128141994041
+              ]
+            },
+            "steady_nominal_tokens_per_second": {
+              "median": 129197.6297218054,
+              "min": 128043.58434803796,
+              "max": 130477.72173884968,
+              "values": [
+                129197.6297218054,
+                130477.72173884968,
+                128043.58434803796
+              ]
+            },
+            "steady_runtime_seconds": {
+              "median": 20.290155520999974,
+              "min": 20.091092678999985,
+              "max": 20.473028877999923,
+              "values": [
+                20.290155520999974,
+                20.091092678999985,
+                20.473028877999923
+              ]
+            },
+            "full_runtime_seconds": {
+              "median": 27.1802,
+              "min": 27.0729,
+              "max": 27.2859,
+              "values": [
+                27.0729,
+                27.1802,
+                27.2859
+              ]
+            },
+            "full_interval_samples_per_second": {
+              "median": 58.866380674167225,
+              "min": 58.638344346347374,
+              "max": 59.09969009600006,
+              "values": [
+                59.09969009600006,
+                58.866380674167225,
+                58.638344346347374
+              ]
+            }
+          },
+          "loader-and-proxy": {
+            "steady_samples_per_second": {
+              "median": 66.43155154163432,
+              "min": 66.40232443938869,
+              "max": 68.87429475573337,
+              "values": [
+                68.87429475573337,
+                66.43155154163432,
+                66.40232443938869
+              ]
+            },
+            "steady_nominal_tokens_per_second": {
+              "median": 136051.8175572671,
+              "min": 135991.96045186804,
+              "max": 141054.55565974195,
+              "values": [
+                141054.55565974195,
+                136051.8175572671,
+                135991.96045186804
+              ]
+            },
+            "steady_runtime_seconds": {
+              "median": 19.26795280700003,
+              "min": 18.584582310999963,
+              "max": 19.276433630999918,
+              "values": [
+                18.584582310999963,
+                19.26795280700003,
+                19.276433630999918
+              ]
+            },
+            "full_runtime_seconds": {
+              "median": 25.7797,
+              "min": 24.9747,
+              "max": 25.791,
+              "values": [
+                24.9747,
+                25.7797,
+                25.791
+              ]
+            },
+            "full_interval_samples_per_second": {
+              "median": 62.064337443802685,
+              "min": 62.037144740413325,
+              "max": 64.06483361161496,
+              "values": [
+                64.06483361161496,
+                62.064337443802685,
+                62.037144740413325
+              ]
+            }
+          }
+        },
+        "steady_gains_from_variant_medians_percent": {
+          "loader": -0.15317438039268438,
+          "proxy_conditional": 5.3051962719598444,
+          "total": 5.143895690048961
+        },
+        "full_interval_gains_from_variant_medians_percent": {
+          "loader": -1.2950603748316913,
+          "proxy_conditional": 5.4325690368778545,
+          "total": 4.067153613114183
+        },
+        "within_round_steady_gains_percent": {
+          "loader": {
+            "median": 0.3056119315462791,
+            "min": -2.773793707088601,
+            "max": 0.8361094375696654,
+            "values": [
+              -2.773793707088601,
+              0.8361094375696654,
+              0.3056119315462791
+            ]
+          },
+          "proxy_conditional": {
+            "median": 6.207555141712873,
+            "min": 4.272067096307763,
+            "max": 9.177355624454918,
+            "values": [
+              9.177355624454918,
+              4.272067096307763,
+              6.207555141712873
+            ]
+          },
+          "total": {
+            "median": 6.149001004578047,
+            "min": 5.143895690048961,
+            "max": 6.532138102429519,
+            "values": [
+              6.149001004578047,
+              5.143895690048961,
+              6.532138102429519
+            ]
+          }
+        },
+        "numerical_checks_within_lifetime": {
+          "max_train_loss_abs_difference": 2.2811889648366446e-05,
+          "max_policy_weight_abs_difference": 0.00018566112834428328,
+          "max_score_abs_difference": 0.00047067736321443343,
+          "max_average_weight_abs_difference": 6.999405247037904e-05
+        }
+      }
+    },
+    "records": [
+      {
+        "window": "10",
+        "round": 1,
+        "variant": "no-reuse",
+        "metrics": {
+          "epoch": 10.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.624364776611328,
+          "train_runtime": 33.2463,
+          "train_samples_per_second": 48.126,
+          "train_steps_per_second": 3.008
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 22.64112634,
+          "samples_per_second": 56.534289892576076,
+          "nominal_tokens_per_second": 115782.2256999958,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "10",
+          "sampling_plan_builds": 10,
+          "reuse_loader": false,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 48.12565608804589,
+        "average_weights": [
+          0.5869899993304368,
+          0.41301000066956317
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r1-no-reuse"
+      },
+      {
+        "window": "10",
+        "round": 1,
+        "variant": "loader-only",
+        "metrics": {
+          "epoch": 10.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.624379234313965,
+          "train_runtime": 28.2249,
+          "train_samples_per_second": 56.688,
+          "train_steps_per_second": 3.543
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 21.11551682000001,
+          "samples_per_second": 60.61892829388958,
+          "nominal_tokens_per_second": 124147.56514588586,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "10",
+          "sampling_plan_builds": 10,
+          "reuse_loader": true,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 56.68753476540218,
+        "average_weights": [
+          0.5869218023807157,
+          0.41307819761928427
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r1-loader-only"
+      },
+      {
+        "window": "10",
+        "round": 1,
+        "variant": "loader-and-proxy",
+        "metrics": {
+          "epoch": 10.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.624368019104004,
+          "train_runtime": 25.3756,
+          "train_samples_per_second": 63.053,
+          "train_steps_per_second": 3.941
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 18.95194733300002,
+          "samples_per_second": 67.53923370033874,
+          "nominal_tokens_per_second": 138320.35061829374,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "10",
+          "sampling_plan_builds": 10,
+          "reuse_loader": true,
+          "reuse_proxy_loss": true,
+          "proxy_loss_reuse_count": 100,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 63.05269629092514,
+        "average_weights": [
+          0.5869299768349321,
+          0.413070023165068
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r1-loader-and-proxy"
+      },
+      {
+        "window": "10",
+        "round": 2,
+        "variant": "no-reuse",
+        "metrics": {
+          "epoch": 10.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.624369926452637,
+          "train_runtime": 29.5378,
+          "train_samples_per_second": 54.168,
+          "train_steps_per_second": 3.385
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 22.45805508400008,
+          "samples_per_second": 56.99514028318141,
+          "nominal_tokens_per_second": 116726.04729995552,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "10",
+          "sampling_plan_builds": 10,
+          "reuse_loader": false,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 54.16787980147472,
+        "average_weights": [
+          0.5869025614832243,
+          0.41309743851677583
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r2-no-reuse"
+      },
+      {
+        "window": "10",
+        "round": 2,
+        "variant": "loader-only",
+        "metrics": {
+          "epoch": 10.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.624383125305176,
+          "train_runtime": 27.6939,
+          "train_samples_per_second": 57.774,
+          "train_steps_per_second": 3.611
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 20.980196419999857,
+          "samples_per_second": 61.00991498725009,
+          "nominal_tokens_per_second": 124948.30589388819,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "10",
+          "sampling_plan_builds": 10,
+          "reuse_loader": true,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 57.77445574657235,
+        "average_weights": [
+          0.5869338304434132,
+          0.4130661695565869
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r2-loader-only"
+      },
+      {
+        "window": "10",
+        "round": 2,
+        "variant": "loader-and-proxy",
+        "metrics": {
+          "epoch": 10.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.624378395080567,
+          "train_runtime": 25.9802,
+          "train_samples_per_second": 61.585,
+          "train_steps_per_second": 3.849
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 19.45865702800006,
+          "samples_per_second": 65.78049030609576,
+          "nominal_tokens_per_second": 134718.4441468841,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "10",
+          "sampling_plan_builds": 10,
+          "reuse_loader": true,
+          "reuse_proxy_loss": true,
+          "proxy_loss_reuse_count": 100,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 61.58536115965235,
+        "average_weights": [
+          0.5869641537971525,
+          0.41303584620284756
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r2-loader-and-proxy"
+      },
+      {
+        "window": "10",
+        "round": 3,
+        "variant": "no-reuse",
+        "metrics": {
+          "epoch": 10.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.624375686645508,
+          "train_runtime": 30.2335,
+          "train_samples_per_second": 52.921,
+          "train_steps_per_second": 3.308
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 23.209860716000094,
+          "samples_per_second": 55.14897377723647,
+          "nominal_tokens_per_second": 112945.09829578029,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "10",
+          "sampling_plan_builds": 10,
+          "reuse_loader": false,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 52.92142821704401,
+        "average_weights": [
+          0.5869504389084936,
+          0.41304956109150637
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r3-no-reuse"
+      },
+      {
+        "window": "10",
+        "round": 3,
+        "variant": "loader-only",
+        "metrics": {
+          "epoch": 10.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.6243541717529295,
+          "train_runtime": 27.4179,
+          "train_samples_per_second": 58.356,
+          "train_steps_per_second": 3.647
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 20.784663967999677,
+          "samples_per_second": 61.583867892726275,
+          "nominal_tokens_per_second": 126123.76144430341,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "10",
+          "sampling_plan_builds": 10,
+          "reuse_loader": true,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 58.356037479165074,
+        "average_weights": [
+          0.5869152038475512,
+          0.4130847961524488
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r3-loader-only"
+      },
+      {
+        "window": "10",
+        "round": 3,
+        "variant": "loader-and-proxy",
+        "metrics": {
+          "epoch": 10.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.624361228942871,
+          "train_runtime": 25.4133,
+          "train_samples_per_second": 62.959,
+          "train_steps_per_second": 3.935
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 18.965280041999904,
+          "samples_per_second": 67.4917532019223,
+          "nominal_tokens_per_second": 138223.11055753686,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "10",
+          "sampling_plan_builds": 10,
+          "reuse_loader": true,
+          "reuse_proxy_loss": true,
+          "proxy_loss_reuse_count": 100,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 62.95915918042915,
+        "average_weights": [
+          0.5869096066123528,
+          0.41309039338764725
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w10/r3-loader-and-proxy"
+      },
+      {
+        "window": "50",
+        "round": 1,
+        "variant": "no-reuse",
+        "metrics": {
+          "epoch": 2.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.637182121276855,
+          "train_runtime": 27.6504,
+          "train_samples_per_second": 57.865,
+          "train_steps_per_second": 3.617
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 20.548651292999978,
+          "samples_per_second": 62.29119282568388,
+          "nominal_tokens_per_second": 127572.36290700058,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "50",
+          "sampling_plan_builds": 2,
+          "reuse_loader": false,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 57.865347336747384,
+        "average_weights": [
+          0.5723000142977418,
+          0.42769998570225815
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r1-no-reuse"
+      },
+      {
+        "window": "50",
+        "round": 1,
+        "variant": "loader-only",
+        "metrics": {
+          "epoch": 2.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.637174415588379,
+          "train_runtime": 26.6907,
+          "train_samples_per_second": 59.946,
+          "train_steps_per_second": 3.747
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 20.06023378399999,
+          "samples_per_second": 63.80783064556934,
+          "nominal_tokens_per_second": 130678.437162126,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "50",
+          "sampling_plan_builds": 2,
+          "reuse_loader": true,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 59.945973691210796,
+        "average_weights": [
+          0.5722946718703108,
+          0.42770532812968926
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r1-loader-only"
+      },
+      {
+        "window": "50",
+        "round": 1,
+        "variant": "loader-and-proxy",
+        "metrics": {
+          "epoch": 2.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.637164306640625,
+          "train_runtime": 25.2402,
+          "train_samples_per_second": 63.391,
+          "train_steps_per_second": 3.962
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 18.847022124999967,
+          "samples_per_second": 67.91523836023524,
+          "nominal_tokens_per_second": 139090.40816176176,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "50",
+          "sampling_plan_builds": 2,
+          "reuse_loader": true,
+          "reuse_proxy_loss": true,
+          "proxy_loss_reuse_count": 100,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 63.39093984992195,
+        "average_weights": [
+          0.5722935169685569,
+          0.42770648303144315
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r1-loader-and-proxy"
+      },
+      {
+        "window": "50",
+        "round": 2,
+        "variant": "no-reuse",
+        "metrics": {
+          "epoch": 2.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.6371856307983395,
+          "train_runtime": 26.9766,
+          "train_samples_per_second": 59.311,
+          "train_steps_per_second": 3.707
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 20.24160914999993,
+          "samples_per_second": 63.236079232366976,
+          "nominal_tokens_per_second": 129507.49026788757,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "50",
+          "sampling_plan_builds": 2,
+          "reuse_loader": false,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 59.31066183284772,
+        "average_weights": [
+          0.5722845509667698,
+          0.4277154490332303
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r2-no-reuse"
+      },
+      {
+        "window": "50",
+        "round": 2,
+        "variant": "loader-only",
+        "metrics": {
+          "epoch": 2.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.637172508239746,
+          "train_runtime": 27.3082,
+          "train_samples_per_second": 58.591,
+          "train_steps_per_second": 3.662
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 20.589130044999933,
+          "samples_per_second": 62.16872676030563,
+          "nominal_tokens_per_second": 127321.55240510593,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "50",
+          "sampling_plan_builds": 2,
+          "reuse_loader": true,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 58.59046000834914,
+        "average_weights": [
+          0.5723123131677164,
+          0.42768768683228364
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r2-loader-only"
+      },
+      {
+        "window": "50",
+        "round": 2,
+        "variant": "loader-and-proxy",
+        "metrics": {
+          "epoch": 2.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.637173156738282,
+          "train_runtime": 25.0198,
+          "train_samples_per_second": 63.949,
+          "train_steps_per_second": 3.997
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 18.648796668000045,
+          "samples_per_second": 68.63713636796659,
+          "nominal_tokens_per_second": 140568.85528159558,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "50",
+          "sampling_plan_builds": 2,
+          "reuse_loader": true,
+          "reuse_proxy_loss": true,
+          "proxy_loss_reuse_count": 100,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 63.9493521131264,
+        "average_weights": [
+          0.5723325576187931,
+          0.427667442381207
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r2-loader-and-proxy"
+      },
+      {
+        "window": "50",
+        "round": 3,
+        "variant": "no-reuse",
+        "metrics": {
+          "epoch": 2.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.63717056274414,
+          "train_runtime": 26.9261,
+          "train_samples_per_second": 59.422,
+          "train_steps_per_second": 3.714
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 20.320956598000066,
+          "samples_per_second": 62.98916066411825,
+          "nominal_tokens_per_second": 129001.80104011418,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "50",
+          "sampling_plan_builds": 2,
+          "reuse_loader": false,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 59.421899198175744,
+        "average_weights": [
+          0.5722793263684273,
+          0.42772067363157285
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r3-no-reuse"
+      },
+      {
+        "window": "50",
+        "round": 3,
+        "variant": "loader-only",
+        "metrics": {
+          "epoch": 2.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.637165336608887,
+          "train_runtime": 26.8914,
+          "train_samples_per_second": 59.498,
+          "train_steps_per_second": 3.719
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 20.21040073899985,
+          "samples_per_second": 63.33372685332231,
+          "nominal_tokens_per_second": 129707.4725956041,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "50",
+          "sampling_plan_builds": 2,
+          "reuse_loader": true,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 59.49857575284292,
+        "average_weights": [
+          0.5722842581823824,
+          0.4277157418176177
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r3-loader-only"
+      },
+      {
+        "window": "50",
+        "round": 3,
+        "variant": "loader-and-proxy",
+        "metrics": {
+          "epoch": 2.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.63716194152832,
+          "train_runtime": 30.0638,
+          "train_samples_per_second": 53.22,
+          "train_steps_per_second": 3.326
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 23.734961282999848,
+          "samples_per_second": 53.92888510489374,
+          "nominal_tokens_per_second": 110446.35669482237,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "50",
+          "sampling_plan_builds": 2,
+          "reuse_loader": true,
+          "reuse_proxy_loss": true,
+          "proxy_loss_reuse_count": 100,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 53.22015181048304,
+        "average_weights": [
+          0.5722909602973498,
+          0.42770903970265023
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/w50/r3-loader-and-proxy"
+      },
+      {
+        "window": "full",
+        "round": 1,
+        "variant": "no-reuse",
+        "metrics": {
+          "epoch": 1.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.641154556274414,
+          "train_runtime": 26.3934,
+          "train_samples_per_second": 60.621,
+          "train_steps_per_second": 3.789
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 19.727348463999988,
+          "samples_per_second": 64.88454352270628,
+          "nominal_tokens_per_second": 132883.54513450246,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "full",
+          "sampling_plan_builds": 1,
+          "reuse_loader": false,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 60.62121591003812,
+        "average_weights": [
+          0.5410838639375664,
+          0.45891613606243353
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r1-no-reuse"
+      },
+      {
+        "window": "full",
+        "round": 1,
+        "variant": "loader-only",
+        "metrics": {
+          "epoch": 1.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.6411503982543945,
+          "train_runtime": 27.0729,
+          "train_samples_per_second": 59.1,
+          "train_steps_per_second": 3.694
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 20.290155520999974,
+          "samples_per_second": 63.08478013760029,
+          "nominal_tokens_per_second": 129197.6297218054,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "full",
+          "sampling_plan_builds": 1,
+          "reuse_loader": true,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 59.09969009600006,
+        "average_weights": [
+          0.5410476818741626,
+          0.4589523181258375
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r1-loader-only"
+      },
+      {
+        "window": "full",
+        "round": 1,
+        "variant": "loader-and-proxy",
+        "metrics": {
+          "epoch": 1.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.64115608215332,
+          "train_runtime": 24.9747,
+          "train_samples_per_second": 64.065,
+          "train_steps_per_second": 4.004
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 18.584582310999963,
+          "samples_per_second": 68.87429475573337,
+          "nominal_tokens_per_second": 141054.55565974195,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "full",
+          "sampling_plan_builds": 1,
+          "reuse_loader": true,
+          "reuse_proxy_loss": true,
+          "proxy_loss_reuse_count": 100,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 64.06483361161496,
+        "average_weights": [
+          0.5410845367486451,
+          0.45891546325135496
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r1-loader-and-proxy"
+      },
+      {
+        "window": "full",
+        "round": 2,
+        "variant": "no-reuse",
+        "metrics": {
+          "epoch": 1.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.641153831481933,
+          "train_runtime": 26.8282,
+          "train_samples_per_second": 59.639,
+          "train_steps_per_second": 3.727
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 20.25907620099997,
+          "samples_per_second": 63.18155809773894,
+          "nominal_tokens_per_second": 129395.83098416936,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "full",
+          "sampling_plan_builds": 1,
+          "reuse_loader": false,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 59.63873834249037,
+        "average_weights": [
+          0.541091624678083,
+          0.4589083753219169
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r2-no-reuse"
+      },
+      {
+        "window": "full",
+        "round": 2,
+        "variant": "loader-only",
+        "metrics": {
+          "epoch": 1.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.641148796081543,
+          "train_runtime": 27.1802,
+          "train_samples_per_second": 58.866,
+          "train_steps_per_second": 3.679
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 20.091092678999985,
+          "samples_per_second": 63.709825067797695,
+          "nominal_tokens_per_second": 130477.72173884968,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "full",
+          "sampling_plan_builds": 1,
+          "reuse_loader": true,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 58.866380674167225,
+        "average_weights": [
+          0.5410860540332022,
+          0.4589139459667978
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r2-loader-only"
+      },
+      {
+        "window": "full",
+        "round": 2,
+        "variant": "loader-and-proxy",
+        "metrics": {
+          "epoch": 1.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.6411518859863286,
+          "train_runtime": 25.7797,
+          "train_samples_per_second": 62.064,
+          "train_steps_per_second": 3.879
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 19.26795280700003,
+          "samples_per_second": 66.43155154163432,
+          "nominal_tokens_per_second": 136051.8175572671,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "full",
+          "sampling_plan_builds": 1,
+          "reuse_loader": true,
+          "reuse_proxy_loss": true,
+          "proxy_loss_reuse_count": 100,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 62.064337443802685,
+        "average_weights": [
+          0.54108805098537,
+          0.45891194901462995
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r2-loader-and-proxy"
+      },
+      {
+        "window": "full",
+        "round": 3,
+        "variant": "no-reuse",
+        "metrics": {
+          "epoch": 1.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.641151084899902,
+          "train_runtime": 27.3057,
+          "train_samples_per_second": 58.596,
+          "train_steps_per_second": 3.662
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 20.535596897000005,
+          "samples_per_second": 62.33079108535638,
+          "nominal_tokens_per_second": 127653.46014280987,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "full",
+          "sampling_plan_builds": 1,
+          "reuse_loader": false,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 58.59582431506974,
+        "average_weights": [
+          0.5410957953325568,
+          0.45890420466744314
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r3-no-reuse"
+      },
+      {
+        "window": "full",
+        "round": 3,
+        "variant": "loader-only",
+        "metrics": {
+          "epoch": 1.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.6411663436889645,
+          "train_runtime": 27.2859,
+          "train_samples_per_second": 58.638,
+          "train_steps_per_second": 3.665
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 20.473028877999923,
+          "samples_per_second": 62.52128141994041,
+          "nominal_tokens_per_second": 128043.58434803796,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "full",
+          "sampling_plan_builds": 1,
+          "reuse_loader": true,
+          "reuse_proxy_loss": false,
+          "proxy_loss_reuse_count": 0,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 58.638344346347374,
+        "average_weights": [
+          0.54108664360284,
+          0.4589133563971601
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r3-loader-only"
+      },
+      {
+        "window": "full",
+        "round": 3,
+        "variant": "loader-and-proxy",
+        "metrics": {
+          "epoch": 1.0,
+          "total_flos": 7036563032637440.0,
+          "train_loss": 4.641143531799316,
+          "train_runtime": 25.791,
+          "train_samples_per_second": 62.037,
+          "train_steps_per_second": 3.877
+        },
+        "timing": {
+          "start_completed_step": 20,
+          "end_completed_step": 100,
+          "measured_optimizer_steps": 80,
+          "global_batch_size": 16,
+          "world_size": 16,
+          "max_rank_elapsed_seconds": 19.276433630999918,
+          "samples_per_second": 66.40232443938869,
+          "nominal_tokens_per_second": 135991.96045186804,
+          "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration",
+          "sampling_plan_steps": "full",
+          "sampling_plan_builds": 1,
+          "reuse_loader": true,
+          "reuse_proxy_loss": true,
+          "proxy_loss_reuse_count": 100,
+          "weight_updates": 100,
+          "policy_warmup_steps": 0,
+          "policy_update_steps": 1
+        },
+        "full_interval_samples_per_second": 62.037144740413325,
+        "average_weights": [
+          0.5410258012800865,
+          0.4589741987199135
+        ],
+        "artifact_dir": "reports/benchmarks/doremi-plan-v20/root-0/checkpoints/doremi/step2/wfull/r3-loader-and-proxy"
+      }
+    ],
+    "allocation": {
+      "status": "Succeeded",
+      "wall_seconds": 2477,
+      "world_size": 16,
+      "pods": 4,
+      "gpus_per_pod": 4,
+      "physical_hosts": [
+        "e01-cn-bd84pdd8f01",
+        "e01-cn-qiz4pdd8t01"
+      ],
+      "scheduler_pod_node_mapping": {
+        "dlc1kubrpnx8jzvu-master-0": "e01-cn-bd84pdd8f01",
+        "dlc1kubrpnx8jzvu-worker-0": "e01-cn-bd84pdd8f01",
+        "dlc1kubrpnx8jzvu-worker-1": "e01-cn-qiz4pdd8t01",
+        "dlc1kubrpnx8jzvu-worker-2": "e01-cn-qiz4pdd8t01"
+      }
+    },
+    "evidence": {
+      "job": "reports/evidence/doremi-plan-v20-job.json",
+      "logs": "reports/evidence/doremi-plan-v20-logs.json",
+      "pod_events": "reports/evidence/doremi-plan-v20-pod-events.json",
+      "independent_check": "reports/evidence/doremi-plan-v20-independent-check.json",
+      "paper_protocol": "reports/evidence/official-doremi-plan-protocol.json",
+      "reproduce": "reports/reproduce_doremi_plan_sweep.sh"
+    },
+    "final_activity": {
+      "active_own_jobs": [],
+      "query_evidence": "doremi-plan-v20-own-jobs-final.json",
+      "own_query_complete": true
+    }
+  },
+  "odm_forward_prefetch_comparison": {
+    "scope": "Completed single-node 4 x H200 ODM forward-feedback CPU-prefetch speed comparison; prior RTX 5090 result retained under local_comparison",
+    "summary": "reports/evidence/odm-forward-1x4-v22-summary.json",
+    "validation": "reports/evidence/odm-forward-1x4-v22-validation.json",
+    "cloud_force_idle_job": "dlcsa43yjole2nas",
+    "cloud_status_at_write": "Succeeded",
+    "median_throughput_gain_percent": {
+      "1": 8.557296094412937,
+      "10": 1.4756401678082343
+    },
+    "limitations": [
+      "two pretokenized demo domains, not full SlimPajama or paper reproduction",
+      "100 optimizer steps per run, 20 excluded; three repetitions per variant and update window",
+      "GPU trajectories are not bitwise identical; largest train-loss difference 6.81e-5 and policy-weight difference 6.53e-4",
+      "small speed-only experiment on AcceptQuotaOverSold resources; not a training-quality result",
+      "single-node four-GPU DDP; does not establish multi-node, FSDP, DeepSpeed, or accumulation>1 performance"
+    ],
+    "active_cloud_job": null,
+    "local_comparison": {
+      "scope": "Single RTX 5090 speed experiment; not a 16-GPU result",
+      "summary": "reports/evidence/odm-forward-local-v21-summary.json",
+      "validation": "reports/evidence/odm-forward-local-validation.json",
+      "median_throughput_gain_percent": {
+        "1": 5.29734827175099,
+        "10": 0.9233982026269238
+      },
+      "limitations": [
+        "global_batch=1 with U=1 degenerates to the final domain under preserved finite-plan rounding",
+        "two demo domains, not full SlimPajama",
+        "CPU/DDP tests are exact; GPU loss/reward trajectories are not bitwise identical",
+        "cloud 16-GPU comparison has not run"
+      ]
+    },
+    "cloud_job_id": "dlcn13x8rzr75yzo",
+    "cloud_force_idle_job_final_status": "Stopped",
+    "paired_gain_percent": {
+      "1": [
+        11.132942688666736,
+        3.868841625273789,
+        6.031754781745202
+      ],
+      "10": [
+        2.2965092762984085,
+        0.24188215112945777,
+        4.705461495861063
+      ]
+    },
+    "final_cloud_job": {
+      "job_id": "dlcn13x8rzr75yzo",
+      "status": "Succeeded",
+      "priority": 5,
+      "oversold_type": "AcceptQuotaOverSold",
+      "enable_tide_resource": true,
+      "pods": 1,
+      "gpus_per_pod": 4,
+      "replaces": "dlc12ag6q3ycm6xc",
+      "replaced_job_status": "Stopped",
+      "workspace_root": "/mnt/workspace/dataflex-odm-forward-1x4-v22",
+      "bundle": "v22",
+      "requested_change": "User selected single-node four-GPU speed experiment after eight-GPU request exceeded current aggregate usage limit",
+      "node_name": "lingj1tl5xcbhxxr-mg1q2crnvsq803oc-0",
+      "resources_released": true,
+      "finished_utc": "2026-11-08T08:16:39Z",
+      "summary": "reports/evidence/odm-forward-1x4-v22-summary.json",
+      "validation": "reports/evidence/odm-forward-1x4-v22-validation.json"
+    }
+  }
+}

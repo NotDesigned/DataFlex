@@ -1,0 +1,2 @@
+visible_gpus 4
+['NVIDIA H200', 'NVIDIA H200', 'NVIDIA H200', 'NVIDIA H200']

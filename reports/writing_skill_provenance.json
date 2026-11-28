@@ -1,0 +1,55 @@
+{
+  "purpose": "writing guidance for the DataFlex external technical report; excluded from the report body",
+  "reviewed_at_utc": "2026-11-01T16:51:13.779191+00:00",
+  "installer_skill": "/home/luocheng/.codex/skills/.system/skill-installer/SKILL.md",
+  "selected": {
+    "name": "systems-paper-writing",
+    "version": "1.1.0",
+    "repository": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+    "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+    "path": "20-ml-paper-writing/systems-paper-writing",
+    "source": "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/773a52944ba4747a18bd4ae9ade53fff041adcbc/20-ml-paper-writing/systems-paper-writing/SKILL.md",
+    "license": "MIT",
+    "installed_path": "/home/luocheng/.codex/skills/systems-paper-writing",
+    "skill_md_sha256": "ee31b50b25192efcfcbe3252d7e15d88ec27bbd94817640b0357090f94c0e297",
+    "upstream_pinned_content_verified": true,
+    "installed_file_count": 16,
+    "installed_bytes": 156824,
+    "installer_command": [
+      "python3",
+      "/home/luocheng/.codex/skills/.system/skill-installer/scripts/install-skill-from-github.py",
+      "--repo",
+      "Orchestra-Research/AI-Research-SKILLs",
+      "--path",
+      "20-ml-paper-writing/systems-paper-writing",
+      "--ref",
+      "773a52944ba4747a18bd4ae9ade53fff041adcbc"
+    ],
+    "selection_reason": "Systems architecture walkthrough, design tradeoffs, end-to-end performance, ablation structure, readable figures and evidence-calibrated claims match the requested external technical report.",
+    "documents_read": [
+      "SKILL.md",
+      "references/section-blueprints.md",
+      "references/reviewer-guidelines.md",
+      "references/checklist.md",
+      "references/writing-patterns.md"
+    ]
+  },
+  "alternative_reviewed": {
+    "name": "ml-paper-writing",
+    "repository": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+    "commit": "773a52944ba4747a18bd4ae9ade53fff041adcbc",
+    "path": "20-ml-paper-writing/ml-paper-writing",
+    "installed": false,
+    "decision": "More focused on ML conference submissions and citation tooling; its own guidance directs systems architecture/performance writing to systems-paper-writing. One relevant installed skill is sufficient."
+  },
+  "review_scope": {
+    "content": "Reviewed selected SKILL.md and relevant reference documents; inventoried full selected tree (16 regular text/LaTeX/BibTeX files), no executables or symlinks. Templates were not executed or adopted.",
+    "network": "Public GitHub reads and skill download only; no experiment data, source code, report draft or credentials sent to any service.",
+    "constraints": "User report requirements take precedence. Do not import venue page budgets, mandatory new experiments, infrastructure inventories, promotional citations, or unsupported claims into the report."
+  },
+  "application": {
+    "report_file_edited_by_this_task": false,
+    "advice_sent_to": "/root/review_report",
+    "pattern": "Explain the original pipeline first; connect observed redundant work to design mechanism and matched A/B evidence; keep headline configuration in a compact table and low-level experiment detail in prose; keep provenance outside body."
+  }
+}

@@ -3,8 +3,35 @@ import sys
 import random
 import importlib
 import subprocess
+import re
+import socket
 from omegaconf import OmegaConf
 from pathlib import Path
+
+
+def _distributed_node_rank():
+    """Resolve a DLC node rank, including PAI images without NODE_RANK.
+
+    PAI normally injects NODE_RANK.  Some PyTorchJob/public-image
+    combinations only expose the pod hostname (master-0, worker-0, ...), so
+    use that stable ordinal before falling back to generic rank variables.
+    """
+    for key in ("NODE_RANK", "PAI_NODE_RANK", "DLC_NODE_RANK"):
+        value = os.getenv(key)
+        if value is not None and value != "":
+            return value
+
+    hostname = os.getenv("HOSTNAME", "") or socket.gethostname()
+    match = re.search(r"-(master|worker)-(\d+)$", hostname)
+    if match:
+        index = int(match.group(2))
+        return str(index if match.group(1) == "master" else index + 1)
+
+    for key in ("RANK", "PAI_RANK", "DLC_RANK"):
+        value = os.getenv(key)
+        if value is not None and value != "":
+            return value
+    return "0"
 
 def uncache(exclude):
     """Remove package modules from cache except excluded ones.
@@ -279,7 +306,7 @@ def main():
             )
             .format(
                 nnodes=os.getenv("NNODES", "1"),
-                node_rank=os.getenv("NODE_RANK", "0"),
+                node_rank=_distributed_node_rank(),
                 nproc_per_node=os.getenv("NPROC_PER_NODE", str(get_device_count())),
                 master_addr=master_addr,
                 master_port=master_port,

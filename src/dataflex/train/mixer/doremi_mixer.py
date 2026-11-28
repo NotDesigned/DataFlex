@@ -1,5 +1,6 @@
 from dataflex.core.registry import register_mixer
 from dataflex.utils.logging import logger
+from dataflex.train.hooks import performance_scope
 from .base_mixer import Mixer
 import numpy as np
 import torch
@@ -8,8 +9,9 @@ from contextlib import nullcontext
 
 @register_mixer("doremi")
 class DoremiMixer(Mixer):
-    def __init__(self, mixture_manager, reference_model_path=None, reweight_eta=1.0, reweight_eps=1e-3, 
-                 accelerator=None, output_dir=None, dataset=None, data_collator=None, **kwargs):
+    def __init__(self, mixture_manager, reference_model_path=None, reweight_eta=1.0, reweight_eps=1e-3,
+                 accelerator=None, output_dir=None, dataset=None, data_collator=None,
+                 scoring_timing="boundary", reuse_proxy_loss=False, **kwargs):
         super().__init__(mixture_manager)
         self.reference_model_path = reference_model_path
         self.reweight_eta = float(reweight_eta)
@@ -18,6 +20,19 @@ class DoremiMixer(Mixer):
         self.output_dir = output_dir
         self.dataset = dataset
         self.data_collator = data_collator
+        # A loss from a training forward is evaluated BEFORE the optimizer
+        # changes the parameters.  It cannot replace the old boundary scoring
+        # forward, which is AFTER that update.  Make the alternative timing
+        # explicit, and require both sides of a reuse/recompute A/B comparison
+        # to use same_step.  No stale proxy loss is accepted at a boundary.
+        if scoring_timing not in {"boundary", "same_step"}:
+            raise ValueError("scoring_timing must be 'boundary' or 'same_step'")
+        if reuse_proxy_loss and scoring_timing != "same_step":
+            raise ValueError("reuse_proxy_loss requires scoring_timing='same_step'")
+        self.scoring_timing = scoring_timing
+        self.reuse_proxy_loss = bool(reuse_proxy_loss)
+        self._reuse_eligible = None
+        self.proxy_loss_reuse_count = 0
         
         k = len(self.mixture_manager.names)
         self.domain_weights = np.ones(k) / k  # Algorithm 1 line 26
@@ -51,8 +66,7 @@ class DoremiMixer(Mixer):
             return
         
         if self.reference_model_path is None or not os.path.exists(self.reference_model_path):
-            self.reference_model_loaded = True
-            return
+            raise FileNotFoundError(f"DoReMi requires a trained reference checkpoint: {self.reference_model_path}")
         
         try:
             from transformers import AutoModelForCausalLM
@@ -76,7 +90,7 @@ class DoremiMixer(Mixer):
         except Exception as e:
             logger.error(f"[DoremiMixer] Failed to load reference model: {e}")
             self.reference_model = None
-            self.reference_model_loaded = True
+            raise RuntimeError(f"failed to load DoReMi reference checkpoint: {self.reference_model_path}") from e
     
     def _prepare_model_for_eval(self, model, log_info=False):
         # For ZeRO-3, we need to gather parameters before evaluation
@@ -114,6 +128,52 @@ class DoremiMixer(Mixer):
         
         return model, nullcontext()
     
+    @staticmethod
+    def per_token_loss_from_logits(logits, labels):
+        """Causal token losses shared by training and scoring (graph retained)."""
+        shift_logits = logits[..., :-1, :].contiguous()
+        shift_labels = labels[..., 1:].contiguous().long()
+        token_losses = torch.nn.functional.cross_entropy(
+            shift_logits.view(-1, shift_logits.size(-1)).float(),
+            shift_labels.view(-1), reduction="none", ignore_index=-100,
+        ).view(shift_labels.size())
+        return token_losses, shift_labels != -100
+
+    def can_reuse_proxy_loss(self, model):
+        """Conservatively reject common train/eval-dependent model layers.
+
+        Reuse is opt-in: a custom model must also have equal train/eval logits.
+        The comparison is at fixed parameters and the same input batch; it does
+        not claim equivalence to the legacy post-update boundary protocol.
+        """
+        if self._reuse_eligible is not None:
+            return self._reuse_eligible
+        from torch.nn.modules.dropout import _DropoutNd
+        from torch.nn.modules.batchnorm import _BatchNorm
+        self._reuse_eligible = True
+        for module in model.modules():
+            if isinstance(module, _BatchNorm) or (
+                isinstance(module, _DropoutNd) and module.p > 0
+            ) or (
+                isinstance(module, (torch.nn.RNNBase, torch.nn.MultiheadAttention))
+                and module.dropout > 0
+            ):
+                self._reuse_eligible = False
+                break
+        base = getattr(model, "module", model)
+        config = getattr(base, "config", None)
+        if config is not None:
+            for name, value in vars(config).items():
+                if "dropout" in name and isinstance(value, (int, float)) and value > 0:
+                    self._reuse_eligible = False
+                    break
+        if not self._reuse_eligible:
+            logger.warning(
+                "[DoremiMixer] train/eval-dependent layers found; recomputing proxy "
+                "scores instead of reusing training losses"
+            )
+        return self._reuse_eligible
+
     def _compute_per_token_loss(self, model, batch):
         # Algorithm 1 line 31: compute ℓ_{θ,j}(x) for each token j
         with torch.no_grad():
@@ -129,26 +189,17 @@ class DoremiMixer(Mixer):
                 eval_model, param_context = self._prepare_model_for_eval(model, log_info=False)
                 
                 # Prepare batch for model
-                model_batch = {
-                    'input_ids': input_ids,
-                    'attention_mask': attention_mask,
-                    'labels': labels,
-                    'return_dict': True
-                }
+                # Do not ask the model to compute its scalar CE as well: we
+                # need unreduced losses and compute those exactly once below.
+                model_batch = {k: v for k, v in batch.items() if k not in {"labels", "domain_id"}}
+                model_batch.setdefault('attention_mask', attention_mask)
+                model_batch['return_dict'] = True
+                model_batch['use_cache'] = False
                 
                 # Forward pass with parameter gathering context
                 with param_context:
                     outputs = eval_model(**model_batch)
-                logits = outputs.logits
-                
-                shift_logits = logits[..., :-1, :].contiguous()
-                shift_labels = labels[..., 1:].contiguous()
-                
-                vocab_size = shift_logits.size(-1)
-                loss_fct = torch.nn.CrossEntropyLoss(reduction='none', ignore_index=-100)
-                per_token_loss = loss_fct(shift_logits.view(-1, vocab_size), shift_labels.view(-1)).view(shift_labels.size())
-                
-                valid_mask = (shift_labels != -100)
+                per_token_loss, valid_mask = self.per_token_loss_from_logits(outputs.logits, labels)
                 
                 if was_training:
                     model.train()
@@ -160,7 +211,8 @@ class DoremiMixer(Mixer):
                 logger.error(f"[DoremiMixer] Error in _compute_per_token_loss: {e}")
                 raise
     
-    def compute_batch_excess_losses(self, proxy_model, batch, domain_ids):
+    def compute_batch_excess_losses(self, proxy_model, batch, domain_ids,
+                                    proxy_token_losses=None, valid_mask=None):
         # Algorithm 1 line 30-31: λ_t[i] ← (1/Σ|x|) · Σ Σ_j max{ℓ_θ,j - ℓ_ref,j, 0}
         k = len(self.mixture_manager.names)
         perdomain_scores = np.zeros(k)
@@ -174,27 +226,51 @@ class DoremiMixer(Mixer):
             batch = {key: val.to(device) if isinstance(val, torch.Tensor) else val for key, val in batch.items()}
             domain_ids = domain_ids.to(device)
             
-            proxy_token_losses, valid_mask = self._compute_per_token_loss(proxy_model, batch)
+            if proxy_token_losses is None:
+                with performance_scope("proxy_score_forward"):
+                    proxy_token_losses, valid_mask = self._compute_per_token_loss(proxy_model, batch)
+            else:
+                if valid_mask is None:
+                    raise ValueError("cached proxy token losses require a valid-token mask")
+                proxy_token_losses = proxy_token_losses.detach().to(device)
+                valid_mask = valid_mask.detach().to(device)
+                self.proxy_loss_reuse_count += 1
             
             if self.reference_model is not None:
-                ref_token_losses, _ = self._compute_per_token_loss(self.reference_model, batch)
+                with performance_scope("reference_forward"):
+                    ref_token_losses, _ = self._compute_per_token_loss(self.reference_model, batch)
                 # CRITICAL: clip at token level THEN average
                 excess_token_losses = torch.clamp(proxy_token_losses - ref_token_losses, min=0.0)
             else:
                 excess_token_losses = proxy_token_losses
             
-            for domain_id in range(k):
-                domain_mask = (domain_ids == domain_id)
-                if domain_mask.sum() > 0:
-                    domain_mask_expanded = domain_mask.unsqueeze(1).expand_as(excess_token_losses)
-                    domain_valid_mask = valid_mask & domain_mask_expanded
-                    
-                    domain_excess_sum = (excess_token_losses * domain_valid_mask.float()).sum().item()
-                    domain_token_count = domain_valid_mask.sum().item()
-                    
-                    if domain_token_count > 0:
-                        domain_has_data[domain_id] = True
-                        perdomain_scores[domain_id] = domain_excess_sum / domain_token_count
+            # Accumulate sums and token counts as tensors first.  In a
+            # distributed run each rank sees a different micro-batch, so
+            # updating alpha from the local mean would make the replicas
+            # drift.  One fused all-reduce below gives every rank the same
+            # global per-domain score while adding only one small collective.
+            domain_excess_sums = torch.zeros(k, dtype=torch.float64, device=device)
+            domain_token_counts = torch.zeros(k, dtype=torch.float64, device=device)
+            # Scatter per-sequence totals instead of branching on each domain:
+            # Python boolean checks on CUDA tensors synchronize the device.
+            domain_ids = domain_ids.reshape(-1).long()
+            domain_excess_sums.scatter_add_(
+                0, domain_ids, (excess_token_losses * valid_mask).sum(dim=-1).double()
+            )
+            domain_token_counts.scatter_add_(0, domain_ids, valid_mask.sum(dim=-1).double())
+
+            if torch.distributed.is_available() and torch.distributed.is_initialized():
+                packed = torch.stack((domain_excess_sums, domain_token_counts))
+                torch.distributed.all_reduce(packed, op=torch.distributed.ReduceOp.SUM)
+                domain_excess_sums, domain_token_counts = packed[0], packed[1]
+
+            valid_domains = domain_token_counts > 0
+            scores = torch.zeros_like(domain_excess_sums)
+            scores[valid_domains] = (
+                domain_excess_sums[valid_domains] / domain_token_counts[valid_domains]
+            )
+            perdomain_scores = scores.detach().cpu().numpy()
+            domain_has_data = valid_domains.detach().cpu().numpy().astype(bool)
         
         return perdomain_scores, domain_has_data
     
@@ -231,7 +307,11 @@ class DoremiMixer(Mixer):
             self._load_reference_model(model)
         
         # Algorithm 1 line 30-31: Compute λ_t
-        perdomain_scores, domain_has_data = self.compute_batch_excess_losses(model, batch, domain_ids)
+        perdomain_scores, domain_has_data = self.compute_batch_excess_losses(
+            model, batch, domain_ids,
+            proxy_token_losses=kwargs.get("proxy_token_losses"),
+            valid_mask=kwargs.get("valid_mask"),
+        )
         self.perdomain_scores = perdomain_scores
         
         # Algorithm 1 lines 32-33: Update α_t
@@ -257,6 +337,9 @@ class DoremiMixer(Mixer):
         return self.domain_weights.copy()
     
     def save_weights_to_jsonl(self, output_dir, step_id):
+        if torch.distributed.is_available() and torch.distributed.is_initialized():
+            if torch.distributed.get_rank() != 0:
+                return
         if self.accelerator is not None and not self.accelerator.is_main_process:
             return
         
@@ -271,6 +354,9 @@ class DoremiMixer(Mixer):
                 "domain_names": self.mixture_manager.names,
                 "domain_weights": self.domain_weights.tolist(),
                 "perdomain_scores": self.perdomain_scores.tolist(),
+                "scoring_timing": self.scoring_timing,
+                "reuse_proxy_loss": self.reuse_proxy_loss,
+                "proxy_loss_reuse_count": self.proxy_loss_reuse_count,
             }
             
             with open(weights_file, 'a') as f:

@@ -1,0 +1,12 @@
+{
+  "description": "DoReMi Step 2: average domain weights for Step 3",
+  "update_times": 95,
+  "domain_names": [
+    "wiki_demo",
+    "c4_demo"
+  ],
+  "average_weights": [
+    0.536639606771209,
+    0.4633603932287911
+  ]
+}

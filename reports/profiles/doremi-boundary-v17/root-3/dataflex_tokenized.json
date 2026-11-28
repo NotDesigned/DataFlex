@@ -1,0 +1,22 @@
+{
+  "format": "dataflex-domains-v1",
+  "stage": "pt",
+  "dataset": [
+    "wiki_demo",
+    "c4_demo"
+  ],
+  "template": "qwen",
+  "cutoff_len": 2048,
+  "packing": true,
+  "max_samples": null,
+  "tokenizer": "/mnt/workspace/dataflex-4x4-speed-v10/models/qwen25-0.5b-from-scratch",
+  "domains": [
+    "wiki_demo",
+    "c4_demo"
+  ],
+  "sizes": [
+    111,
+    78
+  ],
+  "eval": null
+}

@@ -1,0 +1,109 @@
+{
+  "job_id": "dlc1lcwe17u5xc6u",
+  "status": "Succeeded",
+  "bundle": "v18",
+  "order": [
+    "no-reuse",
+    "loader-only",
+    "loader-and-proxy"
+  ],
+  "same_allocation": true,
+  "training_steps": 100,
+  "world_size": 16,
+  "pods": 4,
+  "gpus_per_pod": 4,
+  "physical_hosts": [
+    "lingj1tl5xcbhxxr-mg1q2crnvg5b4oiz-0",
+    "lingj1tl5xcbhxxr-mg1q2crnvsq803oc-0"
+  ],
+  "pod_node_mapping": {
+    "dlc1lcwe17u5xc6u-master-0": "lingj1tl5xcbhxxr-mg1q2crnvg5b4oiz-0",
+    "dlc1lcwe17u5xc6u-worker-0": "lingj1tl5xcbhxxr-mg1q2crnvg5b4oiz-0",
+    "dlc1lcwe17u5xc6u-worker-1": "lingj1tl5xcbhxxr-mg1q2crnvsq803oc-0",
+    "dlc1lcwe17u5xc6u-worker-2": "lingj1tl5xcbhxxr-mg1q2crnvsq803oc-0"
+  },
+  "job_wall_seconds": 368,
+  "reference_checkpoint": "/mnt/workspace/dataflex-dynamic-speed-v2/checkpoints/doremi/step1",
+  "tokenized_path": "/mnt/workspace/dataflex-4x4-speed-v10/tokenized/speed-qwen25-0.5b-c2048",
+  "variants": [
+    {
+      "variant": "no-reuse",
+      "reuse_mixture_loader": false,
+      "reuse_proxy_loss": false,
+      "scoring_timing": "same_step",
+      "update_step": 1,
+      "warmup_step": 5,
+      "global_step": 100,
+      "weight_updates": 95,
+      "proxy_loss_reuse_count": 0,
+      "average_weights": [
+        0.5647802948142627,
+        0.4352197051857372
+      ],
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.621119194030761,
+        "train_runtime": 50.9232,
+        "train_samples_per_second": 31.42,
+        "train_steps_per_second": 1.964
+      },
+      "artifact_dir": "reports/benchmarks/doremi-threeway-v18/root-0/checkpoints/doremi/step2/no-reuse"
+    },
+    {
+      "variant": "loader-only",
+      "reuse_mixture_loader": true,
+      "reuse_proxy_loss": false,
+      "scoring_timing": "same_step",
+      "update_step": 1,
+      "warmup_step": 5,
+      "global_step": 100,
+      "weight_updates": 95,
+      "proxy_loss_reuse_count": 0,
+      "average_weights": [
+        0.5647937013176675,
+        0.4352062986823325
+      ],
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.621122436523438,
+        "train_runtime": 31.9493,
+        "train_samples_per_second": 50.079,
+        "train_steps_per_second": 3.13
+      },
+      "artifact_dir": "reports/benchmarks/doremi-threeway-v18/root-0/checkpoints/doremi/step2/loader-only"
+    },
+    {
+      "variant": "loader-and-proxy",
+      "reuse_mixture_loader": true,
+      "reuse_proxy_loss": true,
+      "scoring_timing": "same_step",
+      "update_step": 1,
+      "warmup_step": 5,
+      "global_step": 100,
+      "weight_updates": 95,
+      "proxy_loss_reuse_count": 95,
+      "average_weights": [
+        0.5647892942464634,
+        0.43521070575353665
+      ],
+      "metrics": {
+        "epoch": 20.0,
+        "total_flos": 7036563032637440.0,
+        "train_loss": 4.6211200714111325,
+        "train_runtime": 31.2324,
+        "train_samples_per_second": 51.229,
+        "train_steps_per_second": 3.202
+      },
+      "artifact_dir": "reports/benchmarks/doremi-threeway-v18/root-0/checkpoints/doremi/step2/loader-and-proxy"
+    }
+  ],
+  "final_own_active_jobs_in_1day_query": [],
+  "limitations": [
+    "One ordered A->B->C triple; no variance estimate or confidence interval.",
+    "All runs same-step scoring; no direct equivalence claim to old boundary-scoring timing.",
+    "Reference lazy loading and Trainer warmup included; process initialization/data preparation/artifact upload outside Trainer interval.",
+    "Small two-domain input, update every optimizer step, global batch16, accumulation1."
+  ]
+}

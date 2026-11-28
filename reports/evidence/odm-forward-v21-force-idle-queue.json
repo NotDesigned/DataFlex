@@ -1,0 +1,32 @@
+[
+  {
+    "code": "CheckSelfQuotaFailed",
+    "code_type": "QuotaCheckFail",
+    "gmt_created_time": null,
+    "gmt_dequeued_time": null,
+    "gmt_enqueued_time": "2026-11-08T06:34:19Z",
+    "gmt_position_modified_time": null,
+    "name": "dlcsa43yjole2nas",
+    "position": 0,
+    "priority": 5,
+    "queue_strategy": "",
+    "quota_id": "quota6ansazrfpce",
+    "reason": "OverSoldCheckSelfFail, limited quotaName:quota6ansazrfpce, limited resKey:alibabacloud.com/gpu-card-ratio,",
+    "resource": {
+      "cpu": 256,
+      "gpu": 16,
+      "memory": "2097152Mi",
+      "memory_mib": 2097152
+    },
+    "status": "Enqueued",
+    "use_oversold_resource": false,
+    "user_id": "210153392681527970",
+    "user_name": "梁骆城",
+    "workload_id": "dlcsa43yjole2nas",
+    "workload_name": "",
+    "workload_status": "",
+    "workload_type": "dlc",
+    "workspace_id": "253",
+    "workspace_name": ""
+  }
+]

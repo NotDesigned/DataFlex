@@ -1,0 +1,33 @@
+agent mode: on as CODEX_CI is set: compact tables, capped results, JSON errors. --no-agent turns it off, `trace_processor help agent` explains more
+Trace loaded: 69.95 MB in 0.28s (248.6 MB/s)
+Query executed in 12 ms
+agent mode: on as CODEX_CI is set: compact tables, capped results, JSON errors. --no-agent turns it off, `trace_processor help agent` explains more
+Trace loaded: 69.95 MB in 0.27s (255.2 MB/s)
+Query executed in 13 ms
+agent mode: on as CODEX_CI is set: compact tables, capped results, JSON errors. --no-agent turns it off, `trace_processor help agent` explains more
+Trace loaded: 69.95 MB in 0.27s (261.5 MB/s)
+Query executed in 3 ms
+agent mode: on as CODEX_CI is set: compact tables, capped results, JSON errors. --no-agent turns it off, `trace_processor help agent` explains more
+Trace loaded: 69.95 MB in 0.28s (250.9 MB/s)
+Query executed in 4 ms
+agent mode: on as CODEX_CI is set: compact tables, capped results, JSON errors. --no-agent turns it off, `trace_processor help agent` explains more
+Trace loaded: 69.95 MB in 0.27s (257.9 MB/s)
+Query executed in 26 ms
+agent mode: on as CODEX_CI is set: compact tables, capped results, JSON errors. --no-agent turns it off, `trace_processor help agent` explains more
+Trace loaded: 69.95 MB in 0.27s (260.8 MB/s)
+Query executed in 27 ms
+agent mode: on as CODEX_CI is set: compact tables, capped results, JSON errors. --no-agent turns it off, `trace_processor help agent` explains more
+Trace loaded: 69.95 MB in 0.28s (253.4 MB/s)
+Query executed in 2 ms
+agent mode: on as CODEX_CI is set: compact tables, capped results, JSON errors. --no-agent turns it off, `trace_processor help agent` explains more
+Trace loaded: 69.95 MB in 0.27s (257.9 MB/s)
+Query executed in 2 ms
+agent mode: on as CODEX_CI is set: compact tables, capped results, JSON errors. --no-agent turns it off, `trace_processor help agent` explains more
+Trace loaded: 69.95 MB in 0.27s (263.6 MB/s)
+Query executed in 16 ms
+agent mode: on as CODEX_CI is set: compact tables, capped results, JSON errors. --no-agent turns it off, `trace_processor help agent` explains more
+Trace loaded: 69.95 MB in 0.27s (263.2 MB/s)
+Query executed in 2 ms
+agent mode: on as CODEX_CI is set: compact tables, capped results, JSON errors. --no-agent turns it off, `trace_processor help agent` explains more
+Trace loaded: 69.95 MB in 0.27s (263.3 MB/s)
+Query executed in 1 ms
