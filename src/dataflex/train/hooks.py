@@ -184,6 +184,11 @@ class DataflexTrainerMixin:
             self._get_output_dir(trial=trial), f"checkpoint-{self.state.global_step}"
         )
         if not self._dataflex_is_global_zero():
+            # Upstream Trainer._save_checkpoint runs store_flos() across all distributed
+            # ranks before rank 0 writes the model; non-zero ranks must participate first
+            # or rank 0 blocks in all_gather while non-zero ranks wait for model files.
+            if getattr(self, "hp_search_backend", None) is None and trial is None and hasattr(self, "store_flos"):
+                self.store_flos()
             self._dataflex_wait_for_model(checkpoint_dir)
             return
         return super()._save_checkpoint(model, trial, *args, **kwargs)
@@ -254,6 +259,12 @@ class DataflexTrainerMixin:
         try:
             return super().train(*args, **kwargs)
         finally:
+            mixer = getattr(self, "mixer", None)
+            if mixer is not None and hasattr(mixer, "flush_weight_logs") and self._dataflex_is_global_zero():
+                try:
+                    mixer.flush_weight_logs()
+                except Exception as error:
+                    logger.warning(f"[Dataflex] weight log flush failed: {error}")
             profile_callback = getattr(self, "_dataflex_profile_callback", None)
             if profile_callback is not None:
                 try:

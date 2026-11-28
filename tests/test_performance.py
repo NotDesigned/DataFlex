@@ -36,6 +36,43 @@ class TestSteadyStateTiming(unittest.TestCase):
             self.assertEqual(result["max_rank_elapsed_seconds"], 16.0)
             self.assertEqual(result["samples_per_second"], 80.0)
             self.assertEqual(result["sampling_plan_builds"], 10)
+            self.assertIn("memory_mib", result)
+            self.assertIn("step_latency", result)
+
+    @unittest.skipUnless(torch.cuda.is_available(), "CUDA required for GPU event latency and VRAM tracking")
+    def test_cuda_step_latency_and_vram_metrics(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.dict(os.environ, {"DATAFLEX_BENCHMARK_WARMUP_STEPS": "2", "RANK": "0"}), \
+                patch("torch.distributed.is_initialized", return_value=False):
+            sampler = SimpleNamespace(update_count=0)
+            trainer = SimpleNamespace(
+                _total_train_batch_size=4,
+                _dataflex_plan_build_count=1,
+                _dataflex_streaming_sampler=sampler,
+                mixer=None,
+                finetuning_args=SimpleNamespace(warmup_step=0, update_step=2),
+            )
+            callback = SteadyStateTimingCallback(trainer)
+            args = SimpleNamespace(process_index=0, output_dir=directory)
+            state = SimpleNamespace(global_step=0, max_steps=6)
+            callback.on_train_begin(args, state, None)
+            buf = torch.ones((1024, 1024), device="cuda")
+            for step in range(1, 7):
+                buf = buf * 1.0001
+                if step == 4:
+                    sampler.update_count += 1
+                state.global_step = step
+                callback.on_step_end(args, state, None)
+            callback.on_train_end(args, state, None)
+            result = json.loads((Path(directory) / "steady_state_timing.json").read_text())
+            self.assertEqual(result["measured_optimizer_steps"], 4)
+            self.assertGreater(result["memory_mib"]["steady_peak_allocated_mib"], 0.0)
+            lat = result["step_latency"]
+            self.assertEqual(lat["normal_step_count"], 3)
+            self.assertEqual(lat["boundary_step_count"], 1)
+            self.assertGreater(lat["gpu_p50_ms"], 0.0)
+            self.assertIsNotNone(lat["normal_step_p50_ms"])
+            self.assertIsNotNone(lat["boundary_step_p50_ms"])
 
 
 class TestBoundedProfile(unittest.TestCase):
