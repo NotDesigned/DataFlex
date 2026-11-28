@@ -65,6 +65,8 @@ CLEAN_ENV_KEYS = (
     "DATAFLEX_DOREMI_INFERENCE_MODE",
     "DATAFLEX_DOREMI_COMPILE_REFERENCE",
     "DATAFLEX_ODM_FEEDBACK_MODE",
+    "DATAFLEX_ADO_SOLVER",
+    "DATAFLEX_ADO_COLLECTION",
     "DATAFLEX_STREAMING_MIXTURE",
     "DATAFLEX_MIXTURE_ALLOCATION",
     "DATAFLEX_FUSED_CE",
@@ -171,6 +173,11 @@ def write_components_yaml(
     odm_warmup: int = 2,
     odm_feedback_mode: str = "last_batch",
     odm_sync_policy: bool = True,
+    ado_warmup: int = 4,
+    ado_ignore_steps: int = 1,
+    ado_solver_backend: str = "gpu_batched",
+    ado_collection_mode: str = "gpu_window",
+    ado_sync_policy: bool = True,
 ) -> None:
     payload = {
         "mixers": {
@@ -185,6 +192,21 @@ def write_components_yaml(
                     "initial_proportions": uniform_props,
                     "sync_policy": bool(odm_sync_policy),
                     "feedback_mode": odm_feedback_mode,
+                },
+            },
+            "ado": {
+                "name": "ado",
+                "params": {
+                    "warmup_steps": int(ado_warmup),
+                    "ignore_steps": int(ado_ignore_steps),
+                    "min_prob": 0.01,
+                    "gamma_history": 0.9,
+                    "rho_policy": 0.1,
+                    "prior_mode": "empirical",
+                    "initial_proportions": natural_props,
+                    "solver_backend": ado_solver_backend,
+                    "step_collection_mode": ado_collection_mode,
+                    "sync_policy": bool(ado_sync_policy),
                 },
             },
             "doremi": {

@@ -3,529 +3,226 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DataFlex 单步性能与显存逐步演进报告（Upstream → P0/P1 终态）</title>
+<title>DataFlex 四方法（Baseline / ODM / DoReMi / ADO）单步与显存演进报告</title>
 <style>
   :root {
-    --bg: #f8fafc;
-    --card: #ffffff;
-    --ink: #0f172a;
-    --muted: #475569;
-    --subtle: #64748b;
-    --line: #e2e8f0;
-    --blue: #2563eb;
-    --blue-soft: #eff6ff;
-    --indigo: #4f46e5;
-    --emerald: #059669;
-    --emerald-soft: #ecfdf5;
-    --amber: #d97706;
-    --amber-soft: #fffbeb;
-    --rose: #e11d48;
-    --rose-soft: #fff1f2;
+    --bg: #f8fafc; --card: #ffffff; --ink: #0f172a; --muted: #475569; --subtle: #64748b;
+    --line: #e2e8f0; --blue: #2563eb; --blue-soft: #eff6ff; --indigo: #4f46e5;
+    --emerald: #059669; --emerald-soft: #ecfdf5; --amber: #d97706; --rose: #e11d48;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    line-height: 1.62;
-  }
-  .wrap { max-width: 1320px; margin: 0 auto; padding: 32px 24px 64px; }
-  .hero {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%);
-    color: #fff;
-    border-radius: 18px;
-    padding: 34px 38px;
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
-    margin-bottom: 26px;
-  }
-  .hero .eyebrow {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.24);
-    padding: 4px 12px;
-    border-radius: 999px;
-    margin-bottom: 12px;
-  }
-  .hero h1 { margin: 0 0 10px; font-size: 1.85rem; letter-spacing: -0.01em; }
-  .hero p { margin: 0; color: #dbeafe; font-size: 0.96rem; max-width: 980px; }
-  .spec-strip {
-    display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px;
-  }
-  .spec-pill {
-    background: rgba(15, 23, 42, 0.42);
-    border: 1px solid rgba(148, 163, 184, 0.3);
-    border-radius: 8px;
-    padding: 6px 12px;
-    font-size: 0.82rem;
-    color: #f1f5f9;
-  }
-  .kpi-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 18px;
-    margin-bottom: 26px;
-  }
-  .kpi {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 22px 24px;
-    box-shadow: 0 2px 6px rgba(15,23,42,0.04);
-    position: relative;
-    overflow: hidden;
-  }
-  .kpi::before {
-    content: "";
-    position: absolute;
-    left: 0; top: 0; bottom: 0; width: 5px;
-    background: var(--blue);
-  }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.62; }
+  .wrap { max-width: 1340px; margin: 0 auto; padding: 32px 24px 64px; }
+  .hero { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%); color: #fff; border-radius: 18px; padding: 34px 38px; box-shadow: 0 12px 30px rgba(15,23,42,0.16); margin-bottom: 26px; }
+  .hero .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24); padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+  .hero h1 { margin: 0 0 10px; font-size: 1.82rem; }
+  .hero p { margin: 0; color: #dbeafe; font-size: 0.95rem; max-width: 1020px; }
+  .spec-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .spec-pill { background: rgba(15,23,42,0.42); border: 1px solid rgba(148,163,184,0.3); border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; color: #f1f5f9; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(285px, 1fr)); gap: 18px; margin-bottom: 26px; }
+  .kpi { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px; box-shadow: 0 2px 6px rgba(15,23,42,0.04); position: relative; overflow: hidden; }
+  .kpi::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--blue); }
   .kpi.emerald::before { background: var(--emerald); }
   .kpi.indigo::before { background: var(--indigo); }
   .kpi.amber::before { background: var(--amber); }
-  .kpi .label { font-size: 0.84rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
-  .kpi .big { font-size: 2.05rem; font-weight: 800; margin: 6px 0 4px; color: var(--ink); font-variant-numeric: tabular-nums; }
-  .kpi .big span.gain { font-size: 1.05rem; color: var(--emerald); background: var(--emerald-soft); padding: 3px 9px; border-radius: 999px; vertical-align: middle; margin-left: 8px; }
-  .kpi .sub { font-size: 0.86rem; color: var(--subtle); }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 26px 28px;
-    margin-bottom: 24px;
-    box-shadow: 0 2px 8px rgba(15,23,42,0.04);
-  }
-  h2 {
-    margin: 0 0 6px;
-    font-size: 1.28rem;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .kpi .label { font-size: 0.83rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+  .kpi .big { font-size: 1.98rem; font-weight: 800; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+  .kpi .big span.gain { font-size: 0.98rem; color: var(--emerald); background: var(--emerald-soft); padding: 3px 9px; border-radius: 999px; vertical-align: middle; margin-left: 7px; }
+  .kpi .sub { font-size: 0.85rem; color: var(--subtle); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px 28px; margin-bottom: 24px; box-shadow: 0 2px 8px rgba(15,23,42,0.04); }
+  h2 { margin: 0 0 6px; font-size: 1.26rem; }
   .sec-desc { margin: 0 0 18px; color: var(--muted); font-size: 0.91rem; }
   .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
-  .tab-btn {
-    border: 1px solid var(--line);
-    background: #f1f5f9;
-    color: var(--muted);
-    padding: 8px 16px;
-    border-radius: 9px;
-    font-size: 0.88rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: all 0.15s;
-  }
-  .tab-btn.active {
-    background: var(--blue);
-    color: #fff;
-    border-color: var(--blue);
-  }
+  .tab-btn { border: 1px solid var(--line); background: #f1f5f9; color: var(--muted); padding: 8px 16px; border-radius: 9px; font-size: 0.87rem; font-weight: 700; cursor: pointer; }
+  .tab-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
   .tab-panel { display: none; }
   .tab-panel.active { display: block; }
-  .chart-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 22px;
-    margin-bottom: 18px;
-  }
+  .chart-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; margin-bottom: 18px; }
   @media (max-width: 980px) { .chart-grid { grid-template-columns: 1fr; } }
-  .chart-box {
-    background: #f8fafc;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 18px 20px;
-  }
-  .chart-box h3 { margin: 0 0 12px; font-size: 0.96rem; color: var(--ink); }
+  .chart-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  .chart-box h3 { margin: 0 0 12px; font-size: 0.96rem; }
   .bar-row { margin-bottom: 11px; }
-  .bar-head {
-    display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px;
-    font-variant-numeric: tabular-nums;
-  }
-  .bar-head .stage-name { font-weight: 700; color: var(--ink); }
+  .bar-head { display: flex; justify-content: space-between; font-size: 0.82rem; margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+  .bar-head .stage-name { font-weight: 700; }
   .bar-head .stage-val { color: var(--muted); font-weight: 600; }
-  .bar-track {
-    height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; position: relative;
-  }
-  .bar-fill {
-    height: 100%; border-radius: 999px;
-    background: linear-gradient(90deg, #3b82f6, #2563eb);
-  }
+  .bar-track { height: 14px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #3b82f6, #2563eb); }
   .bar-fill.upstream { background: #94a3b8; }
   .bar-fill.p0 { background: linear-gradient(90deg, #6366f1, #4f46e5); }
   .bar-fill.final { background: linear-gradient(90deg, #10b981, #059669); }
   .bar-fill.mem-high { background: linear-gradient(90deg, #f59e0b, #d97706); }
   .table-wrap { overflow-x: auto; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-  th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
-  th { background: #f1f5f9; font-weight: 700; color: #1e293b; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td { padding: 9px 11px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+  th { background: #f1f5f9; font-weight: 700; white-space: nowrap; }
   tr.highlight-final { background: #ecfdf5; }
   tr.highlight-up { background: #f8fafc; }
   .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.84em; color: #0f172a; }
-  .pill {
-    display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 700;
-  }
+  code { background: #f1f5f9; padding: 2px 6px; border-radius: 4px; font-size: 0.84em; }
+  .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
   .pill.up { background: #e2e8f0; color: #334155; }
   .pill.s1 { background: #dbeafe; color: #1d4ed8; }
   .pill.p0 { background: #e0e7ff; color: #4338ca; }
   .pill.p1 { background: #d1fae5; color: #047857; }
   .pos { color: var(--emerald); font-weight: 700; }
   .neg { color: var(--rose); font-weight: 700; }
-  .step-cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-    gap: 14px;
-    margin-top: 16px;
-  }
-  .step-card {
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 15px 17px;
-    background: #fff;
-  }
-  .step-card .sc-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
-  .step-card p { margin: 0; font-size: 0.84rem; color: var(--muted); }
-  .callout {
-    background: var(--blue-soft);
-    border-left: 4px solid var(--blue);
-    padding: 14px 18px;
-    border-radius: 8px;
-    font-size: 0.89rem;
-    color: #1e3a8a;
-    margin-top: 16px;
-  }
+  .callout { background: var(--blue-soft); border-left: 4px solid var(--blue); padding: 14px 18px; border-radius: 8px; font-size: 0.88rem; color: #1e3a8a; margin-top: 16px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="hero">
-    <div class="eyebrow">Module S · Per-Step Speed, Tail Latency &amp; GPU VRAM Evolution</div>
-    <h1>DataFlex 单步性能与显存逐步演进报告（Upstream → P0/P1 终态）</h1>
-    <p>基于已落地的独立单步基准管线（<code>eval/run_step_bench.sh --tier standard --preset full_ladder</code>），对上游 <code>OpenDCAI/DataFlex</code>（<code>9893aa8</code>）至当前仓库的全部 <strong>16 个递进优化阶段</strong>进行零同步干扰实测，完整拆解每一项系统与算子改进对吞吐、普通步/边界步延迟及峰值显存的真实贡献。</p>
+    <div class="eyebrow">DataFlex 4-Method Progressive Benchmark · Baseline · ODM · DoReMi · ADO</div>
+    <h1>DataFlex 四大混合算法单步性能、显存与非退化演进报告（21 阶全量实测）</h1>
+    <p>完整覆盖静态 <strong>Baseline</strong>、在线多臂老虎机 <strong>ODM</strong>、分布鲁棒重加权 <strong>DoReMi</strong> 以及新接入的缩放定律自适应优化 <strong>ADO（ICLR 2025）</strong>，实测从上游/初始移植到当前 <code>P0+P1</code> 终态的全部 21 个演进阶梯。</p>
     <div class="spec-strip">
       <span class="spec-pill">模型：Qwen2.5-0.5B (494M, V=151,936)</span>
-      <span class="spec-pill">序列长度：cutoff_len = 2048</span>
-      <span class="spec-pill">微批次：B = 1 · BF16 + TF32</span>
-      <span class="spec-pill">稳态窗口：30 步（排除前 5 步预热，含 6 次 U=5 动态更新边界）</span>
-      <span class="spec-pill">硬件：独占 NVIDIA RTX 5090 (32 GB) · CUDA Event 异步分位数计时</span>
+      <span class="spec-pill">序列：cutoff_len = 2048 · B = 1 · BF16 + TF32</span>
+      <span class="spec-pill">稳态窗口：30 步（排除前 5 步，含 6 次 U=5 动态更新边界）</span>
+      <span class="spec-pill">硬件：独占 NVIDIA RTX 5090 (32 GB) + 双卡 DDP 非退化门禁校验</span>
     </div>
   </div>
 
   <div class="kpi-grid">
-    <div class="kpi emerald">
-      <div class="label">DoReMi Stage 2 稳态吞吐跃迁</div>
-      <div class="big">17,490 <small style="font-size:0.95rem;font-weight:600;">tok/s</small><span class="gain">+243.85% (3.44×)</span></div>
-      <div class="sub">上游 <code>5,086 tok/s</code>（<code>402.64 ms/步</code>）→ 当前 <code>117.10 ms/步</code>；达到上游静态基线速度的 <strong>89.0%</strong>（上游仅 25.9%）。</div>
-    </div>
     <div class="kpi indigo">
-      <div class="label">DoReMi 双模型峰值显存净削减</div>
-      <div class="big">9,465.1 <small style="font-size:0.95rem;font-weight:600;">MiB</small><span class="gain">-2.05 GiB vs 上游</span></div>
-      <div class="sub">较上游 <code>11,567.1 MiB</code> 省 <code>2,101.9 MiB</code>，较中间态 <code>D0</code> 省 <strong><code>3,302.6 MiB</code></strong>，甚至比上游<strong>单模型</strong>静态基线还低 <code>323 MiB</code>！</div>
+      <div class="label">新接入 ADO 缩放律混合跃迁</div>
+      <div class="big">19,804 <small style="font-size:0.9rem;">tok/s</small><span class="gain">+683.65% (7.84×)</span></div>
+      <div class="sub"><code>512×K</code> 多起点 L-BFGS 从 CPU SciPy <code>2,964 ms</code> 压至向量化 GPU <strong><code>23.0 ms</code>（提速 128.9×）</strong>，显存省 <code>1.16 GiB</code>，双卡 PPL 优于静态基线！</div>
+    </div>
+    <div class="kpi emerald">
+      <div class="label">DoReMi Stage 2 稳态吞吐 &amp; 显存</div>
+      <div class="big">17,490 <small style="font-size:0.9rem;">tok/s</small><span class="gain">+243.85% (3.44×)</span></div>
+      <div class="sub">上游 <code>5,086 tok/s</code>（<code>402.6 ms</code>）→ <code>117.1 ms</code>；双模型峰值显存 <code>9,465.1 MiB</code>（较上游省 <code>2.05 GiB</code>，低于上游单模型静态基线）。</div>
     </div>
     <div class="kpi">
-      <div class="label">ODM 动态混合稳态吞吐 &amp; 零动态税</div>
-      <div class="big">20,714 <small style="font-size:0.95rem;font-weight:600;">tok/s</small><span class="gain">+31.16% (1.31×)</span></div>
-      <div class="sub">上游 <code>15,793 tok/s</code>（<code>129.68 ms</code>）→ 当前 <code>98.87 ms</code>，反超上游静态基线 <code>+5.4%</code>，与 P1 静态基线（<code>98.42 ms</code>）仅差 <strong><code>0.45 ms</code></strong>。</div>
+      <div class="label">ODM 动态混合零动态税</div>
+      <div class="big">20,714 <small style="font-size:0.9rem;">tok/s</small><span class="gain">+31.16% (1.31×)</span></div>
+      <div class="sub">边界停顿从 <code>+124.09 ms</code> 压至 <strong><code>+0.40 ms</code>（消除 99.7%）</strong>，距优化后静态基线（<code>98.42 ms</code>）仅差 <code>0.45 ms</code>，显存省 <code>1.27 GiB</code>。</div>
     </div>
     <div class="kpi amber">
-      <div class="label">动态边界停顿尖峰消除率</div>
-      <div class="big">+0.40 <small style="font-size:0.95rem;font-weight:600;">ms</small><span class="gain">-99.68% 边界开销</span></div>
-      <div class="sub">ODM 边界步额外停顿从上游 <code>+124.09 ms</code>（<code>228.08 vs 103.99 ms</code>）压至 <code>+0.40 ms</code>（<code>99.14 vs 98.74 ms</code>）；显存立省 <code>1.27 GiB</code>。</div>
+      <div class="label">Static Baseline 融合算子增益</div>
+      <div class="big">20,808 <small style="font-size:0.9rem;">tok/s</small><span class="gain">+5.83% &amp; -1.26 GiB</span></div>
+      <div class="sub">静态路径统一接入 Triton 在线 Softmax 融合交叉熵与系统余数无偏配额，同步加速 DoReMi Stage 1 &amp; Stage 3。</div>
     </div>
   </div>
 
   <div class="card">
-    <h2>一、上游 vs 中间里程碑 vs 当前终态：直观对比总览</h2>
-    <p class="sec-desc">点击下方标签切换查看 <strong>DoReMi Stage 2（7 阶）</strong>、<strong>ODM 动态混合（7 阶）</strong> 与 <strong>Static Baseline（2 阶）</strong> 的逐步吞吐瀑布图与显存演进曲线。</p>
-
+    <h2>一、四大方法逐步演进瀑布图（点击标签切换方法）</h2>
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('doremi', this)">DoReMi Stage 2 七阶演进（5,086 → 17,490 tok/s）</button>
-      <button class="tab-btn" onclick="switchTab('odm', this)">ODM 动态混合七阶演进（15,793 → 20,714 tok/s）</button>
-      <button class="tab-btn" onclick="switchTab('baseline', this)">Baseline 静态混合演进（19,661 → 20,808 tok/s）</button>
+      <button class="tab-btn active" onclick="switchTab('ado', this)">ADO 缩放律五阶演进（2,527 → 19,804 tok/s）</button>
+      <button class="tab-btn" onclick="switchTab('doremi', this)">DoReMi 七阶演进（5,086 → 17,490 tok/s）</button>
+      <button class="tab-btn" onclick="switchTab('odm', this)">ODM 七阶演进（15,793 → 20,714 tok/s）</button>
+      <button class="tab-btn" onclick="switchTab('baseline', this)">Baseline 两阶演进（19,661 → 20,808 tok/s）</button>
     </div>
 
-    <!-- DOREMI PANEL -->
-    <div id="panel-doremi" class="tab-panel active">
+    <!-- ADO -->
+    <div id="panel-ado" class="tab-panel active">
       <div class="chart-grid">
         <div class="chart-box">
-          <h3>稳态吞吐逐步跃升（tokens/s，越高越好）</h3>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">0. Upstream (D_up_upstream_boundary)</span><span class="stage-val">5,086 tok/s (1.00×)</span></div>
-            <div class="bar-track"><div class="bar-fill upstream" style="width:24.4%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">1. + 采样计划解耦 (D0_recompute_fp32ref)</span><span class="stage-val">8,788 tok/s (+72.8%)</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:42.2%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">2. + Worker 进程复用 (D1_workers)</span><span class="stage-val">10,142 tok/s (+99.4%)</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:48.7%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">3. + Proxy Loss 复用 (D2_workers_loss_reuse)</span><span class="stage-val">11,560 tok/s (+127.3%)</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:55.6%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">4. + 前向后 CPU 预取 (D3_workers_loss_prefetch)</span><span class="stage-val">11,702 tok/s (+130.1%)</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:56.2%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">5. + P0 原生 BF16 Ref + inference_mode (D4)</span><span class="stage-val">16,019 tok/s (+214.9%)</span></div>
-            <div class="bar-track"><div class="bar-fill p0" style="width:77.0%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">6. + P1 Triton 融合 CE + O(K) 流式 (D5 终态)</span><span class="stage-val" style="color:#059669;font-weight:800;">17,490 tok/s (+243.9% / 3.44×)</span></div>
-            <div class="bar-track"><div class="bar-fill final" style="width:84.1%"></div></div>
-          </div>
+          <h3>ADO 稳态吞吐演进（tokens/s，越高越好）</h3>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">0. Ref Port: CPU SciPy 512×K L-BFGS + 重建 (A0)</span><span class="stage-val">2,527 tok/s (810.4 ms/步)</span></div><div class="bar-track"><div class="bar-fill upstream" style="width:12.1%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">1. + Worker 复用 + 移除 empty_cache (A1)</span><span class="stage-val">2,942 tok/s (+16.4%)</span></div><div class="bar-track"><div class="bar-fill upstream" style="width:14.1%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">2. + P0 两阶段向量化 GPU L-BFGS + 零同步窗口缓冲 (A2)</span><span class="stage-val">18,430 tok/s (+629.3% / 7.29×)</span></div><div class="bar-track"><div class="bar-fill p0" style="width:88.6%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">3. + P1 Triton 在线 Softmax 逐样本融合 CE (A3)</span><span class="stage-val">19,621 tok/s (+676.4%)</span></div><div class="bar-track"><div class="bar-fill final" style="width:94.3%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">4. + P1 O(K) 流式采样 + 系统余数配额 (A4 终态)</span><span class="stage-val" style="color:#059669;font-weight:800;">19,804 tok/s (+683.65% / 7.84×)</span></div><div class="bar-track"><div class="bar-fill final" style="width:95.2%"></div></div></div>
         </div>
-
         <div class="chart-box">
-          <h3>稳态峰值已分配显存演进（MiB，越低越好）</h3>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">0. Upstream (FP32 Ref + 边界评分)</span><span class="stage-val">11,567.1 MiB</span></div>
-            <div class="bar-track"><div class="bar-fill upstream" style="width:89.0%"></div></div>
+          <h3>ADO 单次边界 512×K 缩放律拟合耗时 &amp; 峰值显存</h3>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">A0 CPU SciPy L-BFGS 拟合耗时（边界步 P50 = 3,694.9 ms）</span><span class="stage-val" style="color:#e11d48;">2,964.48 ms / 次</span></div><div class="bar-track"><div class="bar-fill mem-high" style="width:100%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">A4 向量化 GPU L-BFGS 拟合耗时（边界步 P50 = 123.2 ms）</span><span class="stage-val" style="color:#059669;font-weight:800;">23.00 ms / 次 (128.9× 提速!)</span></div><div class="bar-track"><div class="bar-fill final" style="width:1.5%"></div></div></div>
+          <div class="callout">
+            <strong>ADO 关键优化亮点：</strong><br>
+            1) 推导对数空间 <code>logsumexp + Huber</code> 闭式解析梯度，先用高吞吐 <code>FP32</code> 并行筛选 <code>512×K</code> 网格出 Top-16 盆地，再用 <code>FP64</code> 精修 15 步，全程零 <code>bool()/item()</code> 同步，双卡 Q1 等价门禁下训练末步 Loss 差异仅 <strong><code>0.000005</code></strong>，留出集 <code>ΔMacroPPL = +0.001%</code>（严格等价）！<br>
+            2) <code>ADO_P0P1_Full</code> 在单阶段在线训练中取得 <code>Macro PPL = 75,450.75</code>，直接击败静态基线（<code>77,095.32</code>）且无需任何代理/参考模型预训练。
           </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">1–4. D0 ~ D3 (同批次激活 + FP32 Ref + Eager CE)</span><span class="stage-val">12,766.7 MiB (+1,199.7)</span></div>
-            <div class="bar-track"><div class="bar-fill mem-high" style="width:98.2%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">5. D4 (+ P0 BF16 Ref，仍含 FP32 Logits 峰值)</span><span class="stage-val">12,428.4 MiB (+861.4)</span></div>
-            <div class="bar-track"><div class="bar-fill p0" style="width:95.6%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">6. D5 终态 (+ P1 Triton 在线 Softmax 消灭 Logits 物化)</span><span class="stage-val" style="color:#059669;font-weight:800;">9,465.1 MiB (-2,101.9 MiB!)</span></div>
-            <div class="bar-track"><div class="bar-fill final" style="width:72.8%"></div></div>
-          </div>
-          <div class="callout" style="margin-top:22px;">
-            <strong>为什么 D4 → D5 显存一次性暴降 2,963.3 MiB？</strong><br>
-            Qwen2.5 词表高达 <code>151,936</code>。在 <code>seq=2048</code> 下，传统 <code>logits.float()</code> 交叉熵需同时分配 FP32 Logits + 梯度张量（约 <code>2.32 GiB</code>）以及激活碎片；P1 的 Triton 算子在原位 BF16 Logits 上逐行流式完成 Online Softmax 与反向写回，配合 P0 的 BF16 Reference（省 <code>~0.95 GiB</code>），合计较 <code>D0~D3</code> 削减 <strong><code>3.23 GiB</code></strong> 峰值显存！
-          </div>
-        </div>
-      </div>
-
-      <div class="step-cards">
-        <div class="step-card">
-          <div class="sc-title"><span>Step 0 → 1：采样计划解耦（<code>D_up → D0</code>）</span><span class="pill s1">+72.78%</span></div>
-          <p>上游因 <code>update_step=1</code> 在<strong>每一步</strong>重建 Arrow 拼接表并重开进程（30 步触发 31 次构建），且在优化器更新后重跑 Proxy+Ref 双前向（<code>402.64 ms/步</code>）。解耦均匀采样窗口后普通步立降至 <code>198.19 ms</code>。</p>
-        </div>
-        <div class="step-card">
-          <div class="sc-title"><span>Step 1 → 2：Worker 跨窗口存活（<code>D0 → D1</code>）</span><span class="pill s1">+15.41%</span></div>
-          <p>持久化 Worker 队列跨采样计划存活，使每 5 步一次的窗口边界耗时从 <code>372.38 ms</code> 骤降至 <code>216.59 ms</code>（削去 <code>155.8 ms</code> 进程重建停顿）。</p>
-        </div>
-        <div class="step-card">
-          <div class="sc-title"><span>Step 2 → 3：Proxy Token Loss 复用（<code>D1 → D2</code>）</span><span class="pill s1">+13.97%</span></div>
-          <p>直接复用训练前向产出的逐 Token 损失视图计算超额损失，彻底省去每步重复的第 2 次 Proxy 模型前向，单步再降 <code>24.8 ms</code>（<code>201.9 → 177.2 ms</code>）。</p>
-        </div>
-        <div class="step-card">
-          <div class="sc-title"><span>Step 4 → 5 (P0)：原生 BF16 Ref + InferenceMode（<code>D3 → D4</code>）</span><span class="pill p0">+36.89%</span></div>
-          <p>修复 AMP 下主权重为 FP32 导致 Reference 以 FP32 加载并错失 Tensor Core 的重大性能陷阱，配合 <code>inference_mode()</code>、GPU 权重缓存与移除 <code>empty_cache()</code>，单步从 <code>175.0 ms</code> 跃升至 <code>127.9 ms</code>！</p>
-        </div>
-        <div class="step-card">
-          <div class="sc-title"><span>Step 5 → 6 (P1 终态)：Triton 融合 CE + O(K) 流式（<code>D4 → D5</code>）</span><span class="pill p1">+9.18% &amp; -2.9 GiB</span></div>
-          <p>Proxy 与 Reference 双路径统一走 Triton 融合交叉熵，并用 <code>StreamingMixtureSampler</code> 消除全部有限快照重建（<code>plan_builds: 7 → 1</code>），达成 <code>117.10 ms/步</code> 与 <code>9,465.1 MiB</code> 最低显存。</p>
         </div>
       </div>
     </div>
 
-    <!-- ODM PANEL -->
+    <!-- DOREMI -->
+    <div id="panel-doremi" class="tab-panel">
+      <div class="chart-grid">
+        <div class="chart-box">
+          <h3>DoReMi Stage 2 稳态吞吐演进（tokens/s）</h3>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">0. Upstream (D_up_upstream_boundary)</span><span class="stage-val">5,086 tok/s (402.6 ms)</span></div><div class="bar-track"><div class="bar-fill upstream" style="width:24.4%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">1. + 采样计划解耦 (D0)</span><span class="stage-val">8,788 tok/s (+72.8%)</span></div><div class="bar-track"><div class="bar-fill" style="width:42.2%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">2. + Worker 进程复用 (D1)</span><span class="stage-val">10,142 tok/s (+99.4%)</span></div><div class="bar-track"><div class="bar-fill" style="width:48.7%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">3. + Proxy Loss 复用 (D2)</span><span class="stage-val">11,560 tok/s (+127.3%)</span></div><div class="bar-track"><div class="bar-fill" style="width:55.6%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">4. + 前向后 CPU 预取 (D3)</span><span class="stage-val">11,702 tok/s (+130.1%)</span></div><div class="bar-track"><div class="bar-fill" style="width:56.2%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">5. + P0 原生 BF16 Ref + inference_mode (D4)</span><span class="stage-val">16,019 tok/s (+214.9%)</span></div><div class="bar-track"><div class="bar-fill p0" style="width:77.0%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">6. + P1 Triton 融合 CE + O(K) 流式 (D5 终态)</span><span class="stage-val" style="color:#059669;font-weight:800;">17,490 tok/s (+243.85% / 3.44×)</span></div><div class="bar-track"><div class="bar-fill final" style="width:84.1%"></div></div></div>
+        </div>
+        <div class="chart-box">
+          <h3>DoReMi 峰值显存演进（MiB）</h3>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">Upstream (11,567.1 MiB) → D0~D3 (12,767.7 MiB)</span><span class="stage-val">12,767.7 MiB</span></div><div class="bar-track"><div class="bar-fill mem-high" style="width:100%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">D5 终态 (BF16 Ref + Triton 融合 CE)</span><span class="stage-val" style="color:#059669;font-weight:800;">9,465.1 MiB (-3.23 GiB vs D0!)</span></div><div class="bar-track"><div class="bar-fill final" style="width:74.1%"></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ODM -->
     <div id="panel-odm" class="tab-panel">
       <div class="chart-grid">
         <div class="chart-box">
-          <h3>ODM 稳态吞吐逐步演进（tokens/s，越高越好）</h3>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">0. Upstream (O_up_upstream, 无多卡同步)</span><span class="stage-val">15,793 tok/s (129.68 ms)</span></div>
-            <div class="bar-track"><div class="bar-fill upstream" style="width:75.9%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">1. + 全局策略同步修复 (O0_rebuild)</span><span class="stage-val">15,818 tok/s (+0.15%)</span></div>
-            <div class="bar-track"><div class="bar-fill upstream" style="width:76.0%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">2. + Worker 进程复用 (O1_workers)</span><span class="stage-val">19,171 tok/s (+21.38%)</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:92.1%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">3. + 前向后 CPU 预取 (O2_workers_prefetch)</span><span class="stage-val">18,861 tok/s (+19.42%)</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:90.6%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">4. + P0 零同步张量暂存 + 移除 empty_cache (O3)</span><span class="stage-val">19,606 tok/s (+24.14%)</span></div>
-            <div class="bar-track"><div class="bar-fill p0" style="width:94.2%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">5. + P0/P1 全窗口逐样本 GPU 累积 + Triton CE (O4)</span><span class="stage-val">20,653 tok/s (+30.77%)</span></div>
-            <div class="bar-track"><div class="bar-fill final" style="width:99.3%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">6. + P1 O(K) 流式采样 + 系统余数配额 (O5 终态)</span><span class="stage-val" style="color:#059669;font-weight:800;">20,714 tok/s (+31.16%)</span></div>
-            <div class="bar-track"><div class="bar-fill final" style="width:99.6%"></div></div>
-          </div>
+          <h3>ODM 稳态吞吐演进（tokens/s）</h3>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">0. Upstream (O_up_upstream)</span><span class="stage-val">15,793 tok/s (边界 228.1 ms)</span></div><div class="bar-track"><div class="bar-fill upstream" style="width:75.9%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">2. + Worker 进程复用 (O1)</span><span class="stage-val">19,171 tok/s (+21.4%, 边界 118.1 ms)</span></div><div class="bar-track"><div class="bar-fill" style="width:92.1%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">4. + P0 零同步暂存 + 去 empty_cache (O3)</span><span class="stage-val">19,606 tok/s (+24.1%, 边界 105.7 ms)</span></div><div class="bar-track"><div class="bar-fill p0" style="width:94.2%"></div></div></div>
+          <div class="bar-row"><div class="bar-head"><span class="stage-name">6. + P1 窗口 GPU 反馈 + Triton + 流式 (O5 终态)</span><span class="stage-val" style="color:#059669;font-weight:800;">20,714 tok/s (+31.16%, 边界 99.1 ms)</span></div><div class="bar-track"><div class="bar-fill final" style="width:99.6%"></div></div></div>
         </div>
-
         <div class="chart-box">
-          <h3>更新边界步 P50 耗时消融（ms，越接近普通步越平滑）</h3>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">0. Upstream 边界步 P50（普通步 104.0 ms）</span><span class="stage-val" style="color:#e11d48;">228.08 ms (+124.1 ms 尖峰)</span></div>
-            <div class="bar-track"><div class="bar-fill mem-high" style="width:100%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">2. O1 Worker 复用边界步 P50</span><span class="stage-val">118.10 ms (+14.2 ms)</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:51.8%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">3. O2 前向预取边界步 P50（受 empty_cache 拖累 Max=196.7ms）</span><span class="stage-val">111.39 ms (+7.1 ms)</span></div>
-            <div class="bar-track"><div class="bar-fill" style="width:48.8%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">4. O3 P0 移除 empty_cache + 零同步暂存</span><span class="stage-val">105.69 ms (+1.6 ms)</span></div>
-            <div class="bar-track"><div class="bar-fill p0" style="width:46.3%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">6. O5 终态 O(K) 流式原位更新（普通步 98.74 ms）</span><span class="stage-val" style="color:#059669;font-weight:800;">99.14 ms (仅 +0.40 ms!)</span></div>
-            <div class="bar-track"><div class="bar-fill final" style="width:43.5%"></div></div>
-          </div>
-          <div class="callout" style="margin-top:22px;">
-            <strong>关键诊断发现（O2 → O3）：</strong><br>
-            在 <code>O2</code> 中，前向与反向之间提前触发边界更新时，旧代码无条件执行 <code>torch.cuda.empty_cache()</code> 释放了缓存池块，迫使紧随其后的反向传播触发操作系统级 <code>cudaMalloc</code> 重分配（<code>P99=172.2 ms, Max=196.7 ms</code>）。<code>O3</code> 移除该反模式并改为异步 GPU 张量暂存后，<code>Max</code> 立即回落至 <code>105.97 ms</code>！
-          </div>
+          <h3>ODM 边界尖峰消除</h3>
+          <p style="margin:0;font-size:0.88rem;color:var(--muted);">从上游每窗口 <code>+124.09 ms</code> 停顿尖峰压缩至 <code>+0.40 ms</code>（消除 99.68%），同时稳态峰值显存从 <code>9,793.3 MiB</code> 降至 <code>8,496.4 MiB</code>（省 <code>1.27 GiB</code>）。</p>
         </div>
       </div>
     </div>
 
-    <!-- BASELINE PANEL -->
+    <!-- BASELINE -->
     <div id="panel-baseline" class="tab-panel">
-      <div class="chart-grid">
-        <div class="chart-box">
-          <h3>Static Baseline 演进对比</h3>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">0. Upstream Static (B0_static, Eager FP32 CE)</span><span class="stage-val">19,661 tok/s · 104.17 ms · 9,788.1 MiB</span></div>
-            <div class="bar-track"><div class="bar-fill upstream" style="width:94.5%"></div></div>
-          </div>
-          <div class="bar-row">
-            <div class="bar-head"><span class="stage-name">1. P1 Final Static (B1_static_triton, Triton Fused CE)</span><span class="stage-val" style="color:#059669;font-weight:800;">20,808 tok/s (+5.83%) · 98.42 ms · 8,496.4 MiB (-1.26 GiB)</span></div>
-            <div class="bar-track"><div class="bar-fill final" style="width:100%"></div></div>
-          </div>
-        </div>
-        <div class="chart-box">
-          <h3>静态路径受益场景</h3>
-          <p style="margin:0;font-size:0.88rem;color:var(--muted);">
-            <code>MixTrainer.compute_loss</code> 现已支持在 <code>static_mix=True</code> 时同样走 <code>DATAFLEX_FUSED_CE=triton</code> 在线 Softmax 算子与 <code>systematic_remainder</code> 无偏配额分配。不仅加速了静态 Baseline 对照组，更直接加速了 <strong>DoReMi Stage 1（参考模型预训练）</strong> 与 <strong>DoReMi Stage 3（基于学得权重重训最终大模型）</strong> 两个占总训练预算大头的静态阶段。
-          </p>
-        </div>
+      <div class="chart-box">
+        <h3>Static Baseline 演进</h3>
+        <div class="bar-row"><div class="bar-head"><span class="stage-name">0. Upstream Static (B0_static)</span><span class="stage-val">19,661 tok/s · 104.17 ms · 9,788.1 MiB</span></div><div class="bar-track"><div class="bar-fill upstream" style="width:94.5%"></div></div></div>
+        <div class="bar-row"><div class="bar-head"><span class="stage-name">1. P1 Final Static (B1_static_triton)</span><span class="stage-val" style="color:#059669;font-weight:800;">20,808 tok/s (+5.83%) · 98.42 ms · 8,496.4 MiB (-1.26 GiB)</span></div><div class="bar-track"><div class="bar-fill final" style="width:100%"></div></div></div>
       </div>
     </div>
   </div>
 
   <div class="card">
-    <h2>二、16 阶全量单步实测数据总表（由 <code>audit_non_degradation.py</code> 实测生成）</h2>
-    <p class="sec-desc">所有指标均取自稳态区间 <code>[step 6, step 35]</code>，GPU 分位数由流上异步 <code>torch.cuda.Event</code> 零同步采集。</p>
+    <h2>二、全量 21 阶四大方法单步实测数据总表</h2>
     <div class="table-wrap">
       <table>
         <thead>
           <tr>
-            <th>方法家族</th>
-            <th>演进阶段</th>
-            <th>变体代号</th>
-            <th class="num">稳态吞吐 (tok/s)</th>
-            <th class="num">单步墙钟 (ms)</th>
-            <th class="num">GPU P50 / P95 / Max (ms)</th>
-            <th class="num">普通步 / 边界步 P50 (ms)</th>
-            <th class="num">稳态峰值显存 (MiB)</th>
-            <th class="num">预留池 (MiB)</th>
-            <th class="num">显存变化</th>
-            <th class="num">单步边际增益</th>
-            <th class="num">相对上游总加速</th>
+            <th>家族</th><th>演进阶段</th><th>变体</th><th class="num">稳态吞吐 (tok/s)</th><th class="num">单步墙钟 (ms)</th>
+            <th class="num">GPU P50 / P95 / Max (ms)</th><th class="num">普通步 / 边界步 P50 (ms)</th>
+            <th class="num">稳态峰值显存 (MiB)</th><th class="num">显存变化</th><th class="num">单阶边际</th><th class="num">相对组初始总加速</th>
           </tr>
         </thead>
         <tbody>
-          <tr class="highlight-up">
-            <td><code>Baseline</code></td><td><span class="pill up">Upstream</span></td><td><code>B0_static</code></td>
-            <td class="num">19,661</td><td class="num">104.17</td><td class="num">104.10 / 104.63 / 104.72</td><td class="num">104.10 / —</td>
-            <td class="num">9,788.1</td><td class="num">11,914.0</td><td class="num">+0.0</td><td class="num">—</td><td class="num">+0.00%</td>
-          </tr>
-          <tr class="highlight-final">
-            <td><code>Baseline</code></td><td><span class="pill p1">P1 Final</span></td><td><code>B1_static_triton</code></td>
-            <td class="num"><strong>20,808</strong></td><td class="num"><strong>98.42</strong></td><td class="num">98.38 / 98.91 / 99.04</td><td class="num">98.38 / —</td>
-            <td class="num"><strong>8,496.4</strong></td><td class="num">10,830.0</td><td class="num pos">-1,291.7</td><td class="num pos">+5.83%</td><td class="num pos">+5.83%</td>
-          </tr>
+          <tr class="highlight-up"><td><code>Baseline</code></td><td><span class="pill up">Upstream</span></td><td><code>B0_static</code></td><td class="num">19,661</td><td class="num">104.17</td><td class="num">104.10 / 104.63 / 104.72</td><td class="num">104.10 / —</td><td class="num">9,788.1</td><td class="num">+0.0</td><td class="num">—</td><td class="num">+0.00%</td></tr>
+          <tr class="highlight-final"><td><code>Baseline</code></td><td><span class="pill p1">P1 Final</span></td><td><code>B1_static_triton</code></td><td class="num"><strong>20,808</strong></td><td class="num"><strong>98.42</strong></td><td class="num">98.38 / 98.91 / 99.04</td><td class="num">98.38 / —</td><td class="num"><strong>8,496.4</strong></td><td class="num pos">-1,291.7</td><td class="num pos">+5.83%</td><td class="num pos">+5.83%</td></tr>
 
-          <tr class="highlight-up">
-            <td><code>ODM(U=5)</code></td><td><span class="pill up">Upstream</span></td><td><code>O_up_upstream</code></td>
-            <td class="num">15,793</td><td class="num">129.68</td><td class="num">104.09 / 228.63 / 259.57</td><td class="num">103.99 / 228.08</td>
-            <td class="num">9,793.3</td><td class="num">11,214.0</td><td class="num">+0.0</td><td class="num">—</td><td class="num">+0.00%</td>
-          </tr>
-          <tr>
-            <td><code>ODM(U=5)</code></td><td><span class="pill s1">Step 1: Global Sync</span></td><td><code>O0_rebuild</code></td>
-            <td class="num">15,818</td><td class="num">129.48</td><td class="num">104.42 / 229.55 / 244.55</td><td class="num">104.20 / 228.78</td>
-            <td class="num">9,793.3</td><td class="num">11,214.0</td><td class="num">+0.0</td><td class="num pos">+0.15%</td><td class="num pos">+0.15%</td>
-          </tr>
-          <tr>
-            <td><code>ODM(U=5)</code></td><td><span class="pill s1">Step 2: Worker Reuse</span></td><td><code>O1_workers</code></td>
-            <td class="num">19,171</td><td class="num">106.83</td><td class="num">103.98 / 118.20 / 118.75</td><td class="num">103.95 / 118.10</td>
-            <td class="num">9,793.3</td><td class="num">11,214.0</td><td class="num">+0.0</td><td class="num pos">+21.20%</td><td class="num pos">+21.38%</td>
-          </tr>
-          <tr>
-            <td><code>ODM(U=5)</code></td><td><span class="pill s1">Step 3: Fwd Prefetch</span></td><td><code>O2_workers_prefetch</code></td>
-            <td class="num">18,861</td><td class="num">108.59</td><td class="num">104.34 / 111.92 / 196.69</td><td class="num">104.31 / 111.39</td>
-            <td class="num">9,791.7</td><td class="num">11,648.0</td><td class="num pos">-1.5</td><td class="num neg">-1.62%</td><td class="num pos">+19.42%</td>
-          </tr>
-          <tr>
-            <td><code>ODM(U=5)</code></td><td><span class="pill p0">Step 4 (P0): Zero-Sync</span></td><td><code>O3_p0_async_nocache</code></td>
-            <td class="num">19,606</td><td class="num">104.46</td><td class="num">104.15 / 105.84 / 105.97</td><td class="num">104.11 / 105.69</td>
-            <td class="num">9,788.1</td><td class="num">11,914.0</td><td class="num pos">-5.1</td><td class="num pos">+3.95%</td><td class="num pos">+24.14%</td>
-          </tr>
-          <tr>
-            <td><code>ODM(U=5)</code></td><td><span class="pill p1">Step 5 (P0/P1): Win+Triton</span></td><td><code>O4_p0_p1_win_triton</code></td>
-            <td class="num">20,653</td><td class="num">99.16</td><td class="num">98.65 / 100.97 / 104.44</td><td class="num">98.57 / 100.75</td>
-            <td class="num"><strong>8,496.4</strong></td><td class="num">10,830.0</td><td class="num pos">-1,296.9</td><td class="num pos">+5.34%</td><td class="num pos">+30.77%</td>
-          </tr>
-          <tr class="highlight-final">
-            <td><code>ODM(U=5)</code></td><td><span class="pill p1">Step 6 (P1 Final): Stream</span></td><td><code>O5_p0_p1_full</code></td>
-            <td class="num"><strong>20,714</strong></td><td class="num"><strong>98.87</strong></td><td class="num"><strong>98.78 / 99.37 / 99.58</strong></td><td class="num"><strong>98.74 / 99.14</strong></td>
-            <td class="num"><strong>8,496.4</strong></td><td class="num">10,830.0</td><td class="num pos">-1,296.9</td><td class="num pos">+0.30%</td><td class="num pos">+31.16% (1.31×)</td>
-          </tr>
+          <tr class="highlight-up"><td><code>ODM(U=5)</code></td><td><span class="pill up">Upstream</span></td><td><code>O_up_upstream</code></td><td class="num">15,793</td><td class="num">129.68</td><td class="num">104.09 / 228.63 / 259.57</td><td class="num">103.99 / 228.08</td><td class="num">9,793.3</td><td class="num">+0.0</td><td class="num">—</td><td class="num">+0.00%</td></tr>
+          <tr><td><code>ODM(U=5)</code></td><td><span class="pill s1">Step 1: Global Sync</span></td><td><code>O0_rebuild</code></td><td class="num">15,818</td><td class="num">129.48</td><td class="num">104.42 / 229.55 / 244.55</td><td class="num">104.20 / 228.78</td><td class="num">9,793.3</td><td class="num">+0.0</td><td class="num pos">+0.15%</td><td class="num pos">+0.15%</td></tr>
+          <tr><td><code>ODM(U=5)</code></td><td><span class="pill s1">Step 2: Worker Reuse</span></td><td><code>O1_workers</code></td><td class="num">19,171</td><td class="num">106.83</td><td class="num">103.98 / 118.20 / 118.75</td><td class="num">103.95 / 118.10</td><td class="num">9,793.3</td><td class="num">+0.0</td><td class="num pos">+21.20%</td><td class="num pos">+21.38%</td></tr>
+          <tr><td><code>ODM(U=5)</code></td><td><span class="pill s1">Step 3: Fwd Prefetch</span></td><td><code>O2_workers_prefetch</code></td><td class="num">18,861</td><td class="num">108.59</td><td class="num">104.34 / 111.92 / 196.69</td><td class="num">104.31 / 111.39</td><td class="num">9,791.7</td><td class="num pos">-1.5</td><td class="num neg">-1.62%</td><td class="num pos">+19.42%</td></tr>
+          <tr><td><code>ODM(U=5)</code></td><td><span class="pill p0">Step 4 (P0): Zero-Sync</span></td><td><code>O3_p0_async_nocache</code></td><td class="num">19,606</td><td class="num">104.46</td><td class="num">104.15 / 105.84 / 105.97</td><td class="num">104.11 / 105.69</td><td class="num">9,788.1</td><td class="num pos">-5.1</td><td class="num pos">+3.95%</td><td class="num pos">+24.14%</td></tr>
+          <tr><td><code>ODM(U=5)</code></td><td><span class="pill p1">Step 5 (P0/P1): Win+Triton</span></td><td><code>O4_p0_p1_win_triton</code></td><td class="num">20,653</td><td class="num">99.16</td><td class="num">98.65 / 100.97 / 104.44</td><td class="num">98.57 / 100.75</td><td class="num">8,496.4</td><td class="num pos">-1,296.9</td><td class="num pos">+5.34%</td><td class="num pos">+30.77%</td></tr>
+          <tr class="highlight-final"><td><code>ODM(U=5)</code></td><td><span class="pill p1">Step 6 (P1 Final): Stream</span></td><td><code>O5_p0_p1_full</code></td><td class="num"><strong>20,714</strong></td><td class="num"><strong>98.87</strong></td><td class="num"><strong>98.78 / 99.37 / 99.58</strong></td><td class="num"><strong>98.74 / 99.14</strong></td><td class="num"><strong>8,496.4</strong></td><td class="num pos">-1,296.9</td><td class="num pos">+0.30%</td><td class="num pos">+31.16% (1.31×)</td></tr>
 
-          <tr class="highlight-up">
-            <td><code>DoReMi(plan=5)</code></td><td><span class="pill up">Upstream</span></td><td><code>D_up_upstream_boundary</code></td>
-            <td class="num">5,086</td><td class="num">402.64</td><td class="num">390.21 / 410.42 / 713.01</td><td class="num">— / 390.21</td>
-            <td class="num">11,567.1</td><td class="num">13,094.0</td><td class="num">+0.0</td><td class="num">—</td><td class="num">+0.00%</td>
-          </tr>
-          <tr>
-            <td><code>DoReMi(plan=5)</code></td><td><span class="pill s1">Step 1: Decoupled Plan</span></td><td><code>D0_recompute_fp32ref</code></td>
-            <td class="num">8,788</td><td class="num">233.04</td><td class="num">198.27 / 374.89 / 380.06</td><td class="num">198.19 / 372.38</td>
-            <td class="num">12,767.7</td><td class="num">15,132.0</td><td class="num neg">+1,200.7</td><td class="num pos">+72.78%</td><td class="num pos">+72.78%</td>
-          </tr>
-          <tr>
-            <td><code>DoReMi(plan=5)</code></td><td><span class="pill s1">Step 2: Worker Reuse</span></td><td><code>D1_workers</code></td>
-            <td class="num">10,142</td><td class="num">201.92</td><td class="num">198.36 / 217.01 / 218.12</td><td class="num">198.15 / 216.59</td>
-            <td class="num">12,767.7</td><td class="num">15,132.0</td><td class="num neg">+1,200.7</td><td class="num pos">+15.41%</td><td class="num pos">+99.40%</td>
-          </tr>
-          <tr>
-            <td><code>DoReMi(plan=5)</code></td><td><span class="pill s1">Step 3: Loss Reuse</span></td><td><code>D2_workers_loss_reuse</code></td>
-            <td class="num">11,560</td><td class="num">177.17</td><td class="num">173.87 / 190.49 / 190.93</td><td class="num">173.78 / 190.24</td>
-            <td class="num">12,766.7</td><td class="num">14,784.0</td><td class="num neg">+1,199.7</td><td class="num pos">+13.97%</td><td class="num pos">+127.26%</td>
-          </tr>
-          <tr>
-            <td><code>DoReMi(plan=5)</code></td><td><span class="pill s1">Step 4: Fwd Prefetch</span></td><td><code>D3_workers_loss_prefetch</code></td>
-            <td class="num">11,702</td><td class="num">175.02</td><td class="num">174.12 / 179.97 / 180.14</td><td class="num">174.01 / 179.84</td>
-            <td class="num">12,766.7</td><td class="num">14,366.0</td><td class="num neg">+1,199.7</td><td class="num pos">+1.23%</td><td class="num pos">+130.06%</td>
-          </tr>
-          <tr>
-            <td><code>DoReMi(plan=5)</code></td><td><span class="pill p0">Step 5 (P0): BF16 Ref</span></td><td><code>D4_p0_bf16ref_infmode</code></td>
-            <td class="num">16,019</td><td class="num">127.85</td><td class="num">127.78 / 128.65 / 128.72</td><td class="num">127.62 / 128.60</td>
-            <td class="num">12,428.4</td><td class="num">14,068.0</td><td class="num neg">+861.4</td><td class="num pos">+36.89%</td><td class="num pos">+214.93%</td>
-          </tr>
-          <tr class="highlight-final">
-            <td><code>DoReMi(plan=5)</code></td><td><span class="pill p1">Step 6 (P1 Final): Triton+Stream</span></td><td><code>D5_p0_p1_full</code></td>
-            <td class="num"><strong>17,490</strong></td><td class="num"><strong>117.10</strong></td><td class="num"><strong>117.06 / 117.55 / 117.57</strong></td><td class="num">— / <strong>117.06</strong></td>
-            <td class="num"><strong>9,465.1</strong></td><td class="num"><strong>11,264.0</strong></td><td class="num pos">-2,101.9</td><td class="num pos">+9.18%</td><td class="num pos">+243.85% (3.44×)</td>
-          </tr>
+          <tr class="highlight-up"><td><code>DoReMi(plan=5)</code></td><td><span class="pill up">Upstream</span></td><td><code>D_up_upstream_boundary</code></td><td class="num">5,086</td><td class="num">402.64</td><td class="num">390.21 / 410.42 / 713.01</td><td class="num">— / 390.21</td><td class="num">11,567.1</td><td class="num">+0.0</td><td class="num">—</td><td class="num">+0.00%</td></tr>
+          <tr><td><code>DoReMi(plan=5)</code></td><td><span class="pill s1">Step 1: Decoupled Plan</span></td><td><code>D0_recompute_fp32ref</code></td><td class="num">8,788</td><td class="num">233.04</td><td class="num">198.27 / 374.89 / 380.06</td><td class="num">198.19 / 372.38</td><td class="num">12,767.7</td><td class="num neg">+1,200.7</td><td class="num pos">+72.78%</td><td class="num pos">+72.78%</td></tr>
+          <tr><td><code>DoReMi(plan=5)</code></td><td><span class="pill s1">Step 2: Worker Reuse</span></td><td><code>D1_workers</code></td><td class="num">10,142</td><td class="num">201.92</td><td class="num">198.36 / 217.01 / 218.12</td><td class="num">198.15 / 216.59</td><td class="num">12,767.7</td><td class="num neg">+1,200.7</td><td class="num pos">+15.41%</td><td class="num pos">+99.40%</td></tr>
+          <tr><td><code>DoReMi(plan=5)</code></td><td><span class="pill s1">Step 3: Loss Reuse</span></td><td><code>D2_workers_loss_reuse</code></td><td class="num">11,560</td><td class="num">177.17</td><td class="num">173.87 / 190.49 / 190.93</td><td class="num">173.78 / 190.24</td><td class="num">12,766.7</td><td class="num neg">+1,199.7</td><td class="num pos">+13.97%</td><td class="num pos">+127.26%</td></tr>
+          <tr><td><code>DoReMi(plan=5)</code></td><td><span class="pill s1">Step 4: Fwd Prefetch</span></td><td><code>D3_workers_loss_prefetch</code></td><td class="num">11,702</td><td class="num">175.02</td><td class="num">174.12 / 179.97 / 180.14</td><td class="num">174.01 / 179.84</td><td class="num">12,766.7</td><td class="num neg">+1,199.7</td><td class="num pos">+1.23%</td><td class="num pos">+130.06%</td></tr>
+          <tr><td><code>DoReMi(plan=5)</code></td><td><span class="pill p0">Step 5 (P0): BF16 Ref</span></td><td><code>D4_p0_bf16ref_infmode</code></td><td class="num">16,019</td><td class="num">127.85</td><td class="num">127.78 / 128.65 / 128.72</td><td class="num">127.62 / 128.60</td><td class="num">12,428.4</td><td class="num neg">+861.4</td><td class="num pos">+36.89%</td><td class="num pos">+214.93%</td></tr>
+          <tr class="highlight-final"><td><code>DoReMi(plan=5)</code></td><td><span class="pill p1">Step 6 (P1 Final): Triton+Stream</span></td><td><code>D5_p0_p1_full</code></td><td class="num"><strong>17,490</strong></td><td class="num"><strong>117.10</strong></td><td class="num"><strong>117.06 / 117.55 / 117.57</strong></td><td class="num">— / <strong>117.06</strong></td><td class="num"><strong>9,465.1</strong></td><td class="num pos">-2,101.9</td><td class="num pos">+9.18%</td><td class="num pos">+243.85% (3.44×)</td></tr>
+
+          <tr class="highlight-up"><td><code>ADO(U=5)</code></td><td><span class="pill up">Ref Port (CPU SciPy)</span></td><td><code>A0_naive_scipy_rebuild</code></td><td class="num">2,527</td><td class="num">810.40</td><td class="num">105.28 / 3,782.17 / 5,820.49</td><td class="num">105.14 / 3,694.91</td><td class="num">9,682.9</td><td class="num">+0.0</td><td class="num">—</td><td class="num">+0.00%</td></tr>
+          <tr><td><code>ADO(U=5)</code></td><td><span class="pill s1">Step 1: Worker+NoCache</span></td><td><code>A1_workers_nocache</code></td><td class="num">2,942</td><td class="num">696.05</td><td class="num">105.12 / 3,496.79 / 3,598.42</td><td class="num">105.11 / 3,367.44</td><td class="num">9,681.4</td><td class="num pos">-1.4</td><td class="num pos">+16.43%</td><td class="num pos">+16.43%</td></tr>
+          <tr><td><code>ADO(U=5)</code></td><td><span class="pill p0">Step 2 (P0): GPU L-BFGS</span></td><td><code>A2_gpu_solver_zerosync</code></td><td class="num">18,430</td><td class="num">111.12</td><td class="num">105.01 / 135.52 / 137.75</td><td class="num">104.95 / 135.21</td><td class="num">9,681.4</td><td class="num pos">-1.4</td><td class="num pos">+526.39%</td><td class="num pos">+629.29%</td></tr>
+          <tr><td><code>ADO(U=5)</code></td><td><span class="pill p1">Step 3 (P1): +Triton CE</span></td><td><code>A3_triton_ce</code></td><td class="num">19,621</td><td class="num">104.38</td><td class="num">98.21 / 128.86 / 130.91</td><td class="num">98.19 / 128.57</td><td class="num">8,496.4</td><td class="num pos">-1,186.5</td><td class="num pos">+6.46%</td><td class="num pos">+676.41%</td></tr>
+          <tr class="highlight-final"><td><code>ADO(U=5)</code></td><td><span class="pill p1">Step 4 (P1 Final): +Stream</span></td><td><code>A4_p0_p1_full</code></td><td class="num"><strong>19,804</strong></td><td class="num"><strong>103.41</strong></td><td class="num"><strong>98.48 / 123.30 / 123.79</strong></td><td class="num"><strong>98.41 / 123.16</strong></td><td class="num"><strong>8,496.4</strong></td><td class="num pos">-1,186.5</td><td class="num pos">+0.93%</td><td class="num pos">+683.65% (7.84×)</td></tr>
         </tbody>
       </table>
     </div>

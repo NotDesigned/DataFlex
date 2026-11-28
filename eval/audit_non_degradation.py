@@ -49,7 +49,7 @@ def _entropy(p: list[float]) -> float:
 
 
 def _load_policy_trajectory(run_dir: Path) -> dict[str, Any]:
-    for fname in ("odm_weights.jsonl", "doremi_weights.jsonl"):
+    for fname in ("odm_weights.jsonl", "doremi_weights.jsonl", "ado_weights.jsonl"):
         fpath = run_dir / fname
         if fpath.is_file():
             rows = [json.loads(line) for line in fpath.read_text(encoding="utf-8").splitlines() if line.strip()]

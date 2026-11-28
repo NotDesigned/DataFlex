@@ -41,7 +41,7 @@ done
 cd "$PROJECT_ROOT"
 
 if [[ "$PARALLEL_STEP" == "1" ]]; then
-  for FAMILY in baseline odm doremi; do
+  for FAMILY in baseline odm doremi ado; do
     RUN_NAME="${RUN_PREFIX}-step-${FAMILY}-${TIER}-${GPUS}gpu"
     echo "[submit_mlexp] Submitting parallel shard: $RUN_NAME (executor=$EXECUTOR, gpus=$GPUS, alloc=$ALLOCATION)"
     "$ML_EXP_BIN" submit "$PROJECT_ROOT" \

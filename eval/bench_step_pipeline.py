@@ -34,8 +34,11 @@ def build_step_specs(
     s_warmup: int,
     odm_win: int,
     d_win: str,
+    ado_win: int | None = None,
 ) -> list[dict[str, Any]]:
     odm_pol_warmup = min(4, max(1, s_warmup))
+    ado_u = int(ado_win if ado_win is not None else odm_win)
+    ado_pol_warmup = min(4, max(2, s_warmup))
     doremi_legacy_warmup = max(1, min(5, s_warmup))
     return [
         # ==================================================================
@@ -399,6 +402,134 @@ def build_step_specs(
                 "DATAFLEX_BUFFER_WEIGHT_LOGS": "1",
             },
         },
+        # ==================================================================
+        # 4. ADO Progressive Ladder (Naive SciPy Port -> GPU L-BFGS + Triton + Stream) — 5 Stages
+        # ==================================================================
+        {
+            "method": "ado",
+            "family": f"ADO(U={ado_u})",
+            "variant": "A0_naive_scipy_rebuild",
+            "stage_label": "Ref Port (CPU SciPy)",
+            "preset_tags": {"core", "full_ladder"},
+            "description": "Naive ADO port: per-step .cpu() sync + CPU SciPy 512xK L-BFGS + loader rebuild + empty_cache + eager CE",
+            "component": "ado",
+            "static_mix": False,
+            "init_props": natural_props,
+            "warmup_step": ado_pol_warmup,
+            "update_step": ado_u,
+            "comp_kw": {
+                "ado_warmup": ado_pol_warmup,
+                "ado_ignore_steps": 1,
+                "ado_solver_backend": "cpu_scipy",
+                "ado_collection_mode": "sync_step",
+            },
+            "env": {
+                "DATAFLEX_REUSE_MIXTURE_LOADER": "0",
+                "DATAFLEX_EMPTY_CACHE_ON_UPDATE": "1",
+                "DATAFLEX_FUSED_CE": "eager",
+            },
+        },
+        {
+            "method": "ado",
+            "family": f"ADO(U={ado_u})",
+            "variant": "A1_workers_nocache",
+            "stage_label": "Step 1: Worker+NoCache",
+            "preset_tags": {"full_ladder"},
+            "description": "+ Persistent DataLoader worker reuse + remove boundary empty_cache() (exposes CPU SciPy L-BFGS stall)",
+            "component": "ado",
+            "static_mix": False,
+            "init_props": natural_props,
+            "warmup_step": ado_pol_warmup,
+            "update_step": ado_u,
+            "comp_kw": {
+                "ado_warmup": ado_pol_warmup,
+                "ado_ignore_steps": 1,
+                "ado_solver_backend": "cpu_scipy",
+                "ado_collection_mode": "sync_step",
+            },
+            "env": {
+                "DATAFLEX_REUSE_MIXTURE_LOADER": "1",
+                "DATAFLEX_EMPTY_CACHE_ON_UPDATE": "0",
+                "DATAFLEX_BUFFER_WEIGHT_LOGS": "1",
+                "DATAFLEX_FUSED_CE": "eager",
+            },
+        },
+        {
+            "method": "ado",
+            "family": f"ADO(U={ado_u})",
+            "variant": "A2_gpu_solver_zerosync",
+            "stage_label": "Step 2 (P0): GPU L-BFGS",
+            "preset_tags": {"core", "full_ladder"},
+            "description": "+ Vectorized GPU batched L-BFGS solver (512xK in parallel) + zero-sync GPU window ring buffer",
+            "component": "ado",
+            "static_mix": False,
+            "init_props": natural_props,
+            "warmup_step": ado_pol_warmup,
+            "update_step": ado_u,
+            "comp_kw": {
+                "ado_warmup": ado_pol_warmup,
+                "ado_ignore_steps": 1,
+                "ado_solver_backend": "gpu_batched",
+                "ado_collection_mode": "gpu_window",
+            },
+            "env": {
+                "DATAFLEX_REUSE_MIXTURE_LOADER": "1",
+                "DATAFLEX_EMPTY_CACHE_ON_UPDATE": "0",
+                "DATAFLEX_BUFFER_WEIGHT_LOGS": "1",
+                "DATAFLEX_FUSED_CE": "eager",
+            },
+        },
+        {
+            "method": "ado",
+            "family": f"ADO(U={ado_u})",
+            "variant": "A3_triton_ce",
+            "stage_label": "Step 3 (P1): +Triton CE",
+            "preset_tags": {"full_ladder"},
+            "description": "+ Triton online-softmax fused per-token CE (eliminates [B*S, V] FP32 logits materialization)",
+            "component": "ado",
+            "static_mix": False,
+            "init_props": natural_props,
+            "warmup_step": ado_pol_warmup,
+            "update_step": ado_u,
+            "comp_kw": {
+                "ado_warmup": ado_pol_warmup,
+                "ado_ignore_steps": 1,
+                "ado_solver_backend": "gpu_batched",
+                "ado_collection_mode": "gpu_window",
+            },
+            "env": {
+                "DATAFLEX_REUSE_MIXTURE_LOADER": "1",
+                "DATAFLEX_EMPTY_CACHE_ON_UPDATE": "0",
+                "DATAFLEX_BUFFER_WEIGHT_LOGS": "1",
+                "DATAFLEX_FUSED_CE": "triton",
+            },
+        },
+        {
+            "method": "ado",
+            "family": f"ADO(U={ado_u})",
+            "variant": "A4_p0_p1_full",
+            "stage_label": "Step 4 (P1 Final): +O(K) Stream",
+            "preset_tags": {"core", "full_ladder", "fast_only"},
+            "description": "+ O(K) StreamingMixtureSampler + systematic_remainder (zero Arrow rebuild / zero reset)",
+            "component": "ado",
+            "static_mix": False,
+            "init_props": natural_props,
+            "warmup_step": ado_pol_warmup,
+            "update_step": ado_u,
+            "comp_kw": {
+                "ado_warmup": ado_pol_warmup,
+                "ado_ignore_steps": 1,
+                "ado_solver_backend": "gpu_batched",
+                "ado_collection_mode": "gpu_window",
+            },
+            "env": {
+                "DATAFLEX_STREAMING_MIXTURE": "1",
+                "DATAFLEX_MIXTURE_ALLOCATION": "systematic_remainder",
+                "DATAFLEX_EMPTY_CACHE_ON_UPDATE": "0",
+                "DATAFLEX_BUFFER_WEIGHT_LOGS": "1",
+                "DATAFLEX_FUSED_CE": "triton",
+            },
+        },
     ]
 
 
@@ -406,7 +537,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Standalone Per-Step Speed, Latency & VRAM Benchmark.")
     parser.add_argument("--tier", choices=["smoke", "standard", "full"], default="smoke")
     parser.add_argument("--preset", choices=["core", "full_ladder", "fast_only"], default="core")
-    parser.add_argument("--methods", type=str, default="baseline,odm,doremi", help="Comma-separated: baseline,odm,doremi")
+    parser.add_argument(
+        "--methods",
+        type=str,
+        default="baseline,odm,doremi,ado",
+        help="Comma-separated: baseline,odm,doremi,ado",
+    )
     parser.add_argument("--variants", type=str, default="", help="Explicit comma-separated variant names to run")
     parser.add_argument("--list-variants", action="store_true", help="List available step-benchmark variants and exit")
     parser.add_argument("--gpus", type=str, default="0,1")
