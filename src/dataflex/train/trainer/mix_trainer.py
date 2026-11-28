@@ -37,6 +37,7 @@ from typing_extensions import override
 import dataflex.train.mixer  # noqa: F401
 from dataflex.core.registry import REGISTRY
 from dataflex.train.hooks import WHOLE_DATASET, DataflexTrainerMixin, group_by_length_requested, performance_scope
+from dataflex.utils.fused_loss import causal_per_token_loss
 from dataflex.utils.load_component import load_component
 from dataflex.utils.logging import logger
 
@@ -138,6 +139,13 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
             raise ValueError("DATAFLEX_DOREMI_PLAN_STEPS must be positive or 'full'")
         return steps
 
+    def _streaming_mixture_enabled(self) -> bool:
+        return (
+            os.getenv("DATAFLEX_STREAMING_MIXTURE", "0") == "1"
+            and getattr(self, "mixture_manager", None) is not None
+            and not group_by_length_requested(getattr(self, "args", None))
+        )
+
     def _draw_mixture_plan(self, steps: int) -> None:
         self.train_dataset = self.mixture_manager.rebuild(
             num_samples=self._total_train_batch_size * steps
@@ -158,6 +166,13 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
         self.print_mixture_info()
         fa = self.finetuning_args
         independent_steps = self._independent_doremi_plan_steps()
+        if self._streaming_mixture_enabled() and not fa.static_mix:
+            if independent_steps is not None or getattr(self.mixer, "scoring_timing", None) == "same_step":
+                if hasattr(self.mixer, "get_current_doremi_weights"):
+                    k = len(self.mixture_manager.names)
+                    self.mixture_manager.set_proportions([1.0 / k] * k)
+            logger.info("[Dataflex] Using O(K) streaming mixture sampler without finite snapshot rebuilds.")
+            return
         if independent_steps is not None:
             k = len(self.mixture_manager.names)
             self.mixture_manager.set_proportions([1.0 / k] * k)
@@ -214,10 +229,10 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
             return None
 
         self.accelerator.wait_for_everyone()
-        if torch.cuda.is_available():
+        if os.getenv("DATAFLEX_EMPTY_CACHE_ON_UPDATE", "0") == "1" and torch.cuda.is_available():
             torch.cuda.empty_cache()
-        if torch.distributed.is_initialized():
-            torch.distributed.barrier()
+            if torch.distributed.is_initialized():
+                torch.distributed.barrier()
 
         update_times = (step_id // independent_steps if independent_steps is not None
                         else (step_id - fa.warmup_step) // fa.update_step + 1)
@@ -245,6 +260,16 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
             )
 
         self.mixture_manager.set_proportions(probs)
+        streaming_sampler = getattr(self, "_dataflex_streaming_sampler", None)
+        if streaming_sampler is not None:
+            streaming_sampler.update_proportions(self.mixture_manager._current_probs())
+            if self.accelerator.is_main_process:
+                logger.info(
+                    f"[Dataflex] Updated streaming mixture proportions in-place at step {step_id} (no iterator reset)."
+                )
+                self.print_mixture_info()
+            return None
+
         steps = (min(independent_steps, self.state.max_steps - step_id)
                  if independent_steps is not None else fa.update_step)
         self._draw_mixture_plan(steps)
@@ -335,12 +360,33 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
             self._odm_forward_prefetch_count = getattr(self, "_odm_forward_prefetch_count", 0) + 1
 
     def _record_odm_feedback(self, inputs, loss):
+        if getattr(self, "_odm_window_recorded_microbatch", False):
+            self._odm_window_recorded_microbatch = False
+            return
         if (
             not self.finetuning_args.static_mix
             and self.mixer is not None
             and hasattr(self.mixer, 'update_batch_info')
         ):
             domain_id = inputs.get('domain_id') if hasattr(inputs, 'get') else None
+            if domain_id is None:
+                return
+            if getattr(self.mixer, "feedback_mode", "last_batch") == "window" and hasattr(
+                self.mixer, "accumulate_window_feedback"
+            ):
+                loss_t = loss.detach() if torch.is_tensor(loss) else torch.tensor([float(loss)])
+                dom_t = domain_id.detach() if torch.is_tensor(domain_id) else torch.tensor([int(domain_id)], device=loss_t.device)
+                self.mixer.accumulate_window_feedback(loss_t, dom_t)
+                return
+            if torch.is_tensor(loss) and hasattr(self.mixer, "record_batch_tensors"):
+                dom_t = (
+                    domain_id.detach()
+                    if torch.is_tensor(domain_id)
+                    else torch.tensor([int(domain_id)], device=loss.device, dtype=torch.long)
+                )
+                if dom_t.numel() > 0:
+                    self.mixer.record_batch_tensors(loss, dom_t)
+                return
             if torch.is_tensor(domain_id):
                 domain_id = int(domain_id.view(-1)[0].item()) if domain_id.numel() else None
             if domain_id is not None:
@@ -350,6 +396,7 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
     def training_step(self, model, inputs, num_items_in_batch=None):
         self._odm_in_training_step = self._odm_forward_prefetch_enabled()
         self._doremi_in_training_step = self._doremi_forward_prefetch_enabled()
+        self._odm_window_recorded_microbatch = False
         try:
             if self._odm_in_training_step:
                 self._validate_odm_forward_prefetch()
@@ -372,13 +419,53 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
 
     @override
     def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
-        """DoReMi weights the loss by the sample's domain; other mixers do not."""
+        """DoReMi weights the loss by the sample's domain; ODM window mode accumulates per-sample losses."""
         is_doremi = (
             self.mixer is not None
             and hasattr(self.mixer, 'get_current_doremi_weights')
             and not self.finetuning_args.static_mix
         )
         if not is_doremi:
+            odm_window = (
+                self.mixer is not None
+                and not self.finetuning_args.static_mix
+                and getattr(self.mixer, "feedback_mode", "last_batch") == "window"
+                and hasattr(self.mixer, "accumulate_window_feedback")
+            )
+            base_model = getattr(model, "module", model)
+            if (
+                odm_window
+                and hasattr(inputs, "get")
+                and inputs.get("domain_id") is not None
+                and inputs.get("labels") is not None
+                and getattr(self, "label_smoother", None) is None
+                and not getattr(self.finetuning_args, "use_asft_loss", False)
+                and hasattr(base_model, "config")
+            ):
+                domain_ids = inputs["domain_id"]
+                labels = inputs["labels"]
+                model_inputs = {k: v for k, v in inputs.items() if k not in {"domain_id", "labels"}}
+                outputs = model(**model_inputs)
+                logits = getattr(outputs, "logits", None)
+                if logits is not None:
+                    per_token_loss, valid_mask = causal_per_token_loss(logits, labels)
+                    per_sample_loss = per_token_loss.sum(dim=1) / valid_mask.sum(dim=1).clamp(min=1)
+                    if model.training and torch.is_grad_enabled():
+                        self.mixer.accumulate_window_feedback(per_sample_loss.detach(), domain_ids)
+                        self._odm_window_recorded_microbatch = True
+                    if num_items_in_batch is not None:
+                        denom = (
+                            num_items_in_batch.to(per_token_loss.device)
+                            if torch.is_tensor(num_items_in_batch)
+                            else float(num_items_in_batch)
+                        )
+                        loss = per_token_loss.sum() / denom
+                    else:
+                        loss = per_token_loss.sum() / valid_mask.sum().clamp(min=1)
+                    if self._odm_forward_prefetch_enabled():
+                        self._odm_prepare_after_forward(model, inputs, loss)
+                    return (loss, outputs) if return_outputs else loss
+
             result = super().compute_loss(
                 model, inputs, return_outputs=return_outputs, num_items_in_batch=num_items_in_batch
             )
@@ -437,28 +524,29 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
 
         if self.label_smoother is not None:
             # HF LabelSmoother returns a scalar, so calling it directly loses
-            # the domain dimension.  Use its epsilon with unreduced causal CE.
+            # the domain dimension.  Use its epsilon with fused unreduced CE.
             epsilon = float(getattr(self.label_smoother, "epsilon", 0.0))
-            shift_logits = logits[..., :-1, :].contiguous()
-            shift_labels = labels[..., 1:].contiguous().long()
-            per_token_loss = torch.nn.functional.cross_entropy(
-                shift_logits.view(-1, shift_logits.size(-1)).float(), shift_labels.view(-1),
-                reduction="none", ignore_index=-100, label_smoothing=epsilon,
-            ).view(shift_labels.size())
+            per_token_loss, _ = self.mixer.per_token_loss_from_logits(
+                logits, labels, label_smoothing=epsilon
+            )
 
         per_sample_loss = per_token_loss.sum(dim=1) / valid_mask.sum(dim=1).clamp(min=1)
-        domain_weights = self.mixer.get_current_doremi_weights()
-
-        domain_weights_tensor = torch.tensor(
-            domain_weights, dtype=per_sample_loss.dtype, device=per_sample_loss.device
-        )
+        if hasattr(self.mixer, "get_domain_weights_tensor"):
+            domain_weights_tensor = self.mixer.get_domain_weights_tensor(
+                per_sample_loss.device, per_sample_loss.dtype
+            )
+        else:
+            domain_weights = self.mixer.get_current_doremi_weights()
+            domain_weights_tensor = torch.tensor(
+                domain_weights, dtype=per_sample_loss.dtype, device=per_sample_loss.device
+            )
         domain_ids = domain_ids.to(device=per_sample_loss.device, dtype=torch.long).reshape(-1)
         sample_weights = domain_weights_tensor[domain_ids]
         weighted_loss = (per_sample_loss * sample_weights).mean()
 
         if self.accelerator.is_main_process and torch.rand(1).item() < 0.01:  # ~1% of steps
             logger.info(
-                f"[DoremiMixer] Loss reweighting - domain_weights: {domain_weights}, "
+                f"[DoremiMixer] Loss reweighting - domain_weights: {self.mixer.get_current_doremi_weights()}, "
                 f"sample mean loss: {per_sample_loss.mean().item():.4f}, "
                 f"weighted loss: {weighted_loss.item():.4f}"
             )
@@ -473,7 +561,11 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
 
     @override
     def train(self, *args, **kwargs):
-        out = super().train(*args, **kwargs)
+        try:
+            out = super().train(*args, **kwargs)
+        finally:
+            if self.mixer is not None and hasattr(self.mixer, "flush_weight_logs"):
+                self.mixer.flush_weight_logs()
         if self.mixer is not None and hasattr(self.mixer, 'save_average_weights'):
             if self.accelerator.is_main_process:
                 logger.info("[Dataflex] Saving DoReMi average weights for Step 2...")
@@ -517,8 +609,15 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
 
     @override
     def get_train_dataloader(self, indices: Optional[List[int]] = None) -> DataLoader:
-        """Training DataLoader over the current mixture snapshot."""
+        """Training DataLoader over the current mixture snapshot or O(K) stream."""
         self._ensure_initial_snapshot()
+        if (
+            indices is None
+            and not getattr(self.finetuning_args, "static_mix", False)
+            and self._streaming_mixture_enabled()
+        ):
+            from dataflex.train.data.streaming_mixture import streaming_mixture_dataloader
+            return streaming_mixture_dataloader(self)
         if (
             os.getenv("DATAFLEX_REUSE_MIXTURE_LOADER", "0") == "1"
             and indices is None

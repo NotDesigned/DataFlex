@@ -1,4 +1,5 @@
 from dataflex.core.registry import register_mixer
+from dataflex.utils.fused_loss import causal_per_token_loss
 from dataflex.utils.logging import logger
 from dataflex.train.hooks import performance_scope
 from .base_mixer import Mixer
@@ -7,11 +8,24 @@ import torch
 import os
 from contextlib import nullcontext
 
+_DTYPE_ALIASES = {
+    "bf16": torch.bfloat16,
+    "bfloat16": torch.bfloat16,
+    "fp16": torch.float16,
+    "float16": torch.float16,
+    "half": torch.float16,
+    "fp32": torch.float32,
+    "float32": torch.float32,
+    "float": torch.float32,
+}
+
+
 @register_mixer("doremi")
 class DoremiMixer(Mixer):
     def __init__(self, mixture_manager, reference_model_path=None, reweight_eta=1.0, reweight_eps=1e-3,
                  accelerator=None, output_dir=None, dataset=None, data_collator=None,
-                 scoring_timing="boundary", reuse_proxy_loss=False, **kwargs):
+                 scoring_timing="boundary", reuse_proxy_loss=False,
+                 reference_dtype="auto", use_inference_mode=True, compile_reference=False, **kwargs):
         super().__init__(mixture_manager)
         self.reference_model_path = reference_model_path
         self.reweight_eta = float(reweight_eta)
@@ -33,15 +47,37 @@ class DoremiMixer(Mixer):
         self.reuse_proxy_loss = bool(reuse_proxy_loss)
         self._reuse_eligible = None
         self.proxy_loss_reuse_count = 0
+
+        env_ref_dtype = os.getenv("DATAFLEX_DOREMI_REFERENCE_DTYPE")
+        self.reference_dtype_spec = (env_ref_dtype if env_ref_dtype not in (None, "") else str(reference_dtype)).strip().lower()
+        if self.reference_dtype_spec not in {"auto", "proxy_storage", *_DTYPE_ALIASES}:
+            raise ValueError(f"Unsupported DoReMi reference_dtype: {self.reference_dtype_spec}")
+
+        env_inf = os.getenv("DATAFLEX_DOREMI_INFERENCE_MODE")
+        self.use_inference_mode = (
+            env_inf.strip().lower() in {"1", "true", "yes"}
+            if env_inf not in (None, "")
+            else bool(use_inference_mode)
+        )
+        env_compile = os.getenv("DATAFLEX_DOREMI_COMPILE_REFERENCE")
+        self.compile_reference = (
+            env_compile.strip().lower() in {"1", "true", "yes"}
+            if env_compile not in (None, "")
+            else bool(compile_reference)
+        )
         
         k = len(self.mixture_manager.names)
         self.domain_weights = np.ones(k) / k  # Algorithm 1 line 26
         self.perdomain_scores = np.zeros(k)
         self.weight_history = []
         self.step_history = []
+        self._cached_weights_key = None
+        self._cached_weights_tensor = None
+        self._jsonl_buffer = []
         
         self.reference_model = None
         self.reference_model_loaded = False
+        self.resolved_reference_dtype = None
         
         # Check for DeepSpeed ZeRO-3 which requires special handling
         self.using_deepspeed_zero3 = False
@@ -61,6 +97,30 @@ class DoremiMixer(Mixer):
         
         logger.info(f"[DoremiMixer] Init: k={k}, η={self.reweight_eta}, c={self.reweight_eps}")
     
+    def _resolve_reference_dtype(self, proxy_model) -> torch.dtype:
+        if self.reference_dtype_spec in _DTYPE_ALIASES:
+            return _DTYPE_ALIASES[self.reference_dtype_spec]
+
+        base = getattr(proxy_model, "module", proxy_model)
+        try:
+            storage_dtype = next(base.parameters()).dtype
+        except StopIteration:
+            storage_dtype = getattr(base, "dtype", torch.float32)
+
+        if self.reference_dtype_spec == "proxy_storage":
+            return storage_dtype
+
+        # "auto": match active mixed-precision compute dtype when available so
+        # frozen reference scoring avoids FP32 storage/cast overhead under AMP.
+        mp_mode = str(getattr(self.accelerator, "mixed_precision", "") or "").lower()
+        if mp_mode == "bf16":
+            return torch.bfloat16
+        if mp_mode == "fp16":
+            return torch.float16
+        if torch.cuda.is_available() and torch.is_autocast_enabled():
+            return torch.get_autocast_gpu_dtype()
+        return storage_dtype
+
     def _load_reference_model(self, proxy_model):
         if self.reference_model_loaded:
             return
@@ -70,21 +130,27 @@ class DoremiMixer(Mixer):
         
         try:
             from transformers import AutoModelForCausalLM
+            target_dtype = self._resolve_reference_dtype(proxy_model)
             self.reference_model = AutoModelForCausalLM.from_pretrained(
                 self.reference_model_path,
-                torch_dtype=proxy_model.dtype if hasattr(proxy_model, 'dtype') else torch.float32,
+                torch_dtype=target_dtype,
                 trust_remote_code=True
             )
             device = next(proxy_model.parameters()).device
-            self.reference_model = self.reference_model.to(device)
+            self.reference_model = self.reference_model.to(device=device, dtype=target_dtype)
             self.reference_model.eval()
             for param in self.reference_model.parameters():
                 param.requires_grad = False
+            self.resolved_reference_dtype = target_dtype
             
             # Log model info
             num_params = sum(p.numel() for p in self.reference_model.parameters())
             logger.info(f"[DoremiMixer] Reference model loaded successfully with {num_params:,} parameters")
-            logger.info(f"[DoremiMixer] Reference model device: {device}, dtype: {self.reference_model.dtype}")
+            logger.info(f"[DoremiMixer] Reference model device: {device}, dtype: {target_dtype}")
+
+            if self.compile_reference and hasattr(torch, "compile"):
+                self.reference_model = torch.compile(self.reference_model, dynamic=False)
+                logger.info("[DoremiMixer] Reference model wrapped with torch.compile(dynamic=False)")
             
             self.reference_model_loaded = True
         except Exception as e:
@@ -129,15 +195,20 @@ class DoremiMixer(Mixer):
         return model, nullcontext()
     
     @staticmethod
-    def per_token_loss_from_logits(logits, labels):
+    def per_token_loss_from_logits(logits, labels, label_smoothing: float = 0.0):
         """Causal token losses shared by training and scoring (graph retained)."""
-        shift_logits = logits[..., :-1, :].contiguous()
-        shift_labels = labels[..., 1:].contiguous().long()
-        token_losses = torch.nn.functional.cross_entropy(
-            shift_logits.view(-1, shift_logits.size(-1)).float(),
-            shift_labels.view(-1), reduction="none", ignore_index=-100,
-        ).view(shift_labels.size())
-        return token_losses, shift_labels != -100
+        return causal_per_token_loss(logits, labels, label_smoothing=label_smoothing)
+
+    def get_domain_weights_tensor(self, device: torch.device, dtype: torch.dtype) -> torch.Tensor:
+        """Return cached domain-weight tensor on ``(device, dtype)`` without redundant H2D syncs."""
+        key = (device, dtype, tuple(float(x) for x in self.domain_weights))
+        cached = getattr(self, "_cached_weights_tensor", None)
+        if cached is not None and getattr(self, "_cached_weights_key", None) == key:
+            return cached
+        tensor = torch.tensor(key[2], dtype=dtype, device=device)
+        self._cached_weights_key = key
+        self._cached_weights_tensor = tensor
+        return tensor
 
     def can_reuse_proxy_loss(self, model):
         """Conservatively reject common train/eval-dependent model layers.
@@ -174,11 +245,14 @@ class DoremiMixer(Mixer):
             )
         return self._reuse_eligible
 
-    def _compute_per_token_loss(self, model, batch):
+    def _compute_per_token_loss(self, model, batch, is_reference: bool = False):
         # Algorithm 1 line 31: compute ℓ_{θ,j}(x) for each token j
-        with torch.no_grad():
+        use_inf = is_reference and getattr(self, "use_inference_mode", True) and not self.using_deepspeed_zero3
+        grad_ctx = torch.inference_mode() if use_inf else torch.no_grad()
+        with grad_ctx:
             was_training = model.training
-            model.eval()
+            if was_training:
+                model.eval()
             
             input_ids = batch['input_ids']
             labels = batch.get('labels')
@@ -200,6 +274,11 @@ class DoremiMixer(Mixer):
                 with param_context:
                     outputs = eval_model(**model_batch)
                 per_token_loss, valid_mask = self.per_token_loss_from_logits(outputs.logits, labels)
+                if use_inf:
+                    # Clone tiny [B, T-1] results so callers outside inference_mode
+                    # receive regular non-inference tensors.
+                    per_token_loss = per_token_loss.clone()
+                    valid_mask = valid_mask.clone()
                 
                 if was_training:
                     model.train()
@@ -228,7 +307,9 @@ class DoremiMixer(Mixer):
             
             if proxy_token_losses is None:
                 with performance_scope("proxy_score_forward"):
-                    proxy_token_losses, valid_mask = self._compute_per_token_loss(proxy_model, batch)
+                    proxy_token_losses, valid_mask = self._compute_per_token_loss(
+                        proxy_model, batch, False
+                    )
             else:
                 if valid_mask is None:
                     raise ValueError("cached proxy token losses require a valid-token mask")
@@ -238,7 +319,9 @@ class DoremiMixer(Mixer):
             
             if self.reference_model is not None:
                 with performance_scope("reference_forward"):
-                    ref_token_losses, _ = self._compute_per_token_loss(self.reference_model, batch)
+                    ref_token_losses, _ = self._compute_per_token_loss(
+                        self.reference_model, batch, True
+                    )
                 # CRITICAL: clip at token level THEN average
                 excess_token_losses = torch.clamp(proxy_token_losses - ref_token_losses, min=0.0)
             else:
@@ -345,9 +428,6 @@ class DoremiMixer(Mixer):
         
         try:
             import json, time
-            os.makedirs(output_dir, exist_ok=True)
-            weights_file = os.path.join(output_dir, "doremi_weights.jsonl")
-            
             log_entry = {
                 "step": step_id,
                 "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -357,12 +437,35 @@ class DoremiMixer(Mixer):
                 "scoring_timing": self.scoring_timing,
                 "reuse_proxy_loss": self.reuse_proxy_loss,
                 "proxy_loss_reuse_count": self.proxy_loss_reuse_count,
+                "reference_dtype": str(self.resolved_reference_dtype or self.reference_dtype_spec),
             }
-            
+            line = json.dumps(log_entry) + '\n'
+            if os.getenv("DATAFLEX_BUFFER_WEIGHT_LOGS", "0") == "1":
+                self._jsonl_buffer.append((output_dir, line))
+                if len(self._jsonl_buffer) >= 32:
+                    self.flush_weight_logs()
+                return
+            os.makedirs(output_dir, exist_ok=True)
+            weights_file = os.path.join(output_dir, "doremi_weights.jsonl")
             with open(weights_file, 'a') as f:
-                f.write(json.dumps(log_entry) + '\n')
+                f.write(line)
         except Exception as e:
             logger.warning(f"[DoremiMixer] Failed to log weights: {e}")
+
+    def flush_weight_logs(self):
+        if not getattr(self, "_jsonl_buffer", None):
+            return
+        grouped = {}
+        for out_dir, line in self._jsonl_buffer:
+            grouped.setdefault(out_dir, []).append(line)
+        self._jsonl_buffer.clear()
+        for out_dir, lines in grouped.items():
+            try:
+                os.makedirs(out_dir, exist_ok=True)
+                with open(os.path.join(out_dir, "doremi_weights.jsonl"), "a") as f:
+                    f.writelines(lines)
+            except Exception as e:
+                logger.warning(f"[DoremiMixer] Failed to flush weight logs: {e}")
     
     def get_average_weights(self):
         # Algorithm 1 line 36: Return ̄α = 1/T·Σα_t

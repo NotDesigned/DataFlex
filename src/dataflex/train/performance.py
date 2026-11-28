@@ -89,8 +89,13 @@ class SteadyStateTimingCallback(TrainerCallback):
             "odm_forward_prefetch": os.getenv("DATAFLEX_ODM_FORWARD_PREFETCH", "0") == "1",
             "odm_forward_prefetch_count": getattr(self.trainer, "_odm_forward_prefetch_count", 0),
             "odm_policy_sync_count": getattr(mixer, "policy_sync_count", 0),
+            "odm_feedback_mode": getattr(mixer, "feedback_mode", "last_batch"),
             "doremi_forward_prefetch": os.getenv("DATAFLEX_DOREMI_FORWARD_PREFETCH", "0") == "1",
             "doremi_forward_prefetch_count": getattr(self.trainer, "_doremi_forward_prefetch_count", 0),
+            "doremi_reference_dtype": str(getattr(mixer, "resolved_reference_dtype", None) or getattr(mixer, "reference_dtype_spec", "default")),
+            "streaming_mixture": os.getenv("DATAFLEX_STREAMING_MIXTURE", "0") == "1",
+            "streaming_updates": getattr(getattr(self.trainer, "_dataflex_streaming_sampler", None), "update_count", 0),
+            "fused_ce": os.getenv("DATAFLEX_FUSED_CE", "auto"),
         })
         path = Path(args.output_dir) / "steady_state_timing.json"
         path.parent.mkdir(parents=True, exist_ok=True)

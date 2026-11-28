@@ -1,8 +1,66 @@
 # 文件：llamafactory/data/mixture_dataset_runtime.py
+import os
 import numpy as np
 from typing import Dict, List, Any, Optional, Tuple
 from torch.utils.data import Dataset as TorchDataset
 from datasets import Dataset as HFDataset
+
+
+def allocate_domain_counts(
+    probs: np.ndarray,
+    num_samples: int,
+    *,
+    rng: Optional[np.random.Generator] = None,
+    rule: str = "floor_last",
+) -> np.ndarray:
+    """Convert normalized domain probabilities into integer sample counts summing to ``num_samples``.
+
+    Rules:
+      - ``floor_last``: legacy floor on first ``K - 1`` domains, remainder to domain ``K - 1``.
+      - ``systematic_remainder``: unbiased Madow/Srinivasan systematic rounding with
+        ``E[n_i] == num_samples * probs[i]`` and ``|n_i - num_samples * probs[i]| < 1``.
+      - ``largest_remainder``: deterministic Hamilton / Hare-Niemeyer largest remainder.
+    """
+    num_samples = int(num_samples)
+    k = len(probs)
+    if num_samples <= 0 or k == 0:
+        return np.zeros(k, dtype=np.int64)
+
+    probs = np.asarray(probs, dtype=np.float64)
+    probs = probs / probs.sum()
+
+    if rule == "floor_last":
+        n_per = np.zeros(k, dtype=np.int64)
+        remaining = num_samples
+        for i in range(k - 1):
+            n_i = min(int(np.floor(num_samples * probs[i])), remaining)
+            n_per[i] = n_i
+            remaining -= n_i
+        n_per[-1] = remaining
+        return n_per
+
+    exact = num_samples * probs
+    n_per = np.floor(exact).astype(np.int64)
+    remainder = int(num_samples - int(n_per.sum()))
+    if remainder > 0:
+        frac = np.maximum(exact - n_per, 0.0)
+        frac_sum = float(frac.sum())
+        if frac_sum <= 0.0:
+            n_per[-1] += remainder
+        elif rule == "largest_remainder":
+            order = np.argsort(-frac, kind="mergesort")
+            n_per[order[:remainder]] += 1
+        elif rule == "systematic_remainder":
+            scaled = np.minimum(frac * (remainder / frac_sum), 1.0)
+            cum = np.cumsum(scaled)
+            cum[-1] = float(remainder)
+            u = float(rng.random()) if rng is not None else 0.5
+            thresholds = np.arange(remainder, dtype=np.float64) + u
+            chosen = np.clip(np.searchsorted(cum, thresholds, side="right"), 0, k - 1)
+            np.add.at(n_per, chosen, 1)
+        else:
+            raise ValueError(f"Unknown allocation rule: {rule}")
+    return n_per
 
 class _MixedSnapshot(TorchDataset):
     """一次 rebuild 结果的只读快照，可直接喂给 DataLoader。"""
@@ -35,6 +93,7 @@ class MixedProportionManager:
         proportions: Optional[List[float]] = None,
         seed: int = 42,
         slice_list: Optional[List[str]] = None,
+        allocation_rule: Optional[str] = None,
         logger=None,
     ):
         assert len(per_source) > 0
@@ -48,6 +107,14 @@ class MixedProportionManager:
         self.k = len(names)
         self.sources = {k: per_source[k] for k in names}
         self.sample_rule = sample_rule
+        resolved_alloc = allocation_rule or os.getenv("DATAFLEX_MIXTURE_ALLOCATION", "floor_last")
+        resolved_alloc = resolved_alloc.strip().lower()
+        if resolved_alloc not in {"floor_last", "systematic_remainder", "largest_remainder"}:
+            raise ValueError(
+                f"Unknown allocation_rule={resolved_alloc}; expected "
+                "'floor_last', 'systematic_remainder', or 'largest_remainder'"
+            )
+        self.allocation_rule = resolved_alloc
         self._seed = seed
         self.rng = np.random.default_rng(seed)
         self.sizes = {k: len(v) for k, v in self.sources.items()}
@@ -120,21 +187,9 @@ class MixedProportionManager:
             probs = np.ones_like(probs, dtype=float) / len(probs)
             self.probs = probs
 
-        # 按比例计算每个数据源的数量，使用更稳定的计算方式避免溢出
-        # 先计算每个比例对应的样本数，避免大数相乘
-        n_per = np.zeros(len(probs), dtype=np.int64)  # 使用 int64 避免溢出
-        remaining = num_samples
-
-        for i in range(len(probs) - 1):
-            # 计算当前域的样本数，取整
-            n_i = int(np.floor(num_samples * probs[i]))
-            # 确保不超过剩余样本数
-            n_i = min(n_i, remaining)
-            n_per[i] = n_i
-            remaining -= n_i
-
-        # 最后一个域得到剩余的所有样本
-        n_per[-1] = remaining
+        n_per = allocate_domain_counts(
+            probs, num_samples, rng=self.rng, rule=self.allocation_rule
+        )
 
         # Additional safety check: ensure no negative values
         if (n_per < 0).any() or not np.all(np.isfinite(n_per)):
