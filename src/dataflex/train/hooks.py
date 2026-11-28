@@ -310,8 +310,16 @@ class DataflexTrainerMixin:
 
     def _dataflex_open_stage(self, indices: Optional[List[int]]) -> None:
         """Point the batch source at a new set of indices."""
+        prev_iter = getattr(self, "_dataflex_iterator", None)
+        prev_loader = getattr(prev_iter, "dataloader", None)
         with performance_scope("open_dataloader"):
             dataloader = self.get_train_dataloader(indices)
+            if prev_loader is not None and prev_loader is not dataloader:
+                # Shut down orphaned persistent worker pools from superseded stage loaders
+                for candidate in (prev_loader, getattr(prev_loader, "base_dataloader", None)):
+                    pw_iter = getattr(candidate, "_iterator", None)
+                    if pw_iter is not None and hasattr(pw_iter, "_shutdown_workers"):
+                        pw_iter._shutdown_workers()
             self._dataflex_iterator = _StageIterator(dataloader)
         # The vendored loops never did this, so callbacks kept reporting the
         # first dataloader for the whole run.

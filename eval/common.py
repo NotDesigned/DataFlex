@@ -170,6 +170,7 @@ def write_components_yaml(
     doremi_inf_mode: bool = True,
     odm_warmup: int = 2,
     odm_feedback_mode: str = "last_batch",
+    odm_sync_policy: bool = True,
 ) -> None:
     payload = {
         "mixers": {
@@ -182,7 +183,7 @@ def write_components_yaml(
                     "reward_scale": 1.0,
                     "min_exploration_rate": 0.03,
                     "initial_proportions": uniform_props,
-                    "sync_policy": True,
+                    "sync_policy": bool(odm_sync_policy),
                     "feedback_mode": odm_feedback_mode,
                 },
             },

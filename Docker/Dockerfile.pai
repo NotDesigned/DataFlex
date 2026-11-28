@@ -1,0 +1,29 @@
+# Environment-only delta image for ml-exp / PAI-H200 execution of DataFlex.
+# Layered on the published adscn/ml-exp PyTorch+CUDA12.8+Triton+datasets+wandb base image
+# and installs lightweight LlamaFactory/DataFlex pure-Python wheels via Alibaba VPC internal mirror.
+FROM docker.io/adscn/ml-exp@sha256:36fa8b92db2bb7e61a950927264d0fd35dedaff74ffe648f261b384098808ba9
+
+ENV UV_LINK_MODE=copy \
+    UV_PYTHON_DOWNLOADS=never \
+    TOKENIZERS_PARALLELISM=false \
+    PYTHONUNBUFFERED=1 \
+    PATH=/workspace/.venv/bin:$PATH
+
+WORKDIR /opt/env
+RUN MIRROR=$(python3 -c "import urllib.request; urllib.request.urlopen('http://mirrors.cloud.aliyuncs.com/pypi/simple/', timeout=3); print('http://mirrors.cloud.aliyuncs.com/pypi/simple/')" 2>/dev/null || echo https://mirrors.aliyun.com/pypi/simple/) \
+    && echo "[pai-build] using PyPI mirror: $MIRROR" \
+    && uv pip install --python /workspace/.venv/bin/python --no-cache --default-index "$MIRROR" \
+      "llamafactory==0.9.5" \
+      "accelerate>=1.3.0,<1.12.0" \
+      "transformers>=4.55.0,!=4.57.0,<=5.6.0" \
+      "peft>=0.14.0" \
+      "trl>=0.9.6" \
+      "tyro==0.8.14" \
+      "scipy" \
+      "sentencepiece" \
+      "fire" \
+      "matplotlib>=3.7.0" \
+    && ln -sfn /workspace/.venv /opt/venv \
+    && /opt/venv/bin/python -c "import torch, triton, transformers, accelerate, llamafactory, datasets, peft, trl, tyro, omegaconf, pyarrow; print('OK torch', torch.__version__, 'triton', triton.__version__, 'transformers', transformers.__version__, 'llamafactory', llamafactory.__version__)"
+
+WORKDIR /workspace

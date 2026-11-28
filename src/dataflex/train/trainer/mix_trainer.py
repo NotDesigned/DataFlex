@@ -432,25 +432,26 @@ class MixTrainer(DataflexTrainerMixin, CustomSeq2SeqTrainer):
                 and getattr(self.mixer, "feedback_mode", "last_batch") == "window"
                 and hasattr(self.mixer, "accumulate_window_feedback")
             )
+            explicit_fused_ce = os.getenv("DATAFLEX_FUSED_CE", "").strip().lower() in {"triton", "chunked"}
             base_model = getattr(model, "module", model)
             if (
-                odm_window
+                (odm_window or explicit_fused_ce)
                 and hasattr(inputs, "get")
-                and inputs.get("domain_id") is not None
                 and inputs.get("labels") is not None
+                and (not odm_window or inputs.get("domain_id") is not None)
                 and getattr(self, "label_smoother", None) is None
                 and not getattr(self.finetuning_args, "use_asft_loss", False)
                 and hasattr(base_model, "config")
             ):
-                domain_ids = inputs["domain_id"]
+                domain_ids = inputs.get("domain_id")
                 labels = inputs["labels"]
                 model_inputs = {k: v for k, v in inputs.items() if k not in {"domain_id", "labels"}}
                 outputs = model(**model_inputs)
                 logits = getattr(outputs, "logits", None)
                 if logits is not None:
                     per_token_loss, valid_mask = causal_per_token_loss(logits, labels)
-                    per_sample_loss = per_token_loss.sum(dim=1) / valid_mask.sum(dim=1).clamp(min=1)
-                    if model.training and torch.is_grad_enabled():
+                    if odm_window and domain_ids is not None and model.training and torch.is_grad_enabled():
+                        per_sample_loss = per_token_loss.sum(dim=1) / valid_mask.sum(dim=1).clamp(min=1)
                         self.mixer.accumulate_window_feedback(per_sample_loss.detach(), domain_ids)
                         self._odm_window_recorded_microbatch = True
                     if num_items_in_batch is not None:

@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
 """Module S: Standalone Per-Step Speed, Latency (p50/p95/boundary) & GPU VRAM Benchmark.
 
-Designed to run completely independently of full training or overall PPL evaluation:
-  - Uses short steady-state step windows (e.g. 12–100 steps) with checkpoint saving disabled.
-  - Synthesizes a scratch Reference checkpoint in ~1s if none is provided, so DoReMi Stage-2
-    per-step speed/VRAM optimizations can be benchmarked immediately.
-  - Fault-isolated by default: if an unoptimized variant OOMs or times out, it records
-    ``OOM`` / ``TIMEOUT`` in the report and continues benchmarking the remaining variants.
-  - Supports granular filtering via ``--methods``, ``--variants``, and ``--preset``.
+Covers the full 16-stage progressive optimization ladder from True Upstream
+(``OpenDCAI/DataFlex``) through Phase-1 (worker reuse, plan decoupling, proxy loss
+reuse, forward prefetch) and Phase-2 P0/P1 (BF16 reference + inference_mode,
+zero-sync GPU staging, full-window GPU feedback, Triton online-softmax fused CE,
+and O(K) StreamingMixtureSampler).
 """
 
 from __future__ import annotations
@@ -38,14 +36,18 @@ def build_step_specs(
     d_win: str,
 ) -> list[dict[str, Any]]:
     odm_pol_warmup = min(4, max(1, s_warmup))
+    doremi_legacy_warmup = max(1, min(5, s_warmup))
     return [
-        # --- Baseline ---
+        # ==================================================================
+        # 1. Baseline (Static Natural Proportions) — 2 Stages
+        # ==================================================================
         {
             "method": "baseline",
             "family": "Baseline",
             "variant": "B0_static",
+            "stage_label": "Upstream",
             "preset_tags": {"core", "full_ladder", "fast_only"},
-            "description": "Fixed natural-proportion baseline (eager CE)",
+            "description": "Upstream static natural-proportion mixture (eager FP32 CE)",
             "component": "static",
             "static_mix": True,
             "init_props": natural_props,
@@ -58,29 +60,55 @@ def build_step_specs(
             "method": "baseline",
             "family": "Baseline",
             "variant": "B1_static_triton",
+            "stage_label": "P1 Final",
             "preset_tags": {"full_ladder", "fast_only"},
-            "description": "Fixed natural-proportion baseline + Triton fused CE",
+            "description": "+ P1 Triton online-softmax fused CE + systematic_remainder",
             "component": "static",
             "static_mix": True,
             "init_props": natural_props,
             "warmup_step": 0,
             "update_step": 0,
             "comp_kw": {},
-            "env": {"DATAFLEX_FUSED_CE": "triton"},
+            "env": {
+                "DATAFLEX_FUSED_CE": "triton",
+                "DATAFLEX_MIXTURE_ALLOCATION": "systematic_remainder",
+            },
         },
-        # --- ODM Progressive Ladder ---
+        # ==================================================================
+        # 2. ODM Progressive Ladder (Upstream -> Phase 1 -> P0 -> P1) — 7 Stages
+        # ==================================================================
         {
             "method": "odm",
             "family": f"ODM(U={odm_win})",
-            "variant": "O0_rebuild",
-            "preset_tags": {"core", "full_ladder"},
-            "description": "Legacy loader rebuild + empty_cache + eager CE",
+            "variant": "O_up_upstream",
+            "stage_label": "Upstream (OpenDCAI)",
+            "preset_tags": {"full_ladder"},
+            "description": "True Upstream: local-only policy (sync=False) + loader rebuild + empty_cache + eager CE",
             "component": "odm",
             "static_mix": False,
             "init_props": uniform_props,
             "warmup_step": odm_pol_warmup,
             "update_step": odm_win,
-            "comp_kw": {"odm_warmup": 2, "odm_feedback_mode": "last_batch"},
+            "comp_kw": {"odm_warmup": 2, "odm_feedback_mode": "last_batch", "odm_sync_policy": False},
+            "env": {
+                "DATAFLEX_REUSE_MIXTURE_LOADER": "0",
+                "DATAFLEX_EMPTY_CACHE_ON_UPDATE": "1",
+                "DATAFLEX_FUSED_CE": "eager",
+            },
+        },
+        {
+            "method": "odm",
+            "family": f"ODM(U={odm_win})",
+            "variant": "O0_rebuild",
+            "stage_label": "Step 1: Global Sync",
+            "preset_tags": {"core", "full_ladder"},
+            "description": "+ Cross-rank global policy sync (fixes DDP divergence; still rebuild + empty_cache)",
+            "component": "odm",
+            "static_mix": False,
+            "init_props": uniform_props,
+            "warmup_step": odm_pol_warmup,
+            "update_step": odm_win,
+            "comp_kw": {"odm_warmup": 2, "odm_feedback_mode": "last_batch", "odm_sync_policy": True},
             "env": {
                 "DATAFLEX_REUSE_MIXTURE_LOADER": "0",
                 "DATAFLEX_EMPTY_CACHE_ON_UPDATE": "1",
@@ -91,14 +119,15 @@ def build_step_specs(
             "method": "odm",
             "family": f"ODM(U={odm_win})",
             "variant": "O1_workers",
+            "stage_label": "Step 2: Worker Reuse",
             "preset_tags": {"full_ladder"},
-            "description": "+ DataLoader worker reuse across windows",
+            "description": "+ Persistent DataLoader worker reuse across dynamic mixture windows",
             "component": "odm",
             "static_mix": False,
             "init_props": uniform_props,
             "warmup_step": odm_pol_warmup,
             "update_step": odm_win,
-            "comp_kw": {"odm_warmup": 2, "odm_feedback_mode": "last_batch"},
+            "comp_kw": {"odm_warmup": 2, "odm_feedback_mode": "last_batch", "odm_sync_policy": True},
             "env": {
                 "DATAFLEX_REUSE_MIXTURE_LOADER": "1",
                 "DATAFLEX_EMPTY_CACHE_ON_UPDATE": "1",
@@ -109,14 +138,15 @@ def build_step_specs(
             "method": "odm",
             "family": f"ODM(U={odm_win})",
             "variant": "O2_workers_prefetch",
+            "stage_label": "Step 3: Fwd Prefetch",
             "preset_tags": {"core", "full_ladder"},
-            "description": "+ Worker reuse + forward CPU prefetch",
+            "description": "+ Forward-end CPU worker batch prefetch overlapped with backward",
             "component": "odm",
             "static_mix": False,
             "init_props": uniform_props,
             "warmup_step": odm_pol_warmup,
             "update_step": odm_win,
-            "comp_kw": {"odm_warmup": 2, "odm_feedback_mode": "last_batch"},
+            "comp_kw": {"odm_warmup": 2, "odm_feedback_mode": "last_batch", "odm_sync_policy": True},
             "env": {
                 "DATAFLEX_REUSE_MIXTURE_LOADER": "1",
                 "DATAFLEX_ODM_FORWARD_PREFETCH": "1",
@@ -128,14 +158,15 @@ def build_step_specs(
             "method": "odm",
             "family": f"ODM(U={odm_win})",
             "variant": "O3_p0_async_nocache",
+            "stage_label": "Step 4 (P0): Zero-Sync",
             "preset_tags": {"full_ladder"},
-            "description": "+ P0 zero-sync GPU staging + no empty_cache + buffered logs",
+            "description": "+ P0 zero-sync GPU staging + remove boundary empty_cache() + buffered logs",
             "component": "odm",
             "static_mix": False,
             "init_props": uniform_props,
             "warmup_step": odm_pol_warmup,
             "update_step": odm_win,
-            "comp_kw": {"odm_warmup": 2, "odm_feedback_mode": "last_batch"},
+            "comp_kw": {"odm_warmup": 2, "odm_feedback_mode": "last_batch", "odm_sync_policy": True},
             "env": {
                 "DATAFLEX_REUSE_MIXTURE_LOADER": "1",
                 "DATAFLEX_ODM_FORWARD_PREFETCH": "1",
@@ -147,15 +178,38 @@ def build_step_specs(
         {
             "method": "odm",
             "family": f"ODM(U={odm_win})",
-            "variant": "O5_p0_p1_full",
-            "preset_tags": {"core", "full_ladder", "fast_only"},
-            "description": "P0/P1 Full: O(K) streaming + window GPU accum + Triton CE + no empty_cache",
+            "variant": "O4_p0_p1_win_triton",
+            "stage_label": "Step 5 (P0/P1): Win+Triton",
+            "preset_tags": {"full_ladder"},
+            "description": "+ Full-window per-sample GPU scatter_add_ feedback + Triton fused CE",
             "component": "odm",
             "static_mix": False,
             "init_props": uniform_props,
             "warmup_step": odm_pol_warmup,
             "update_step": odm_win,
-            "comp_kw": {"odm_warmup": 2, "odm_feedback_mode": "window"},
+            "comp_kw": {"odm_warmup": 2, "odm_feedback_mode": "window", "odm_sync_policy": True},
+            "env": {
+                "DATAFLEX_REUSE_MIXTURE_LOADER": "1",
+                "DATAFLEX_ODM_FORWARD_PREFETCH": "1",
+                "DATAFLEX_ODM_FEEDBACK_MODE": "window",
+                "DATAFLEX_FUSED_CE": "triton",
+                "DATAFLEX_EMPTY_CACHE_ON_UPDATE": "0",
+                "DATAFLEX_BUFFER_WEIGHT_LOGS": "1",
+            },
+        },
+        {
+            "method": "odm",
+            "family": f"ODM(U={odm_win})",
+            "variant": "O5_p0_p1_full",
+            "stage_label": "Step 6 (P1 Final): O(K) Stream",
+            "preset_tags": {"core", "full_ladder", "fast_only"},
+            "description": "+ O(K) StreamingMixtureSampler + systematic_remainder (zero Arrow rebuild / zero reset)",
+            "component": "odm",
+            "static_mix": False,
+            "init_props": uniform_props,
+            "warmup_step": odm_pol_warmup,
+            "update_step": odm_win,
+            "comp_kw": {"odm_warmup": 2, "odm_feedback_mode": "window", "odm_sync_policy": True},
             "env": {
                 "DATAFLEX_STREAMING_MIXTURE": "1",
                 "DATAFLEX_MIXTURE_ALLOCATION": "systematic_remainder",
@@ -165,13 +219,40 @@ def build_step_specs(
                 "DATAFLEX_BUFFER_WEIGHT_LOGS": "1",
             },
         },
-        # --- DoReMi Stage-2 Progressive Ladder ---
+        # ==================================================================
+        # 3. DoReMi Stage-2 Progressive Ladder (Upstream -> Phase 1 -> P0 -> P1) — 7 Stages
+        # ==================================================================
+        {
+            "method": "doremi",
+            "family": f"DoReMi(plan={d_win})",
+            "variant": "D_up_upstream_boundary",
+            "stage_label": "Upstream (OpenDCAI)",
+            "preset_tags": {"full_ladder"},
+            "description": "True Upstream: every-step Arrow & worker rebuild + boundary extra proxy fwd + FP32 ref + empty_cache + eager CE",
+            "component": "doremi",
+            "static_mix": False,
+            "init_props": uniform_props,
+            "warmup_step": doremi_legacy_warmup,
+            "update_step": 1,
+            "comp_kw": {
+                "doremi_timing": "boundary",
+                "doremi_reuse_loss": False,
+                "doremi_ref_dtype": "proxy_storage",
+                "doremi_inf_mode": False,
+            },
+            "env": {
+                "DATAFLEX_REUSE_MIXTURE_LOADER": "0",
+                "DATAFLEX_EMPTY_CACHE_ON_UPDATE": "1",
+                "DATAFLEX_FUSED_CE": "eager",
+            },
+        },
         {
             "method": "doremi",
             "family": f"DoReMi(plan={d_win})",
             "variant": "D0_recompute_fp32ref",
+            "stage_label": "Step 1: Decoupled Plan",
             "preset_tags": {"core", "full_ladder"},
-            "description": "Legacy rebuild + proxy recompute + FP32 ref + eager CE",
+            "description": "+ Same-step scoring + decoupled uniform plan window (avoids every-step rebuild; still 2x proxy fwd + FP32 ref)",
             "component": "doremi",
             "static_mix": False,
             "init_props": uniform_props,
@@ -193,9 +274,35 @@ def build_step_specs(
         {
             "method": "doremi",
             "family": f"DoReMi(plan={d_win})",
-            "variant": "D2_workers_loss_reuse",
+            "variant": "D1_workers",
+            "stage_label": "Step 2: Worker Reuse",
             "preset_tags": {"full_ladder"},
-            "description": "+ Worker reuse + same-batch proxy token loss reuse (FP32 ref)",
+            "description": "+ Persistent DataLoader worker reuse across uniform plan windows",
+            "component": "doremi",
+            "static_mix": False,
+            "init_props": uniform_props,
+            "warmup_step": 0,
+            "update_step": 1,
+            "comp_kw": {
+                "doremi_timing": "same_step",
+                "doremi_reuse_loss": False,
+                "doremi_ref_dtype": "proxy_storage",
+                "doremi_inf_mode": False,
+            },
+            "env": {
+                "DATAFLEX_REUSE_MIXTURE_LOADER": "1",
+                "DATAFLEX_DOREMI_PLAN_STEPS": d_win,
+                "DATAFLEX_EMPTY_CACHE_ON_UPDATE": "1",
+                "DATAFLEX_FUSED_CE": "eager",
+            },
+        },
+        {
+            "method": "doremi",
+            "family": f"DoReMi(plan={d_win})",
+            "variant": "D2_workers_loss_reuse",
+            "stage_label": "Step 3: Proxy Loss Reuse",
+            "preset_tags": {"full_ladder"},
+            "description": "+ Reuse live training forward per-token loss (eliminates duplicate 2nd proxy forward)",
             "component": "doremi",
             "static_mix": False,
             "init_props": uniform_props,
@@ -218,8 +325,9 @@ def build_step_specs(
             "method": "doremi",
             "family": f"DoReMi(plan={d_win})",
             "variant": "D3_workers_loss_prefetch",
+            "stage_label": "Step 4: Fwd Prefetch",
             "preset_tags": {"core", "full_ladder"},
-            "description": "+ Forward CPU prefetch (still FP32 ref + eager CE)",
+            "description": "+ Forward-end CPU worker prefetch (still FP32 ref + eager CE + boundary empty_cache)",
             "component": "doremi",
             "static_mix": False,
             "init_props": uniform_props,
@@ -243,8 +351,9 @@ def build_step_specs(
             "method": "doremi",
             "family": f"DoReMi(plan={d_win})",
             "variant": "D4_p0_bf16ref_infmode",
+            "stage_label": "Step 5 (P0): BF16 Ref",
             "preset_tags": {"full_ladder"},
-            "description": "+ P0 BF16 ref + inference_mode + GPU weight cache + no empty_cache",
+            "description": "+ P0 native BF16 Reference + inference_mode + GPU weight cache + remove empty_cache()",
             "component": "doremi",
             "static_mix": False,
             "init_props": uniform_props,
@@ -269,8 +378,9 @@ def build_step_specs(
             "method": "doremi",
             "family": f"DoReMi(plan={d_win})",
             "variant": "D5_p0_p1_full",
+            "stage_label": "Step 6 (P1 Final): Triton+Stream",
             "preset_tags": {"core", "full_ladder", "fast_only"},
-            "description": "P0/P1 Full: BF16 ref + inference_mode + Triton CE + O(K) streaming + GPU weight cache",
+            "description": "+ P1 Triton online-softmax fused CE (Proxy & Ref) + O(K) StreamingMixtureSampler",
             "component": "doremi",
             "static_mix": False,
             "init_props": uniform_props,
@@ -305,8 +415,12 @@ def main() -> None:
     parser.add_argument("--warmup", type=int, default=None, help="Override warmup steps excluded from steady-state")
     parser.add_argument("--rounds", type=int, default=None, help="Override rotating-order repetitions")
     parser.add_argument("--cutoff-len", type=int, default=None, help="Override sequence cutoff length")
+    parser.add_argument("--odm-window", type=int, default=None, help="Override ODM dynamic update interval")
+    parser.add_argument("--doremi-plan-window", type=str, default=None, help="Override DoReMi decoupled plan steps")
+    parser.add_argument("--num-workers", type=int, default=None, help="Override dataloader_num_workers")
     parser.add_argument("--per-device-batch-size", type=int, default=1)
-    parser.add_argument("--timeout-sec", type=int, default=600, help="Per-variant timeout; slow/stuck runs mark TIMEOUT")
+    parser.add_argument("--reuse-existing", action="store_true", help="Reuse completed steady_state_timing.json runs")
+    parser.add_argument("--timeout-sec", type=int, default=300, help="Per-variant timeout; slow/stuck runs mark TIMEOUT")
     parser.add_argument("--fail-fast", action="store_true", help="Abort immediately on first OOM/TIMEOUT instead of continuing")
     parser.add_argument("--ref-checkpoint", type=Path, default=None, help="Optional existing DoReMi reference dir")
     parser.add_argument("--source-dir", type=Path, default=None)
@@ -322,8 +436,8 @@ def main() -> None:
     s_warmup = int(args.warmup if args.warmup is not None else tier_cfg["speed_warmup"])
     rounds = int(args.rounds or tier_cfg["speed_rounds"])
     cutoff_len = int(args.cutoff_len or tier_cfg["cutoff_len"])
-    odm_win = int(tier_cfg["odm_window"])
-    d_win = str(tier_cfg["doremi_plan_window"])
+    odm_win = int(args.odm_window or tier_cfg["odm_window"])
+    d_win = str(args.doremi_plan_window or tier_cfg["doremi_plan_window"])
 
     dummy_specs = build_step_specs(
         natural_props=[0.5, 0.5],
@@ -334,7 +448,10 @@ def main() -> None:
     )
     if args.list_variants:
         for sp in dummy_specs:
-            print(f"{sp['variant']:26s} [{sp['method']:8s}] presets={sorted(sp['preset_tags'])} :: {sp['description']}")
+            print(
+                f"{sp['variant']:26s} [{sp['method']:8s}] ({sp['stage_label']}) "
+                f"presets={sorted(sp['preset_tags'])} :: {sp['description']}"
+            )
         return
 
     source_dir = args.source_dir or (project_root / "data")
@@ -386,7 +503,6 @@ def main() -> None:
 
     ref_ckpt: Path | None = args.ref_checkpoint
     if ref_ckpt is None and any(sp["method"] == "doremi" for sp in selected_specs):
-        # Reuse trained Stage-1 ref if already present in workspace, else build fast synthetic ref in ~1s
         trained_ref = workspace / "shared_doremi_step1_ref"
         if (trained_ref / "model.safetensors").is_file():
             ref_ckpt = trained_ref
@@ -402,6 +518,21 @@ def main() -> None:
         round_specs = selected_specs[shift:] + selected_specs[:shift]
         for sp in round_specs:
             out_dir = workspace / "track_s" / sp["variant"] / f"r{r}"
+            if args.reuse_existing and (out_dir / "steady_state_timing.json").is_file():
+                print(f"[step_bench] Reusing existing {sp['variant']}/r{r}/steady_state_timing.json")
+                speed_runs_manifest.append(
+                    {
+                        "family": sp["family"],
+                        "variant": sp["variant"],
+                        "stage_label": sp["stage_label"],
+                        "description": sp["description"],
+                        "round": r,
+                        "output_dir": str(out_dir),
+                        "status": "OK",
+                        "error": "",
+                    }
+                )
+                continue
             comp_path = out_dir / "components.yaml"
             yaml_path = out_dir / f"{sp['variant']}_r{r}.yaml"
             write_components_yaml(
@@ -411,6 +542,7 @@ def main() -> None:
                 ref_ckpt=ref_ckpt,
                 **sp["comp_kw"],
             )
+            num_w = int(args.num_workers if args.num_workers is not None else tier_cfg["num_workers"])
             write_train_yaml(
                 yaml_path,
                 model_dir=model_dir,
@@ -426,7 +558,7 @@ def main() -> None:
                 train_steps=s_steps,
                 warmup_step=sp["warmup_step"],
                 update_step=sp["update_step"],
-                num_workers=tier_cfg["num_workers"],
+                num_workers=num_w,
                 per_device_batch_size=args.per_device_batch_size,
             )
             outcome = run_dataflex_train(
@@ -448,6 +580,7 @@ def main() -> None:
                 {
                     "family": sp["family"],
                     "variant": sp["variant"],
+                    "stage_label": sp["stage_label"],
                     "description": sp["description"],
                     "round": r,
                     "output_dir": str(out_dir),

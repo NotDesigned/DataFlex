@@ -1,0 +1,28 @@
+{
+  "run": {
+    "wandb": {
+      "enabled": false,
+      "preparation_enabled": false
+    },
+    "env": {
+      "OMP_NUM_THREADS": "4",
+      "PYTHONUNBUFFERED": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "metrics_schema": {
+      "schema_version": 1,
+      "definitions": {}
+    },
+    "artifacts": {
+      "required_files": [
+        "summary.json",
+        "eval_report.md",
+        "eval_report.html"
+      ]
+    },
+    "scheduling": {
+      "allocation": "allow_idle",
+      "priority": 5
+    }
+  }
+}

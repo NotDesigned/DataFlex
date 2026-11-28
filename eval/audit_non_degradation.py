@@ -103,6 +103,7 @@ def summarize_speed_track(speed_manifest: list[dict[str, Any]]) -> list[dict[str
             grouped_meta[key] = {
                 "family": item["family"],
                 "variant": item["variant"],
+                "stage_label": item.get("stage_label", ""),
                 "description": item.get("description", item["variant"]),
                 "statuses": [],
                 "errors": [],
@@ -129,12 +130,15 @@ def summarize_speed_track(speed_manifest: list[dict[str, Any]]) -> list[dict[str
         )
 
     family_baselines: dict[str, float] = {}
+    family_prev_tok_s: dict[str, float] = {}
+    family_base_mem: dict[str, float] = {}
     summaries: list[dict[str, Any]] = []
     for key in order_keys:
         meta = grouped_meta[key]
         runs = grouped_ok[key]
         family = meta["family"]
         variant = meta["variant"]
+        stage_label = meta.get("stage_label", "")
         desc = meta["description"]
 
         if not runs:
@@ -143,6 +147,7 @@ def summarize_speed_track(speed_manifest: list[dict[str, Any]]) -> list[dict[str
                 {
                     "family": family,
                     "variant": variant,
+                    "stage_label": stage_label,
                     "description": desc,
                     "status": fail_status,
                     "repetitions": 0,
@@ -155,6 +160,8 @@ def summarize_speed_track(speed_manifest: list[dict[str, Any]]) -> list[dict[str
                     "boundary_step_p50_ms": None,
                     "median_steady_peak_mib": None,
                     "median_reserved_mib": None,
+                    "delta_steady_mib_vs_base": None,
+                    "marginal_gain_pct": None,
                     "speedup_vs_family_base_pct": None,
                 }
             )
@@ -180,14 +187,23 @@ def summarize_speed_track(speed_manifest: list[dict[str, Any]]) -> list[dict[str
         losses = [r["train_loss"] for r in runs if r["train_loss"] is not None]
 
         med_tok_s = statistics.median(tok_s)
+        med_steady_mem = statistics.median(steady_mem)
         if family not in family_baselines:
             family_baselines[family] = med_tok_s
+            family_base_mem[family] = med_steady_mem
+            marginal_pct = 0.0
+        else:
+            prev_t = family_prev_tok_s[family]
+            marginal_pct = (med_tok_s / prev_t - 1.0) * 100.0 if prev_t > 0 else 0.0
+        family_prev_tok_s[family] = med_tok_s
         gain_pct = (med_tok_s / family_baselines[family] - 1.0) * 100.0 if family_baselines[family] > 0 else 0.0
+        delta_mem_mib = med_steady_mem - family_base_mem[family]
 
         summaries.append(
             {
                 "family": family,
                 "variant": variant,
+                "stage_label": stage_label,
                 "description": desc,
                 "status": "OK",
                 "repetitions": len(runs),
@@ -200,9 +216,11 @@ def summarize_speed_track(speed_manifest: list[dict[str, Any]]) -> list[dict[str
                 "median_gpu_p95_ms": statistics.median(p95_ms),
                 "normal_step_p50_ms": statistics.median(norm_ms) if norm_ms else None,
                 "boundary_step_p50_ms": statistics.median(bnd_ms) if bnd_ms else None,
-                "median_steady_peak_mib": statistics.median(steady_mem),
+                "median_steady_peak_mib": med_steady_mem,
                 "median_reserved_mib": statistics.median(reserved_mem),
+                "delta_steady_mib_vs_base": delta_mem_mib,
                 "median_train_loss": statistics.median(losses) if losses else None,
+                "marginal_gain_pct": marginal_pct,
                 "speedup_vs_family_base_pct": gain_pct,
                 "runs": runs,
             }
@@ -314,14 +332,15 @@ def render_markdown(summary: dict[str, Any]) -> str:
             [
                 "## Module S：单步速度、延迟分位数与峰值显存消融结果",
                 "",
-                "| 家族 | 变体 | 状态 | 稳态吞吐 (tok/s) | 单步墙钟 (ms) | GPU P50 / P95 (ms) | 普通步 / 边界步 P50 (ms) | 稳态峰值显存 (MiB) | 相对组基线加速 |",
-                "|---|---|---|---:|---:|---:|---:|---:|---:|",
+                "| 家族 | 演进阶段 | 变体 | 状态 | 稳态吞吐 (tok/s) | 单步墙钟 (ms) | GPU P50 / P95 (ms) | 普通步 / 边界步 P50 (ms) | 稳态峰值显存 (MiB) | 显存变化 | 单步边际增益 | 相对上游总加速 |",
+                "|---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|",
             ]
         )
         for s in summary["speed_summaries"]:
+            st_lbl = s.get("stage_label") or "—"
             if s["status"] != "OK":
                 lines.append(
-                    f"| `{s['family']}` | `{s['variant']}` | **{s['status']}** | — | — | — | — | — | — |"
+                    f"| `{s['family']}` | {st_lbl} | `{s['variant']}` | **{s['status']}** | — | — | — | — | — | — | — | — |"
                 )
                 continue
             if s["normal_step_p50_ms"] is not None and s["boundary_step_p50_ms"] is not None:
@@ -332,10 +351,13 @@ def render_markdown(summary: dict[str, Any]) -> str:
                 nb = f"— / {s['boundary_step_p50_ms']:.1f}"
             else:
                 nb = "—"
+            d_mem = s.get("delta_steady_mib_vs_base")
+            d_mem_s = f"{d_mem:+.1f}" if d_mem is not None else "—"
+            marg_s = f"{s.get('marginal_gain_pct', 0.0):+.2f}%"
             lines.append(
-                f"| `{s['family']}` | `{s['variant']}` | OK | **{s['median_tokens_s']:,.0f}** | "
+                f"| `{s['family']}` | {st_lbl} | `{s['variant']}` | OK | **{s['median_tokens_s']:,.0f}** | "
                 f"{s['median_wall_step_ms']:.2f} | {s['median_gpu_p50_ms']:.2f} / {s['median_gpu_p95_ms']:.2f} | "
-                f"{nb} | {s['median_steady_peak_mib']:,.1f} | **{s['speedup_vs_family_base_pct']:+.2f}%** |"
+                f"{nb} | {s['median_steady_peak_mib']:,.1f} | {d_mem_s} | {marg_s} | **{s['speedup_vs_family_base_pct']:+.2f}%** |"
             )
         lines.append("")
 
@@ -395,12 +417,13 @@ def render_html(summary: dict[str, Any]) -> str:
     domains = summary["domains"]
     speed_rows = []
     for s in summary["speed_summaries"]:
+        st_lbl = html.escape(s.get("stage_label") or "—")
         if s["status"] != "OK":
             speed_rows.append(
-                f"<tr><td><code>{html.escape(s['family'])}</code></td>"
+                f"<tr><td><code>{html.escape(s['family'])}</code></td><td>{st_lbl}</td>"
                 f"<td><strong>{html.escape(s['variant'])}</strong><br><small>{html.escape(s['description'])}</small></td>"
                 f"<td><span class='badge fail'>{html.escape(s['status'])}</span></td>"
-                f"<td colspan='6' class='num'>未完成完整测速窗口（支持单独隔离调优）</td></tr>"
+                f"<td colspan='8' class='num'>未完成完整测速窗口（支持单独隔离调优）</td></tr>"
             )
             continue
         if s["normal_step_p50_ms"] is not None and s["boundary_step_p50_ms"] is not None:
@@ -412,8 +435,12 @@ def render_html(summary: dict[str, Any]) -> str:
         else:
             nb = "—"
         gain_cls = "pos" if s["speedup_vs_family_base_pct"] >= 0 else "neg"
+        marg = s.get("marginal_gain_pct", 0.0)
+        marg_cls = "pos" if marg >= 0 else "neg"
+        d_mem = s.get("delta_steady_mib_vs_base") or 0.0
+        mem_cls = "pos" if d_mem <= 0 else "neg"
         speed_rows.append(
-            f"<tr><td><code>{html.escape(s['family'])}</code></td>"
+            f"<tr><td><code>{html.escape(s['family'])}</code></td><td>{st_lbl}</td>"
             f"<td><strong>{html.escape(s['variant'])}</strong><br><small>{html.escape(s['description'])}</small></td>"
             f"<td><span class='badge pass'>OK</span></td>"
             f"<td class='num'><strong>{s['median_tokens_s']:,.0f}</strong></td>"
@@ -421,6 +448,8 @@ def render_html(summary: dict[str, Any]) -> str:
             f"<td class='num'>{s['median_gpu_p50_ms']:.2f} / {s['median_gpu_p95_ms']:.2f}</td>"
             f"<td class='num'>{nb}</td>"
             f"<td class='num'>{s['median_steady_peak_mib']:,.1f}</td>"
+            f"<td class='num {mem_cls}'>{d_mem:+.1f}</td>"
+            f"<td class='num {marg_cls}'>{marg:+.2f}%</td>"
             f"<td class='num {gain_cls}'><strong>{s['speedup_vs_family_base_pct']:+.2f}%</strong></td></tr>"
         )
 
@@ -476,7 +505,7 @@ def render_html(summary: dict[str, Any]) -> str:
   <div class="card">
     <h2>Module S：单步速度、延迟分布与峰值显存消融</h2>
     <table>
-      <thead><tr><th>家族</th><th>变体</th><th>状态</th><th class="num">稳态吞吐 (tok/s)</th><th class="num">单步墙钟 (ms)</th><th class="num">GPU P50 / P95 (ms)</th><th class="num">普通步 / 边界步 P50 (ms)</th><th class="num">稳态峰值显存 (MiB)</th><th class="num">相对组基线</th></tr></thead>
+      <thead><tr><th>家族</th><th>演进阶段</th><th>变体</th><th>状态</th><th class="num">稳态吞吐 (tok/s)</th><th class="num">单步墙钟 (ms)</th><th class="num">GPU P50 / P95 (ms)</th><th class="num">普通步 / 边界步 P50 (ms)</th><th class="num">稳态峰值显存 (MiB)</th><th class="num">显存变化 (MiB)</th><th class="num">单步边际增益</th><th class="num">相对上游总加速</th></tr></thead>
       <tbody>{''.join(speed_rows)}</tbody>
     </table>
   </div>"""
