@@ -12,6 +12,7 @@ ENV UV_LINK_MODE=copy \
 WORKDIR /opt/env
 RUN MIRROR=$(python3 -c "import urllib.request; urllib.request.urlopen('http://mirrors.cloud.aliyuncs.com/pypi/simple/', timeout=3); print('http://mirrors.cloud.aliyuncs.com/pypi/simple/')" 2>/dev/null || echo https://mirrors.aliyun.com/pypi/simple/) \
     && echo "[pai-build] using PyPI mirror: $MIRROR" \
+    && uv pip uninstall --python /workspace/.venv/bin/python kernels \
     && uv pip install --python /workspace/.venv/bin/python --no-cache --default-index "$MIRROR" \
       "llamafactory==0.9.5" \
       "accelerate>=1.3.0,<1.12.0" \
