@@ -12,7 +12,7 @@
 \node[model] (reftrain) at (0,0)
   {Stage 1: reference\\Train reference\\with chosen mixture};
 \node[model] (proxytrain) at (4.75,0)
-  {Stage 2: proxy\\Train proxy; evaluate\\frozen reference};
+  {Stage 2: proxy\\Train proxy and evaluate\\frozen reference};
 \node[model] (finaltrain) at (9.5,0)
   {Stage 3: final model\\Train from scratch\\with fixed $\bar\alpha$};
 \draw[flow] (reftrain) -- (proxytrain);
@@ -21,14 +21,14 @@
 \node[rule,text width=7.8cm,minimum height=1.35cm] (score) at (4.75,-1.95)
   {Same batch: proxy loss and frozen reference loss\\
    $\lambda_i=\operatorname{mean}_{i}[(\ell_{\theta}-\ell_{\rm ref})_+]$\\
-   Update $\alpha$; weight the proxy training loss};
+   Use updated $\alpha$ to weight the proxy loss};
 \draw[flow] (proxytrain) -- (score);
 \node[note,text width=12.9cm] at (4.75,-3.2)
   {Reference: forward only. Proxy: \mbox{forward and backward}. Stage 2 samples
-   uniformly; $\alpha$ weights the loss.};
+   uniformly. $\alpha$ weights the loss.};
 
 \node[model] (odmtrain) at (0,-4.7)
-  {ODM: one training run\\Sample with $p_t$;\\update model};
+  {ODM: one training run\\Sample with $p_t$ and\\update model};
 \node[rule] (odmreward) at (4.75,-4.7)
   {Latest batch loss\\importance correction\\and reward EMA};
 \node[rule] (odmprob) at (9.5,-4.7)
@@ -40,10 +40,11 @@
   {The feedback changes future sampling. ODM has no reference model and no
    separate final-model stage.};
 \end{tikzpicture}}
-\caption{Algorithm-level workflows. DoReMi learns a reusable mixture through
-a proxy/reference stage; ODM changes its mixture during the target model's
-training. The reference mixture is uniform in this study. DataFlex's original
-boundary scoring and the same-step experiments differ in when proxy parameters
-are evaluated; same-step ordering follows DoReMi Algorithm~1.}
+\caption{DoReMi and ODM use feedback differently. DoReMi learns loss
+weights for a proxy and transfers their average to the final sampler.
+The diagram shows same-step scoring. ODM uses the latest batch in the
+original path and applies its policy directly to future sampling.}
+\Description{DoReMi trains a reference, a proxy and then a final model. ODM
+uses losses from a single model to update its sampling probabilities.}
 \label{fig:algorithms}
 \end{figure*}

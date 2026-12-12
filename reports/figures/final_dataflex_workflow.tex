@@ -21,7 +21,7 @@
 
 \node[controlbox] (boundary) at (11.25,-2.25) {Before next step:\\update due?};
 \node[controlbox] (mixer) at (7.5,-2.25) {Mixer update\\from last batch};
-\node[controlbox] (rebuild) at (3.75,-2.25) {Next data stage\\with updated $p$};
+\node[controlbox] (rebuild) at (3.75,-2.25) {Next data stage\\with current $p$};
 \draw[feedback] (train) -- node[right,note]{batch / loss} (boundary);
 \draw[feedback] (boundary) -- node[above,note]{yes} (mixer);
 \draw[feedback] (mixer) -- (rebuild);
@@ -30,17 +30,17 @@
 
 \node[note,text width=12.9cm] at (5.6,1.55)
   {Configuration selects a Trainer and registered mixer. The CLI starts one
-   training process per GPU through \texttt{torchrun}; each process enters the
+   training process per GPU through \texttt{torchrun}. Each process enters the
    patched LlamaFactory training workflow.};
 \node[note,text width=13.5cm] at (5.6,-3.65)
   {Baseline keeps $p$ fixed and skips the feedback path. ODM updates sampling $p$.
    DoReMi Stage 2 updates loss weights $\alpha$ while retaining uniform sampling.};
 \end{tikzpicture}}
 \caption{DataFlex mixture-training flow before the optimizations studied here. Solid arrows
-show training; dashed arrows show a dynamic update between optimizer steps.
-Each update creates a new loader, so its worker pool does not survive across
-updates merely because persistent workers are enabled. Worker reuse changes
-this lifecycle in the optimized implementation. The original default DoReMi
-loss path skipped domain weighting; the correctness repair is described in the text.}
+show training. Dashed arrows show a dynamic update between optimizer steps.
+Each new loader starts its own workers even when persistent workers are
+enabled. The optimized loader accepts new keys through the existing pool.}
+\Description{A manager builds keys over tokenized sources. The loader supplies
+training batches, and the mixer updates the plan at scheduled boundaries.}
 \label{fig:dataflex-workflow}
 \end{figure*}

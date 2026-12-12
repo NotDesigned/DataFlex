@@ -30,19 +30,21 @@ This fork adds systems optimizations for online data mixing (ODM, DoReMi, ADO) t
 The report is [`reports/final_report.tex`](reports/final_report.tex); the built PDF is
 [`output/final_pdf/report.pdf`](output/final_pdf/report.pdf).
 
-**Requirements:** Linux, an NVIDIA GPU with at least 24 GB of memory and a CUDA 12.8-capable
+The benchmarks require Linux, an NVIDIA GPU with at least 24 GB of memory and a CUDA 12.8-capable
 driver (tested on RTX 5090, 32 GB), Python 3.12, and [uv](https://docs.astral.sh/uv/).
 All inputs needed by the benchmark (`data/wiki_demo.jsonl`, `data/c4_demo.jsonl`) and the
 Qwen2.5-0.5B config and tokenizer (`docker/assets/qwen25-0.5b-from-scratch/`) are in the repository.
 The model is trained from random initialization, so no weights are downloaded.
 
-### Step 1: Install
+### Step 1. Install the dependencies
+
+If you have the course source archive, extract it and open the `DataFlex` directory. Skip the first two commands below.
 
 ```bash
 git clone https://github.com/NotDesigned/DataFlex.git
 cd DataFlex
 uv venv -p 3.12 .venv
-uv pip install -p .venv/bin/python -e . --override overrides-cu128.txt --torch-backend=cu128
+uv pip install -p .venv/bin/python -e . pytest --override overrides-cu128.txt --torch-backend=cu128
 .venv/bin/python -c "import torch, dataflex; print(torch.__version__, torch.cuda.is_available())"
 ```
 
@@ -50,43 +52,69 @@ The last command should print `2.9.1+cu128 True`. `overrides-cu128.txt` pins the
 of PyTorch that the experiments used; the upstream `requirements.txt` caps torchvision at a
 version that has no CUDA 12.8 build.
 
-### Step 2: Smoke test (about 5 minutes on one RTX 5090)
+### Step 2. Run a smoke test on one GPU
 
 ```bash
-bash eval/run_step_bench.sh --tier smoke --preset core --gpus 0
+bash eval/run_step_bench.sh --tier smoke --preset core --gpus 0 --fail-fast
 ```
 
-This runs a short version (sequence length 512, 12 steps) of each method's upstream and final
-variants and writes `step_bench_report.md` to `runs/eval_suite_smoke/reports_step/`.
+The core preset runs selected configurations from all four methods for 12 steps at length 512.
+Check `runs/eval_suite_smoke/reports_step/step_bench_report.md` for an OK status on each row.
+The scripts use the repository's virtual environment. Run them from the repository root.
 
-### Step 3: Reproduce the single-GPU results (Table 3 of the report)
+### Step 3. Reproduce the single-GPU results (Table 3)
 
 ```bash
 bash eval/run_step_bench.sh --tier standard --preset full_ladder \
   --steps 35 --warmup 5 --rounds 1 --odm-window 5 --doremi-plan-window 5 \
-  --gpus 0 --workspace runs/step_progression_c2048
+  --gpus 0 --report-workers --fail-fast --workspace runs/report-table3
 ```
 
-This runs all 21 variants (Baseline B0-B1, ODM O_up-O5, DoReMi D_up-D5, ADO A0-A4) at
-sequence length 2,048. Results are written to `runs/step_progression_c2048/reports_step/`
-(`step_bench_report.md` and `step_bench_summary.json`). Use `--list-variants` to see what each
-variant enables, and `--variants A,B` to run a subset. Absolute throughput depends on the GPU;
-the relative gains between rows are what the report claims.
+Use a fresh workspace for the first run. The command trains all 21 configurations for
+35 steps at length 2,048, measures steps 6–35 and uses a synthetic frozen reference
+for DoReMi. Results go to `runs/report-table3/reports_step/step_bench_summary.json`
+and `step_bench_report.md`. A nonzero exit stops the benchmark at the first failed run.
+The input split, reference and checkpoints for the other tests have separate workspaces.
 
-### Step 4: Numerical-equivalence and perplexity checks (2 GPUs)
+The `--report-workers` switch reads the worker counts in
+[the archived local measurements](reports/evidence/final-local-results.json).
+B0, all seven ODM rows and D-up used four workers. B1, D0–D5 and A0–A4 used two.
+Use `--num-workers 4` in place of `--report-workers` for a new experiment with a fixed count.
+To inspect settings, run `bash eval/run_step_bench.sh --list-variants --report-workers`.
+The rows describe measured configurations. Several transitions also change the training
+protocol, as discussed in Section 5.2.
+
+### Step 4. Run the two-GPU numerical checks (Table 6)
 
 ```bash
-bash eval/run_ppl_eval.sh --tier smoke --suite full --gpus 0,1
+bash eval/run_ppl_eval.sh --tier smoke --suite full --gpus 0,1 --workspace runs/report-table6
 ```
 
-This trains each optimized variant next to its unoptimized control and checks that final loss,
-policy weights and held-out perplexity agree (thresholds in [`eval/PROTOCOL.md`](eval/PROTOCOL.md)).
+The smoke tier uses 16 steps at length 512, two workers per rank and a 10-step DoReMi
+reference. Inspect `runs/report-table6/reports_ppl/ppl_eval_summary.json` under
+`quality.q1_equivalence_gates` for three control pairs. The test compares average training
+loss, effective policy weights and held-out macro perplexity. The thresholds are 0.01
+for both absolute differences and +0.5% for the relative PPL increase. The streaming
+ODM and ADO paths are separate measurements. They use a different allocation rule.
 
-### Optional: 16-GPU cluster runs (Tables 1 and 4)
+### Distributed experiments (Tables 1, 4 and 5)
 
-The 16-GPU results used a 4 x 4 H200 cluster. The launch scripts and configs are in `infra/` and
-`docker/configs/`; the per-run commands are in `reports/reproduce_*.sh`. These need a multi-node
-cluster and are not required to check the single-GPU results.
+The [distributed reproduction guide](reports/REPRODUCE.md) describes the workspace,
+reference preparation, launch settings and timing windows. The archival PAI commands
+contain the original project's storage paths. Use your own shared workspace for a new run.
+
+### Inspect the recorded results or rebuild the paper
+
+The [local measurements](reports/evidence/final-local-results.json) include the 21 timing
+records, per-update ADO fit times and paired numerical measurements. The
+[matched ablation](reports/evidence/unified-1x8-v24-summary.json) includes all 45
+individual runs. To rebuild the PDF and preview every page, install Tectonic and Poppler
+(`pdfinfo`, `pdftotext`, `pdftoppm`) and run the following from the repository root.
+Tectonic may fetch LaTeX packages on the first build.
+
+```bash
+bash reports/build_report.sh reports/final_report.tex output/final_pdf
+```
 
 ### Where the changes are
 
@@ -96,11 +124,15 @@ cluster and are not required to check the single-GPU results.
 | Proxy-loss reuse, BF16 reference (DoReMi) | `src/dataflex/train/mixer/doremi_mixer.py`, `src/dataflex/train/trainer/mix_trainer.py` |
 | GPU feedback window, global policy sync (ODM) | `src/dataflex/train/mixer/odm_mixer.py` |
 | Fused Triton cross-entropy | `src/dataflex/utils/fused_loss.py` |
-| O(K) streaming sampler | `src/dataflex/train/data/streaming_mixture.py` |
+| Streaming sampler with bounded lookahead | `src/dataflex/train/data/streaming_mixture.py` |
 | ADO mixer and batched GPU L-BFGS solver | `src/dataflex/train/mixer/ado_mixer.py` |
 | Benchmark and equivalence suite | `eval/` |
 
-Unit tests: `.venv/bin/python -m pytest tests/test_p0_p1_optimizations.py tests/test_ado_mixer.py tests/test_performance.py`.
+Run the implementation tests with the environment from Step 1. Tests that require CUDA skip on a CPU-only host.
+
+```bash
+.venv/bin/python -m pytest -q tests/test_p0_p1_optimizations.py tests/test_ado_mixer.py tests/test_performance.py
+```
 
 ## 📰 1. News
 - **[2026-09-25] 🎉 DataFlex has been accepted to the NeurIPS 2026 Evaluation & Dataset Track!** Our paper, *DataFlex: A Unified Benchmark and Evaluation Platform for Data-Centric Training of Large Language Models*, will appear at **NeurIPS 2026**.

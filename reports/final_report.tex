@@ -2,7 +2,6 @@
 % acmart sigplan, 10pt, two columns, numbered pages, <= 8 pages excluding references.
 \documentclass[sigplan,10pt]{acmart}
 \settopmatter{printfolios=true,printacmref=false}
-\pagestyle{plain}
 \setcopyright{none}
 \renewcommand\footnotetextcopyrightpermission[1]{}
 \acmConference{}{}{}
@@ -15,68 +14,62 @@
 
 \begin{document}
 
-\title{Removing the Boundary Tax: Systems Optimizations for Online Data Mixing in DataFlex}
-
-% TODO: add the remaining group members (one \author block each).
+\title{Reducing the Cost of Online Data Mixing in DataFlex}
 \author{Luocheng Liang}
-\affiliation{\institution{The Chinese University of Hong Kong}\country{Hong Kong SAR}}
+\affiliation{\institution{The Chinese University of Hong Kong}\city{Hong Kong}\country{China}}
+\author{Xuanwei Wu}
+\affiliation{\institution{The Chinese University of Hong Kong}\city{Hong Kong}\country{China}}
 
 \begin{abstract}
-Online data-mixing policies such as DoReMi, ODM and ADO let a language
-model's training mixture adapt during training.  In DataFlex, a unified
-framework for such policies, they also add work that the model's own forward
-and backward passes do not need.  We profile DataFlex's mixture path and find
-three removable costs at each policy-update boundary: DataLoader worker pools
-rebuilt on every plan change, a second proxy forward that repeats the training
-forward, and host-synchronizing or CPU-bound policy computation.  We implement
-general fixes that do not depend on GPU count: worker reuse across sampling
-plans, same-step proxy-loss reuse, a BF16 inference-mode reference, a fused
-Triton cross-entropy, GPU-side feedback accumulation, an $O(K)$ streaming
-sampler, and a batched GPU L-BFGS solver for ADO's scaling-law fits.  On a
-494M-parameter Qwen2.5 model trained from scratch at sequence length 2,048,
-single-GPU step benchmarks show ODM gaining 31.2\% throughput, to within
-0.45\,ms/step of the static baseline; DoReMi Stage~2 gaining $3.44\times$ ($1.99\times$ from systems changes alone); and
-ADO gaining $7.84\times$, with a $129\times$ faster solver.  On 16 H200 GPUs,
-worker reuse alone raises ODM throughput by 5.83\% and, under per-step plan
-updates, DoReMi throughput by 55.4\%.  Optimized and unoptimized runs agree to
-within $3\times10^{-4}$ in training loss and policy weights.  These are speed
-and equivalence results; we make no model-quality claim.
+Online data mixing lets a language model's training losses influence which
+data it sees next. A policy update can also stall training while the input
+pipeline restarts or the trainer repeats a forward pass. We trace these
+costs in DataFlex and separate the lifetime of a sampling plan from the
+lifetime of the workers that read it. For DoReMi, we reuse token losses
+when training and scoring evaluate the same batch at the same parameters.
+For ODM, we use feedback from the current forward pass to start preparing
+the next plan during backpropagation. In 45 matched runs with a
+494M-parameter Qwen2.5 model on eight GPUs, these changes raise median
+throughput by 26.06\% for DoReMi Stage~2 and 19.70\% for ODM with
+ten-step plans. The benefit depends on how often the plan changes.
+We also evaluate a batched GPU solver for Adaptive Data Optimization
+(ADO) and distinguish implementation changes from changes to feedback
+and sampling. Our measurements cover short training runs and numerical
+checks on selected configurations.
 \end{abstract}
 
 \maketitle
+\pagestyle{plain}
 
 \section{Introduction}
 
-Dynamic data policies turn the training mixture into a control loop: training
-feedback updates a policy, and the input pipeline must apply that policy
-without disturbing the optimizer or the intended sample order.
-DataFlex~\cite{dataflex} gives data selection, mixing and reweighting policies
-a single interface on top of LlamaFactory~\cite{llamafactory}.  This makes
-algorithms easy to compare, but it also places every policy update on the
-training critical path.
+A training system that samples from several data sources has two decisions
+to make. It must decide how often to update its policy and how much data
+to prepare in advance. Preparing too little leaves the accelerator waiting
+for input. Preparing too much can commit the loader to an old policy.
 
-This project asks a systems question: \emph{where does a policy update spend
-time, and which of that work can be removed without changing what the
-algorithm computes?}  We study four training paths in DataFlex: a
-fixed-mixture baseline, DoReMi~\cite{doremi}, Online Data Mixing
-(ODM)~\cite{odm}, and ADO~\cite{ado}, which we ported into DataFlex.
+DataFlex~\cite{dataflex} implements several policies through a common
+interface in LlamaFactory~\cite{llamafactory}. In the original mixing
+path, changing a plan also replaces the DataLoader. During one profiled
+DoReMi update, opening the loader took 3.7\,ms, yet the first batch
+took another 93.6\,ms to arrive. Timing the constructor alone therefore
+misses most of the visible delay.
 
-Our contributions are:
-\begin{itemize}
-  \item A profile of DataFlex's update boundary on 16 H200 GPUs, showing
-        separate proxy and reference scoring passes and a 94\,ms first-batch
-        stall after each DataLoader rebuild (\S\ref{sec:profile}).
-  \item Seven general optimizations, each with an explicit correctness
-        condition (\S\ref{sec:design}).
-  \item Two distributed-correctness fixes found during the work: per-rank ODM
-        policies that silently diverged, and a DoReMi loss path that skipped
-        domain reweighting (\S\ref{sec:fixes}).
-  \item A decoupled evaluation suite with a per-step speed, latency and memory
-        benchmark and a numerical-equivalence gate (\S\ref{sec:eval}).
-\end{itemize}
-All measurements are short speed tests of 35 to 100 optimizer steps.
-Learning a useful mixture needs long training and quality evaluation, which
-are outside this study.
+The dependency between feedback and input differs across algorithms.
+DoReMi~\cite{doremi} adjusts the proxy's loss weights while sampling from
+a fixed distribution. Its weights can change at every step even if a
+single plan covers the run. Online Data Mixing (ODM)~\cite{odm} changes
+sampling probabilities, so it needs current feedback before choosing the
+next plan. ADO~\cite{ado} adds a third cost by fitting learning curves
+to estimate the value of more data from each domain.
+
+We study these dependencies through three experiments. First, a trace
+locates stalls at an update boundary. Next, controlled runs vary plan
+length, worker reuse, scoring and prefetch timing. Finally, a broader
+benchmark measures the effect of changing the loss kernel, precision,
+feedback aggregation and sampler. We report numerical differences for
+paired implementations separately from the throughput of complete
+configurations.
 
 \section{Background and Related Work}
 \label{sec:background}
@@ -89,25 +82,26 @@ a \emph{selector}, a \emph{mixer} or a \emph{weighter}.  On the mixture path
 datasets $D_1,\ldots,D_K$.  For a window of $U$ optimizer steps and global
 batch $B$, it builds a finite plan of $BU$ (domain, row) keys from the current
 probability vector $p$, sampling rows with replacement and shuffling the keys.
-The plan is an index view over the existing sources; no data is copied or
-retokenized.
+The manager rounds down the first $K-1$ quotas and assigns the remainder
+to the last domain. The plan indexes the original tokenized sources, so
+building a new plan costs work proportional to the number of keys.
 
 At each update boundary the original implementation (1)~synchronizes ranks,
 (2)~asks the mixer for a new policy from the latest batch's feedback,
 (3)~builds the next plan, and (4)~constructs a new DataLoader and iterator.
 Step~4 discards the previous worker pool, so worker startup and prefetch refill
 recur throughout training even when persistent workers are enabled.  The
-model, optimizer and learning-rate schedule are not reset.
+model, optimizer and learning-rate schedule persist across plans.
 
 \input{figures/final_dataflex_workflow.tex}
 
 \subsection{DoReMi}
 
 DoReMi~\cite{doremi} learns a mixture in three stages
-(Figure~\ref{fig:algorithms}): train a reference model on a chosen mixture;
-train a proxy whose loss is weighted by domain weights $\alpha$; then train
-the final model on the averaged $\bar\alpha$.  In Stage~2, domain $i$'s score
-is its mean positive token-level excess loss,
+(Figure~\ref{fig:algorithms}). A reference model first trains on a chosen
+mixture. A proxy then trains with domain loss weights $\alpha$. A fresh
+model finally samples according to the time average $\bar\alpha$.
+In Stage~2, the mean positive token-level excess loss for domain $i$ is
 \[
  \lambda_i =
  \frac{\sum_{x\in B_i}\sum_{j\in V(x)}
@@ -115,26 +109,27 @@ is its mean positive token-level excess loss,
  {\sum_{x\in B_i}|V(x)|},
 \]
 where $B_i$ is the batch subset from domain $i$ and $V(x)$ its valid targets.
-Weights follow an exponentiated-gradient step with smoothing $\epsilon$:
+For an observed domain the exponentiated-gradient step uses smoothing
+$\epsilon$ and computes
 $\alpha'_i=\alpha_i e^{\eta\lambda_i}$,
 $\alpha_i\leftarrow(1-\epsilon)\alpha'_i/\sum_k\alpha'_k+\epsilon/K$.
-Stage~2 is the expensive part: each update adds a reference forward and, in
+Each Stage~2 update adds a reference forward and, in
 DataFlex's \emph{boundary} protocol, a second proxy forward on the preceding
 batch using post-update parameters.  The original paper's Algorithm~1 instead
-scores the incoming batch with $\theta_{t-1}$ before the update; we call this
+scores the incoming batch with $\theta_{t-1}$ before the update. We call this
 \emph{same-step} scoring.
 
 \subsection{ODM}
 
 ODM~\cite{odm} trains one model and treats domains as arms of an Exp3 bandit.
 For an observed domain $i$, DataFlex uses an importance-corrected,
-exponentially smoothed loss reward and an exploration floor $\epsilon_t$:
+exponentially smoothed loss reward and an exploration floor $\epsilon_t$. Omitting numerical clipping, the update is
 \begin{align*}
  \widehat R_{i,t}&=a\widehat R_{i,t-1}+(1-a)\frac{cL_{i,t}}{p_{i,t-1}},\\
  p_{i,t}&=(1-K\epsilon_t)\,\mathrm{softmax}(\epsilon_{t-1}\widehat R_{t})_i+\epsilon_t.
 \end{align*}
-There is no reference model, so ODM's overhead is the update and the
-input-pipeline rebuild.
+Here $a$ smooths the loss $L_{i,t}$ and $c$ scales the reward. Each
+update changes $p$ for the next plan. ODM trains a single model.
 
 \input{figures/final_algorithms.tex}
 
@@ -146,17 +141,23 @@ minimizing a log-space Huber loss with bound penalties.  It samples domains in
 proportion to their predicted marginal loss reduction
 $-\partial\hat L_k/\partial n$, adjusted by a prior $\mu_k$ and a
 credit-assignment history.  The reference implementation fits each domain with
-$8^3=512$ multi-start L-BFGS runs in SciPy on the CPU; a direct port into
-DataFlex spends 2.96\,s per update boundary on these fits.
+$8^3=512$ multi-start L-BFGS runs in SciPy on the CPU. A direct port into
+DataFlex can spend seconds on a single fit.
 
 \subsection{Related systems work}
 
-Input-pipeline systems such as tf.data~\cite{tfdata} optimize static
-pipelines with prefetching and parallel workers.  Fused loss kernels such as
-Liger~\cite{liger} avoid materializing large-vocabulary logits.  Our setting
-differs in that the pipeline's distribution changes at runtime, driven by the
-model's own feedback, so pipeline lifetime and policy lifetime must be
-separated explicitly.
+The tf.data system~\cite{tfdata} uses parallel transformations and
+prefetching to keep training supplied with batches. Online mixing adds
+a constraint on lookahead. An ODM worker may fetch keys only after the
+policy has selected them if the next plan must reflect fresh feedback.
+For DoReMi the keys are independent of the current loss weights, which
+allows a longer planning horizon.
+
+Liger Kernel~\cite{liger} reduces memory traffic by fusing common LLM
+operations. We apply the same principle to token-level cross-entropy.
+The mixer consumes a score for each valid target, so the kernel must
+retain those individual losses and support gradients for the proxy.
+The training pass and policy update can then share the result.
 
 \section{Profiling the Update Boundary}
 \label{sec:profile}
@@ -192,266 +193,433 @@ First-batch wait after update & 93.6 \\
 The trace shows two distinct costs.  First, the proxy and reference scoring
 forwards are visible inside the 146.5\,ms update.  Second, opening the new
 loader takes only 3.7\,ms, but the first batch then waits 93.6\,ms, against
-2.0 and 4.4\,ms on later steps: the cost of losing the worker pool is paid
-\emph{after} construction, which a loader-construction timer misses.  The
+2.0 and 4.4\,ms on later steps. The first wait includes worker startup
+and queue refill.  The
 1.13\,s trace also contains 148 NCCL AllReduce calls and 41 host
 stream-synchronization calls totaling 166\,ms, which motivated removing
-per-step host synchronization from policy feedback.  Rank-0 evidence alone
-does not establish rank imbalance or a network bottleneck.
+per-step host synchronization from policy feedback.  The trace describes one rank and one update.
 
 \section{Design}
 \label{sec:design}
 
-Each optimization preserves the algorithm's computation under the condition
-listed in Table~\ref{tab:opts}.  None depends on GPU count; how much each one
-helps depends on update frequency relative to model compute.
+The trainer has three sources of overhead. Replacing a loader loses
+worker state, scoring can repeat model computation, and an update can
+block on host work. Table~\ref{tab:opts} identifies which changes retain
+a fixed experimental protocol and which change the data that training
+consumes.
 
 \begin{table*}[t]
 \centering\small
-\caption{Optimizations, the redundant work each removes, and the condition
-under which the result is unchanged.}
+\caption{Design choices and their effects on training. A fixed plan identifies the same ordered domain and row keys.}
 \label{tab:opts}
-\begin{tabular}{>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.3\textwidth}>{\raggedright\arraybackslash}p{0.45\textwidth}}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}}
 \toprule
-Optimization & Removes & Correctness condition \\
+Mechanism & Work reduced & Effect on the experiment \\
 \midrule
-Worker reuse & Worker-pool rebuild and prefetch refill at each plan change &
-Main process sends explicit (domain, row) keys to long-lived workers; seedable
-sampler and distributed sharding preserved; falls back to a rebuild if RNG
-state cannot be synchronized \\
-Proxy-loss reuse & Second proxy forward in DoReMi Stage 2 &
-Same batch and same parameters (same-step scoring); no dropout or batch-norm
-train/eval difference, checked at runtime \\
-BF16 inference-mode reference & FP32 reference forward and autograd bookkeeping &
-Reference is frozen; excess loss checked against the FP32 path \\
-Fused Triton cross-entropy & Materializing $[BS\times151{,}936]$ FP32 logits for per-token loss &
-Per-token loss matches PyTorch cross-entropy within tolerance \\
-GPU feedback window & Per-step \texttt{.cpu()}/\texttt{.item()} synchronization &
-Per-domain sums accumulated by \texttt{scatter\_add} into a $[W,2,K]$ GPU
-buffer; one \texttt{all\_reduce} per window \\
-$O(K)$ streaming sampler & Building a $BU$-key table every window &
-Same per-domain quotas and sample order as the finite plan \\
-Batched GPU L-BFGS (ADO) & $512K$ sequential CPU SciPy fits &
-Closed-form gradient of the Huber objective; FP32 search over all starts,
-FP64 refinement of the best 16 to $10^{-12}$ \\
+Worker reuse & Repeated process creation & The main process sends explicit keys to the same workers and retains the finite plan's sharding and order. \\
+Early prefetch & Waiting for the next batch & CPU reads overlap backward after the next plan becomes available. The policy takes effect at the original boundary. \\
+Proxy-loss reuse & Extra DoReMi scoring pass & Requires identical inputs and parameters and matching train and evaluation behavior. The reference still runs. \\
+BF16 reference & Reference memory traffic & The reference stays frozen. Reduced precision can change token losses and the weights derived from them. \\
+Triton cross-entropy & Full FP32 copy of logits & Tiled reductions retain token losses. Floating-point reduction order may change. \\
+GPU feedback & Per-step host transfers & ADO retains per-step statistics. ODM's window mode changes which samples contribute to feedback. \\
+Streaming sampler & Plan construction and iterator resets & Per-batch randomized allocation targets the requested proportions in expectation. Realized quotas, order and feedback delay can change. \\
+GPU L-BFGS for ADO & Sequential CPU fits & The two solvers share an objective. Candidate selection and arithmetic precision can change the fitted parameters. \\
 \bottomrule
 \end{tabular}
 \end{table*}
 
-\paragraph{Worker reuse.}
-The original code ties worker lifetime to plan lifetime.  We keep immutable
-domain sources and one DataLoader alive for the whole run.  The main process
-maps the sampler's order into explicit (domain, row) keys and sends them to
-the workers, so a plan update never depends on mutating a worker's private
-dataset copy.  A new finite iterator marks the boundary and drains or discards
-prefetched work from the old plan.  The implementation handles changes in plan
-length and keeps distributed sharding intact.
+\subsection{Keeping workers alive}
 
-\paragraph{Proxy-loss reuse.}
-Under same-step scoring, the proxy's training forward already computes the
-token losses needed for $\lambda$.  We pass detached copies to the mixer and
-keep the gradient-bearing tensor for the weighted backward pass.  The frozen
-reference still runs its forward.  This cannot be applied to boundary scoring,
-whose parameters differ from the training forward's.
+A DataLoader worker owns a private copy of its dataset. Replacing a
+Python attribute in the parent can therefore leave a worker reading the
+previous plan. We keep the domain datasets immutable and make the parent
+map each sampler position to a concrete (domain, row) key. The worker
+needs only that key and the original sources. At a boundary the finite
+iterator ends, the parent switches the index plan and the same workers
+read the next keys. This also handles a short final plan. The implementation
+falls back to rebuilding when it cannot synchronize the sampler state.
 
-\paragraph{ADO solver.}
-We derive the exact gradient of the log-sum-exp, Huber and bound-penalty
-objective, avoiding autograd overhead, and pack $K\times512$ starting points
-with six parallel line-search step sizes into one tensor.  A first FP32 phase
-runs all starts; a second FP64 phase refines the best 16 basins.  Neither
-phase calls \texttt{.item()} or branches on GPU values, so the solver never
-synchronizes with the host.  This cuts a fit from 2,923\,ms to 23\,ms.  At a
-realistic update interval of 100 to 1,000 steps, that is 0.02--0.23\,ms per
-step.
+\paragraph{Overlapping reads with backward.}
+In the original schedule the main process waits until the optimizer has
+finished before it requests the next plan. With one micro-batch per step,
+ODM already has the loss it needs after the last forward in a window.
+We reduce that feedback and submit the next keys to the CPU workers then.
+While the accelerator computes gradients, workers fetch and collate
+examples. A flag tells the next boundary to consume the prepared iterator
+exactly once. The policy computation stays on the training thread.
+For DoReMi the parent can prepare the next uniform plan independently
+of $\alpha$. With one plan for the entire run, this hook has no work.
 
-\subsection{Correctness fixes}
+\subsection{Sharing model computation}
+
+Boundary scoring evaluates the previous batch after the optimizer has
+changed the proxy. Its token losses can differ from those saved during
+training. Under same-step scoring, both consumers instead evaluate the
+incoming batch before the optimizer step. The mixer reads a detached
+view of the proxy losses, compares it with a frozen reference, and
+returns updated weights. The trainer multiplies the original losses
+by those weights and backpropagates through the proxy. The runtime
+checks for train/evaluation differences such as active dropout.
+
+\paragraph{Precision and cross-entropy.}
+The reference needs only inference. Storing its weights in BF16 reduces
+memory traffic and inference mode avoids tracking gradients. The Triton
+kernel processes vocabulary tiles and maintains a running maximum
+and exponential sum for each target. It saves a log normalizer for
+backward and reconstructs gradients tile by tile. At 2,048 tokens and
+151,936 vocabulary entries, a separate FP32 logits copy would occupy
+about 1.16\,GiB. The kernel avoids that copy while retaining the
+per-token losses required by DoReMi.
+
+\subsection{Feedback and sampling}
+
+For last-batch ODM, each rank contributes its latest loss and domain
+identity. An alternative accumulates per-sample loss sums and counts
+over the entire window in a $2\times K$ device buffer. One reduction
+combines the buffers before the policy update. This uses more observations
+than last-batch feedback and can alter the next sampling distribution.
+ADO needs a time series, so it stores one such pair of vectors per step
+and synchronizes the window length and statistics at the boundary.
+
+\paragraph{Streaming allocation.}
+The finite sampler builds $BU$ keys before it starts reading. Our
+streaming sampler instead produces one global optimizer batch at a
+time. For batch size $B$, it first allocates $\lfloor Bp_i\rfloor$
+examples to each domain and uses systematic randomized rounding for the
+remaining slots. The expected count is $Bp_i$. Storage for the sampler
+is $O(K+B)$, independent of the plan length, plus worker queues.
+
+For example, with two equally weighted domains and five keys, the
+finite rule assigns two keys to the first domain and three to the
+second. Five streaming draws of size one can yield any split. Further,
+a change to $p$ affects newly generated keys while queued keys retain
+the previous distribution. This trade-off matters when the prefetch
+queue spans a substantial fraction of the update interval. The
+controlled worker and prefetch experiments therefore use finite plans.
+
+\subsection{Batched curve fitting for ADO}
+
+The CPU solver starts L-BFGS from 512 points per domain. We derive the
+gradient of the log-space Huber objective with bound penalties and
+evaluate candidate steps in parallel. The GPU first searches all
+$512K$ starts in FP32 and then refines the best 16 candidates per
+domain in FP64. The inner iterations use tensor operations. At a
+distributed update, rank zero fits the curves and broadcasts the
+parameters. This changes the numerical search and calls for a direct
+comparison with the SciPy control.
+
+\subsection{Distributed correctness}
 \label{sec:fixes}
 
-The original ODM path kept a separate policy on each rank, so ranks sampled
-different mixtures.  We all-reduce per-domain loss sums and counts before the
-deterministic update, so all ranks hold the same policy; DoReMi likewise
-reduces excess-loss sums and valid-token counts.  The original DoReMi loss
-path skipped domain reweighting when label smoothing was off; we repaired it
-before measuring.  All compared variants include both fixes, so neither is
-counted as a speedup.  One normalization difference is held fixed: with
-uniform sampling, DataFlex weights by $\alpha_i$ rather than $K\alpha_i$,
-scaling the objective by $1/K$ relative to the paper.
+In the original ODM path, ranks could act on different local losses
+and choose different mixtures. We sum domain losses and counts across
+ranks before the deterministic update. DoReMi similarly reduces excess
+losses and valid-token counts. We also restored domain weighting when
+label smoothing is off. The distributed ablations hold these repairs
+fixed. The single-GPU benchmark includes a separate local ODM control
+to expose the configuration change. With uniform sampling, DataFlex
+uses $\alpha_i$ in place of the paper's $K\alpha_i$, so its objective
+retains a common scale factor of $1/K$.
 
 \section{Evaluation}
 \label{sec:eval}
 
-\subsection{Setup}
+\subsection{Experimental setup}
 
-All runs train Qwen2.5-0.5B (494M parameters) from random initialization with
-full-parameter causal language modeling at sequence length 2,048, in BF16 with
-TF32.  Each GPU processes one sequence per micro-batch with no gradient
-accumulation.  All runs use learning rate $5\times10^{-5}$, cosine schedule,
-5\% warmup and seed 42.  Data come from SlimPajama~\cite{slimpajama}: a
-seven-domain export (Common Crawl, C4, StackExchange, Wikipedia, GitHub,
-ArXiv, Book) of about 0.5M tokens, and a two-domain input for controlled A/B
-tests.  Inputs are pretokenized once and read from shared storage.
+We train all parameters of a randomly initialized Qwen2.5-0.5B model
+(494M parameters) with causal language modeling, BF16 computation and
+TF32 enabled. Each rank processes one sequence per step with gradient
+accumulation set to one. The learning rate peaks at $5\times10^{-5}$
+with 5\% warmup and cosine decay. The seed is 42. Timing excludes
+tokenization, reference preparation and checkpoint export.
 
-We use two testbeds.  \emph{Step benchmarks} run on one RTX 5090 (32\,GB)
-with the two-domain input, for 35 steps, excluding the first 5; mixture
-updates occur every $U=5$ steps, and the DoReMi reference is a randomly
-initialized model of the same architecture, which exercises the same compute.
-CUDA events time each step without host synchronization, and the slowest
-rank's wall time is taken between two synchronized endpoints.
-\emph{Cluster runs} use 16 H200 GPUs in four pods of four, with DDP over
-RDMA/RoCE, activation checkpointing and four DataLoader workers per rank, for
-100 steps; the global batch is 16 sequences.  Throughput is nominal tokens/s,
-i.e.\ samples/s $\times$ 2,048.
+The controlled tests use the Wikipedia and C4 demo files. The local
+suite partitions each domain into training and held-out documents before
+packing. A separate seven-domain run uses a short SlimPajama~\cite{slimpajama}
+export with 244 packed sequences from Common Crawl, C4, StackExchange,
+Wikipedia, GitHub, ArXiv and Book. We reuse the small inputs to measure
+training overhead with data already available.
 
-\subsection{Step-level progression}
+\paragraph{Measurements.}
+Speed runs use 2,048-token sequences. Distributed speed runs use
+four workers per rank. Table~\ref{tab:progression} lists worker
+counts for the single-GPU runs. We report nominal tokens per second as sequences per second times
+2,048. For steady-state rates, we synchronize the device at each endpoint,
+align ranks at the start and divide the global sample count by the slowest
+rank's elapsed time. Full-run rates use the Trainer's elapsed time for all
+100 steps. Section~\ref{sec:numerical} describes the shorter two-GPU tests.
 
-Table~\ref{tab:progression} adds one optimization per row, starting from
-unmodified upstream DataFlex (or the reference ADO port).  The final system
-runs ODM at 99.5\% of the optimized static baseline, ADO at 95\% and DoReMi
-Stage~2 at 84\%.  Upstream, the same paths ran at 80\%, 13\% and 26\% of the
-upstream baseline.
+\subsection{Single-GPU performance}
+
+Table~\ref{tab:progression} covers all 21 configurations on one RTX~5090
+with 32\,GB of memory. We run each once for 35 steps and time steps
+6--35. CUDA events record latency between step endpoints. A boundary
+is a step where the plan-build or streaming-update counter advances.
+This definition distinguishes plan changes from weight updates.
 
 \begin{table*}[t]
 \centering\small
-\caption{Single-GPU step benchmark.  Each row adds one optimization to the row
-above.  ``Boundary'' is the median latency of steps that perform a mixture
-update.  The DoReMi same-step row changes scoring order (\S\ref{sec:background})
-and is therefore not a pure systems change; later DoReMi rows hold it fixed.}
+\caption{Single-GPU throughput and latency over 30 timed steps. The columns
+$\Delta$ and Total compare throughput with the previous row and the first
+row of the same method, respectively. B, O, D and A denote the static baseline, ODM, DoReMi Stage~2
+and ADO. Some rows combine changes. CE denotes cross-entropy.
+W counts workers. Peak memory measures allocated device memory.}
 \label{tab:progression}
-\begin{tabular}{llrrrrr}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
 \toprule
-Method & Variant & Tokens/s & ms/step & Boundary P50 (ms) & Peak mem.\ (MiB) & Gain vs.\ first row \\
+Configuration & W & Tokens/s & ms/step & Boundary p50 (ms) & Peak MiB & $\Delta$ & Total \\
 \midrule
-\multirow{2}{*}{Baseline} & Upstream static mixture & 19,661 & 104.2 & -- & 9,788 & -- \\
- & + Triton cross-entropy & 20,808 & 98.4 & -- & 8,496 & +5.8\% \\
+B0  Static, eager loss & 4 & 19,661 & 104.2 & -- & 9,788 & -- & -- \\
+B1  Triton CE, randomized quotas & 2 & 20,808 & 98.4 & -- & 8,496 & +5.83\% & +5.83\% \\
 \midrule
-\multirow{6}{*}{ODM ($U{=}5$)} & Upstream & 15,793 & 129.7 & 228.1 & 9,793 & -- \\
- & + global feedback sync & 15,818 & 129.5 & 228.8 & 9,793 & +0.2\% \\
- & + worker reuse & 19,171 & 106.8 & 118.1 & 9,793 & +21.4\% \\
- & + zero-sync feedback & 19,606 & 104.5 & 105.7 & 9,788 & +24.1\% \\
- & + GPU window, Triton CE & 20,653 & 99.2 & 100.8 & 8,496 & +30.8\% \\
- & + streaming sampler (final) & 20,714 & 98.9 & 99.1 & 8,496 & +31.2\% \\
+O-up  Local feedback & 4 & 15,793 & 129.7 & 228.1 & 9,793 & -- & -- \\
+O0  Global feedback enabled & 4 & 15,818 & 129.5 & 228.8 & 9,793 & +0.15\% & +0.15\% \\
+O1  Reuse workers & 4 & 19,171 & 106.8 & 118.1 & 9,793 & +21.20\% & +21.38\% \\
+O2  Prefetch after forward & 4 & 18,861 & 108.6 & 111.4 & 9,792 & -1.62\% & +19.42\% \\
+O3  Keep cache, buffer logs & 4 & 19,606 & 104.5 & 105.7 & 9,788 & +3.95\% & +24.14\% \\
+O4  Window feedback, Triton CE & 4 & 20,653 & 99.2 & 100.8 & 8,496 & +5.34\% & +30.77\% \\
+O5  Stream batches & 4 & 20,714 & 98.9 & 99.1 & 8,496 & +0.30\% & +31.16\% \\
 \midrule
-\multirow{6}{*}{DoReMi S2} & Upstream (boundary scoring) & 5,086 & 402.6 & 390.2 & 11,567 & -- \\
- & + same-step scoring & 8,788 & 233.0 & 372.4 & 12,768 & +72.8\% \\
- & + worker reuse & 10,142 & 201.9 & 216.6 & 12,768 & +99.4\% \\
- & + proxy-loss reuse & 11,560 & 177.2 & 190.2 & 12,767 & +127.3\% \\
- & + BF16 inference-mode reference & 16,019 & 127.9 & 128.6 & 12,428 & +214.9\% \\
- & + Triton CE, streaming (final) & 17,490 & 117.1 & 117.1 & 9,465 & +243.9\% \\
+D-up  Boundary scoring & 4 & 5,086 & 402.6 & 390.2 & 11,567 & -- & -- \\
+D0  Same-step, five-step plans & 2 & 8,788 & 233.0 & 372.4 & 12,768 & +72.78\% & +72.78\% \\
+D1  Reuse workers & 2 & 10,142 & 201.9 & 216.6 & 12,768 & +15.41\% & +99.40\% \\
+D2  Reuse proxy loss & 2 & 11,560 & 177.2 & 190.2 & 12,767 & +13.97\% & +127.26\% \\
+D3  Prefetch after forward & 2 & 11,702 & 175.0 & 179.8 & 12,767 & +1.23\% & +130.06\% \\
+D4  BF16, inference, cache, logs & 2 & 16,019 & 127.8 & 128.6 & 12,428 & +36.89\% & +214.93\% \\
+D5  Triton CE, streaming & 2 & 17,490 & 117.1 & 117.1 & 9,465 & +9.18\% & +243.85\% \\
 \midrule
-\multirow{5}{*}{ADO ($U{=}5$)} & Reference port (CPU SciPy) & 2,527 & 810.4 & 3,694.9 & 9,683 & -- \\
- & + worker reuse & 2,942 & 696.1 & 3,367.4 & 9,681 & +16.4\% \\
- & + batched GPU L-BFGS & 18,430 & 111.1 & 135.2 & 9,681 & +629.3\% \\
- & + Triton CE & 19,621 & 104.4 & 128.6 & 8,496 & +676.4\% \\
- & + streaming sampler (final) & 19,804 & 103.4 & 123.2 & 8,496 & +683.7\% \\
+A0  CPU SciPy, rebuild & 2 & 2,527 & 810.4 & 3,694.9 & 9,683 & -- & -- \\
+A1  Workers, cache, log buffering & 2 & 2,942 & 696.1 & 3,367.4 & 9,681 & +16.43\% & +16.43\% \\
+A2  GPU solver and feedback & 2 & 18,430 & 111.1 & 135.2 & 9,681 & +526.39\% & +629.29\% \\
+A3  Triton CE & 2 & 19,621 & 104.4 & 128.6 & 8,496 & +6.46\% & +676.41\% \\
+A4  Stream batches & 2 & 19,804 & 103.4 & 123.2 & 8,496 & +0.93\% & +683.65\% \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table*}
 
-Three observations stand out.  For ODM, worker reuse removes most of the
-boundary stall (228 to 118\,ms), and zero-sync feedback removes most of the
-rest; the final boundary step is only 0.4\,ms slower than a normal step.  For
-DoReMi, the BF16 inference-mode reference is the largest single systems gain
-(+36.9\% over the preceding row), because the reference forward is a full
-model forward on every update.  For ADO, the solver dominates everything
-else: moving it to the GPU raises throughput $6.3\times$ in one step.  The
-fused cross-entropy saves about 1.2\,GiB of peak memory in every method by
-never materializing FP32 logits over the 151,936-token vocabulary.
+\paragraph{Static baseline and ODM}
+B0 and B1 use the packed training proportions. B1 changes the loss kernel,
+quota rounding and worker count together. Its 5.83\% gain covers
+all three changes. ODM and ADO start
+with a four-step plan and then update every five steps. O0 enables
+synchronization, which entails no inter-rank traffic on one GPU.
+O1 cuts median boundary time from 228.8 to 118.1\,ms. O2 reduces it
+again to 111.4\,ms, yet overall throughput falls by 1.62\%. A faster
+boundary can coexist with a slower run because the median covers just
+six of 30 measured steps. O3 retains the allocator cache and buffers
+logs. O4 changes the feedback window and loss kernel. O5 replaces
+finite-plan prefetch with streaming and reaches 20,714 tokens/s,
+99.5\% of B1's rate.
 
-\subsection{Distributed runs on 16 GPUs}
+\paragraph{DoReMi Stage 2.}
+The single-GPU reference uses random weights to exercise the scoring
+path. D-up starts with five warmup steps and then rebuilds and scores
+every step. D0 scores before the optimizer update,
+removes policy warmup, uses five-step plans and switches from four
+workers to two. These changes together raise throughput by 72.78\%.
+D0--D4 all update $\alpha$ on every step. D1 and D2 raise throughput
+by 15.41\% and 13.97\% successively. D3 adds 1.23\%.
+D4 combines a BF16 reference and inference mode with cache retention
+and buffered logging. Its 36.89\% gain is relative to D3. D5 switches
+to streaming and Triton CE. The final rate is $3.44\times$ D-up and
+$1.99\times$ D0. Both ratios compare complete configurations.
 
-On the seven-domain input, the original paths run at 163,793 tokens/s for the
-baseline, 144,476 for ODM and 121,371 for DoReMi Stage~2 with boundary
-scoring.  Table~\ref{tab:cluster} isolates worker reuse and proxy-loss reuse
-on the two-domain input.  DoReMi rows report the median of three runs whose
-variant order rotates across rounds.
+\paragraph{ADO}
+A1 keeps workers and the allocator cache alive and buffers logs.
+A2 batches the optimizer on the GPU and collects feedback on device.
+Together these changes raise throughput from 2,942 to 18,430 tokens/s.
+Across the six timed updates, median fit time falls from 3,268.5\,ms
+in A1 to 23.2\,ms in A2. This measures curve fitting alone. With Triton
+CE and streaming, A4 reaches $7.84\times$ the throughput of A0.
+The isolated A2-to-A3 kernel change reduces peak memory by 1,185\,MiB.
+
+\subsection{Plan lifetime on 16 GPUs}
+
+We use 16 H200 GPUs in four pods on two hosts with distributed data
+parallelism (DDP) over RDMA/RoCE. Each run has a global batch of 16
+and lasts 100 steps. On the seven-domain input, the fixed mixture
+reaches 163,793 tokens/s, ODM 144,476 and DoReMi Stage~2 with boundary
+scoring 121,371. Both policies start with a five-step plan and use
+ten-step intervals. The reference came from the two-domain input,
+so these rates characterize execution cost.
 
 \begin{table}[t]
 \centering\small
-\caption{Controlled A/B results on 16 H200 GPUs (samples/s).  ``Plan'' is how
-long one sampling plan lasts; DoReMi updates $\alpha$ every step in all rows.}
+\caption{Throughput on 16 GPUs in samples/s. A rebuilds the loader, B
+reuses workers and C also reuses proxy losses. Gains use unrounded
+rates. The first two rows time all 100 steps. The other rows time
+steps 21--100.}
 \label{tab:cluster}
-\begin{tabular}{lrrr}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-Comparison & Control & Treat. & Gain \\
+Method, plan & A & B & C & B/A & C/B \\
 \midrule
-ODM, worker reuse ($U{=}10$) & 73.23 & 77.50 & +5.83\% \\
+ODM, 10 & 73.23 & 77.50 & -- & +5.83\% & -- \\
+DoReMi, 1 & 32.10 & 49.87 & 52.85 & +55.38\% & +5.98\% \\
 \midrule
-\multicolumn{4}{l}{\textit{DoReMi, worker reuse}} \\
-\quad plan = 1 step & 32.10 & 49.87 & +55.38\% \\
-\quad plan = 10 steps & 56.53 & 61.01 & +7.92\% \\
-\quad plan = 50 steps & 62.99 & 63.33 & +0.55\% \\
-\quad plan = whole run & 63.18 & 63.09 & $-$0.15\% \\
-\midrule
-\multicolumn{4}{l}{\textit{DoReMi, + proxy-loss reuse}} \\
-\quad plan = 1 step & 49.87 & 52.85 & +5.98\% \\
-\quad plan = 10 steps & 61.01 & 67.49 & +10.62\% \\
-\quad plan = whole run & 63.09 & 66.43 & +5.31\% \\
+DoReMi, 10 & 56.53 & 61.01 & 67.49 & +7.92\% & +10.62\% \\
+DoReMi, 50 & 62.99 & 63.33 & 67.92 & +0.55\% & +7.23\% \\
+DoReMi, 100 & 63.18 & 63.08 & 66.43 & $-$0.15\% & +5.31\% \\
 \bottomrule
-\end{tabular}
+\end{tabular*}
 \end{table}
 
-Worker reuse pays off in proportion to how often the plan changes: 55\% when
-it changes every step, under 1\% at 50 steps, and nothing when one plan lasts
-the whole run.  Since DoReMi Stage~2 samples from a fixed uniform
-distribution, it needs no plan changes at all once plan lifetime is decoupled
-from $\alpha$ updates.  Proxy-loss reuse, in contrast, gives a steady 5--11\%
-because it removes a forward pass on every update regardless of plan lifetime.
-Three-run ranges overlap in the 50-step and whole-run worker-reuse cases;
-they are descriptive and are not significance tests.
+Table~\ref{tab:cluster} focuses on the two-domain experiments. ODM
+uses one sequential control and treatment pair with nine feedback
+updates at steps 15 through 95. The one-step DoReMi stress test
+uses five warmup steps and 95 weight updates. The separate plan sweep
+updates weights on all 100 steps. Each DoReMi entry is the median of
+three runs with rotating order and the same frozen reference.
 
-\subsection{Numerical equivalence}
+The sweep changes how often workers would restart while holding
+the number of scores constant. The timed interval contains eight plan
+replacements at length ten, one at length 50 and zero at length 100.
+Worker reuse helps most at length ten. At lengths 50 and 100, the
+three-run ranges overlap. Proxy-loss reuse still saves a scoring pass
+on every step, yielding 5.31--10.62\% across the sweep.
 
-The optimizations must not change what the algorithm learns.  On 16 GPUs,
-the largest differences between optimized and unoptimized runs with the same
-plan were $3.2\times10^{-5}$ in training loss, $2.7\times10^{-4}$ in policy
-weights and $9.8\times10^{-4}$ in DoReMi excess scores.  For ADO on two GPUs,
-the GPU solver matched the SciPy path to $5\times10^{-6}$ in final loss, with
-weight cosine similarity 0.99997 and held-out perplexity within 0.001\%.  A
-two-rank test with workers checks sample order and distributed coverage after
-the plan length changes.  These results establish numerical closeness, not
-bitwise equality.
+\subsection{Matched ablations on eight GPUs}
+\label{sec:matched}
+
+We next measure how much useful CPU work can overlap backward. All
+45 runs share one eight-H200 allocation, the same two domains and a
+global batch of eight. We use three rounds of 15 configurations,
+including one static baseline per round. Each run starts from the same
+initialization. We train a matching reference for 100 steps once,
+then time only Stage~2 for DoReMi. Timing covers 80 steps per run,
+or 640 sequences, after 20 startup steps. We rotate ODM configurations
+and reverse the DoReMi order in the middle round.
+
+\begin{table*}[t]
+\centering\small
+\caption{Matched eight-GPU runs. Entries A--D are median samples/s over
+three runs. A rebuilds, B keeps workers, C also reuses proxy losses and D
+starts CPU prefetch after forward. ODM goes directly from B to D. Each
+increment compares with the preceding applicable configuration. Total
+compares D with A. The static baseline reaches 65.17 samples/s.}
+\label{tab:matched}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Method, plan & A & B & C & D & Workers & Loss reuse & Prefetch & Total \\
+\midrule
+ODM, 1 step & 19.07 & 36.58 & -- & 45.76 & +91.83\% & -- & +25.11\% & +139.99\% \\
+ODM, 10 steps & 52.21 & 61.18 & -- & 62.49 & +17.17\% & -- & +2.15\% & +19.70\% \\
+DoReMi, 10 steps & 36.99 & 42.01 & 45.96 & 46.64 & +13.56\% & +9.40\% & +1.47\% & +26.06\% \\
+DoReMi, 100 steps & 42.09 & 41.58 & 46.55 & 49.11 & -- & +11.96\% & -- & +16.69\% \\
+\bottomrule
+\end{tabular*}
+\end{table*}
+
+\paragraph{ODM}
+After a five-step initial plan, the plan length equals the policy
+interval. With one-step plans we observe 95 early fetches and 94
+learned updates. The first boundary uses the initial mixture.
+All three paired prefetch gains are positive, ranging from 23.18\%
+to 38.63\%. With ten-step plans there are ten fetches and nine
+learned updates. The paired changes range from $-3.82\%$ to
+$+8.15\%$. The ratio of medians is $+2.15\%$.
+The larger relative gain for one-step plans reflects the high cost
+of their control. Ten-step plans still deliver the higher absolute
+rate, 62.49 versus 45.76 samples/s in D.
+
+\paragraph{DoReMi.}
+All variants use same-step scoring, five steps of policy warmup and
+95 weight updates. With ten-step plans, D starts nine early fetches.
+The worker and loss changes account for most of the gain in
+Table~\ref{tab:matched}. With one plan for all 100 steps, the worker
+pool already lasts the run and D records zero early fetches. We show
+the measured rates and overall ratio but omit the two inactive
+increments. In particular, the D/C difference in this row occurred without a
+prefetch event. C/B still compares recomputation with loss reuse.
+
+\subsection{Numerical checks}
+\label{sec:numerical}
+
+We compare selected implementations on two RTX~5090 GPUs with
+16 training steps, length 512 and a global batch of two. The tests
+use disjoint training and validation documents. The reported training
+loss is the Trainer's run average. We use DoReMi's time-averaged
+weights and the final sampling probabilities for ODM and ADO. Macro
+perplexity (PPL) is the arithmetic mean of the two domain perplexities.
+
+\begin{table}[t]
+\centering\small
+\caption{Two-GPU numerical checks. The first two columns of metrics
+give absolute differences in training loss and effective weights.
+The last column gives the relative change in held-out macro PPL.}
+\label{tab:numeric}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Method & $|\Delta L|$ & $\|\Delta w\|_\infty$ & Cosine & $\Delta$PPL \\
+\midrule
+ODM & 0.000156 & 0.000681 & 0.999999 & $-$0.0323\% \\
+DoReMi & 0.000196 & 0.000884 & 0.999999 & $-$0.0430\% \\
+ADO & 0.000005 & 0.003684 & 0.999974 & +0.0012\% \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The ODM pair keeps last-batch feedback and compares rebuilding with
+worker reuse and prefetch. The DoReMi pair keeps same-step scoring
+and finite plans while changing workers, proxy-loss reuse, prefetch,
+reference precision and CE. The ADO pair compares SciPy with the
+batched GPU solver and device feedback. All three satisfy the
+suite's thresholds of 0.01 for each absolute difference and at most
+a 0.5\% increase in macro PPL (Table~\ref{tab:numeric}). These checks
+cover the named pairs. Streaming and ODM's full-window estimator are
+separate treatments.
+
+In the 16-GPU comparisons, the largest within-plan differences were
+$3.2\times10^{-5}$ in training loss, $2.7\times10^{-4}$ in policy
+weights and $9.8\times10^{-4}$ in DoReMi excess scores. The eight-GPU
+sweep independently reaches a maximum per-update weight difference of
+0.00248 for one-step ODM. These statistics compare complete trajectories
+within a schedule, whereas Table~\ref{tab:numeric} compares effective
+weights at the end of each run.
 
 \section{Discussion and Limitations}
 
-A dynamic data policy's cost sits mostly at its boundaries, and much of that
-cost is lifecycle work rather than algorithm work.  Separating worker lifetime
-from plan lifetime, and scoring from a second forward pass, removes it without
-touching the policy's math.
+For a policy that changes only loss weights, a long-lived uniform
+loader removes most opportunities for worker reuse to help.
+For a policy that changes sampling probabilities, a finite plan gives
+a clear boundary for applying feedback. Prefetching after forward
+works best when those boundaries occur frequently. Streaming trades
+that precise boundary for a smaller plan and continuous reads.
 
-Our evidence has clear limits.  Every measurement covers 35 to 100 steps, so
-we make no model-quality claim; held-out perplexities in our smoke runs are
-near those of an untrained model.  The seven-domain export is small and
-repeatedly sampled, so it tests update overhead rather than storage bandwidth.
-The 16-GPU runs used four pods on two physical hosts; we did not test
-four-host scaling, FSDP or DeepSpeed.  ODM has one A/B pair and each DoReMi
-study three rounds.  Same-step DoReMi scoring follows the original paper but
-differs from DataFlex's boundary protocol, so we report it as its own row.
-ODM's feedback assumes one domain per local micro-batch; mixed-domain
-micro-batches need per-domain attribution.
+The single-GPU benchmark has one run per configuration. Several
+transitions combine mechanisms. The eight-GPU study controls the
+input, timing and scoring protocol within each schedule, but three
+rounds leave small differences sensitive to run order. The 16-GPU
+tests span two physical hosts. We study DDP and leave sharded
+training and larger deployments for future work.
 
-Future work includes multi-rank profiles of communication and activation
-recomputation, a lazy uniform sampler for long DoReMi Stage-2 runs, and
-full-length training to confirm that the optimized paths learn the same
-mixtures at scale.
+The short runs measure execution cost. Their small, repeatedly sampled
+inputs put little pressure on storage, and held-out perplexity remains
+high after 16 steps. Longer runs would let us measure how sampling
+delay, feedback aggregation and precision affect mixture trajectories
+and downstream quality.
 
 \section{Conclusion}
 
-Dynamic data mixing need not cost throughput.  By profiling DataFlex's update
-boundary and removing lifecycle work the algorithms do not require, we brought
-ODM to within 0.45\,ms/step of a static mixture, sped DoReMi Stage~2 up
-$3.44\times$ ($1.99\times$ excluding the scoring-order change) and ADO
-$7.84\times$, and kept losses and policy weights
-numerically equivalent.
+The cost of online mixing depends on which parts of the training
+pipeline must change when feedback arrives. Keeping workers alive
+and sharing proxy losses remove repeated work. Preparing input during
+backward helps most with frequent plan changes. With ten-step plans
+on eight GPUs, the combined changes increase median throughput by
+26.06\% for DoReMi Stage~2 and 19.70\% for ODM.
 
 \paragraph{Code availability.}
-All code, configurations and benchmark scripts are at
-\url{https://github.com/NotDesigned/DataFlex}.  The repository README gives
-step-by-step instructions.  The step benchmark and the equivalence suite
-run with:
-\begin{verbatim}
-bash eval/run_step_bench.sh
-bash eval/run_ppl_eval.sh
-\end{verbatim}
+Source code, model configuration and demo data are available at
+\url{https://github.com/NotDesigned/DataFlex}.
+The \href{https://github.com/NotDesigned/DataFlex#csci5540-project-reproducing-the-final-report}{reproduction guide}
+gives the installation and launch commands. Step~3 runs all 21
+configurations in Table~\ref{tab:progression} on one GPU. Step~4
+runs the two-GPU checks in Table~\ref{tab:numeric}. The distributed
+section lists the separate schedules for Tables~\ref{tab:cluster}
+and~\ref{tab:matched}.
 
 \begin{thebibliography}{9}
 \bibitem{dataflex}

@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
 """Module S: Standalone Per-Step Speed, Latency (p50/p95/boundary) & GPU VRAM Benchmark.
 
-Covers the full 16-stage progressive optimization ladder from True Upstream
-(``OpenDCAI/DataFlex``) through Phase-1 (worker reuse, plan decoupling, proxy loss
-reuse, forward prefetch) and Phase-2 P0/P1 (BF16 reference + inference_mode,
-zero-sync GPU staging, full-window GPU feedback, Triton online-softmax fused CE,
-and O(K) StreamingMixtureSampler).
+Compares 21 configurations across the static baseline, ODM, DoReMi and ADO.
+Use --report-workers to reproduce the worker counts recorded for Table 3.
 """
 
 from __future__ import annotations
@@ -553,7 +550,10 @@ def main() -> None:
     parser.add_argument("--cutoff-len", type=int, default=None, help="Override sequence cutoff length")
     parser.add_argument("--odm-window", type=int, default=None, help="Override ODM dynamic update interval")
     parser.add_argument("--doremi-plan-window", type=str, default=None, help="Override DoReMi decoupled plan steps")
-    parser.add_argument("--num-workers", type=int, default=None, help="Override dataloader_num_workers")
+    workers = parser.add_mutually_exclusive_group()
+    workers.add_argument("--num-workers", type=int, default=None, help="Override dataloader_num_workers")
+    workers.add_argument("--report-workers", action="store_true",
+                         help="Use the per-variant worker counts in the final report's Table 3")
     parser.add_argument("--per-device-batch-size", type=int, default=1)
     parser.add_argument("--reuse-existing", action="store_true", help="Reuse completed steady_state_timing.json runs")
     parser.add_argument("--timeout-sec", type=int, default=300, help="Per-variant timeout; slow/stuck runs mark TIMEOUT")
@@ -567,6 +567,16 @@ def main() -> None:
     project_root = Path(__file__).resolve().parent.parent
     eval_dir = Path(__file__).resolve().parent
     tier_cfg = TIER_PRESETS[args.tier]
+    report_workers = {}
+    if args.report_workers:
+        evidence = project_root / "reports/evidence/final-local-results.json"
+        recorded = json.loads(evidence.read_text(encoding="utf-8"))["single_gpu"]
+        report_workers = {row["variant"]: row["workers"] for row in recorded}
+
+    def worker_count(variant: str) -> int:
+        if args.report_workers:
+            return int(report_workers[variant])
+        return int(args.num_workers if args.num_workers is not None else tier_cfg["num_workers"])
 
     s_steps = int(args.steps or tier_cfg["speed_steps"])
     s_warmup = int(args.warmup if args.warmup is not None else tier_cfg["speed_warmup"])
@@ -586,7 +596,7 @@ def main() -> None:
         for sp in dummy_specs:
             print(
                 f"{sp['variant']:26s} [{sp['method']:8s}] ({sp['stage_label']}) "
-                f"presets={sorted(sp['preset_tags'])} :: {sp['description']}"
+                f"workers={worker_count(sp['variant'])} presets={sorted(sp['preset_tags'])} :: {sp['description']}"
             )
         return
 
@@ -678,7 +688,7 @@ def main() -> None:
                 ref_ckpt=ref_ckpt,
                 **sp["comp_kw"],
             )
-            num_w = int(args.num_workers if args.num_workers is not None else tier_cfg["num_workers"])
+            num_w = worker_count(sp["variant"])
             write_train_yaml(
                 yaml_path,
                 model_dir=model_dir,

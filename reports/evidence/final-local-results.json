@@ -1,0 +1,1359 @@
+{
+  "single_gpu": [
+    {
+      "variant": "B0_static",
+      "workers": 4,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 3.1249707732349634,
+        "mean_step_wall_ms": 104.16569244116545,
+        "samples_per_second": 9.600089785461916,
+        "steps_per_second": 9.600089785461916,
+        "nominal_tokens_per_second": 19660.983880626005,
+        "tokens_per_second_per_gpu": 19660.983880626005,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 9788.12451171875,
+          "steady_peak_allocated_mib": 9788.12451171875,
+          "steady_peak_reserved_mib": 11914.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 104.16569244116545,
+          "gpu_mean_ms": 104.16555582682291,
+          "gpu_p50_ms": 104.10187149047852,
+          "gpu_p95_ms": 104.62973670959472,
+          "gpu_p99_ms": 104.71408409118652,
+          "gpu_max_ms": 104.71526336669922,
+          "normal_step_count": 30,
+          "boundary_step_count": 0,
+          "normal_step_p50_ms": 104.10187149047852,
+          "boundary_step_p50_ms": null
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 1,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 0,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "default",
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "eager"
+      }
+    },
+    {
+      "variant": "B1_static_triton",
+      "workers": 2,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 2.952742372173816,
+        "mean_step_wall_ms": 98.4247457391272,
+        "samples_per_second": 10.16004656644458,
+        "steps_per_second": 10.16004656644458,
+        "nominal_tokens_per_second": 20807.7753680785,
+        "tokens_per_second_per_gpu": 20807.7753680785,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 8496.38818359375,
+          "steady_peak_allocated_mib": 8496.38818359375,
+          "steady_peak_reserved_mib": 10830.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 98.4247457391272,
+          "gpu_mean_ms": 98.42430013020834,
+          "gpu_p50_ms": 98.37567901611328,
+          "gpu_p95_ms": 98.91273078918456,
+          "gpu_p99_ms": 99.01385116577148,
+          "gpu_max_ms": 99.04029083251953,
+          "normal_step_count": 30,
+          "boundary_step_count": 0,
+          "normal_step_p50_ms": 98.37567901611328,
+          "boundary_step_p50_ms": null
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 1,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 0,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "default",
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "triton"
+      }
+    },
+    {
+      "variant": "O_up_upstream",
+      "workers": 4,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 3.8902555629611015,
+        "mean_step_wall_ms": 129.67518543203673,
+        "samples_per_second": 7.711575631593016,
+        "steps_per_second": 7.711575631593016,
+        "nominal_tokens_per_second": 15793.306893502497,
+        "tokens_per_second_per_gpu": 15793.306893502497,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 9793.2626953125,
+          "steady_peak_allocated_mib": 9793.26318359375,
+          "steady_peak_reserved_mib": 11214.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 129.67518543203673,
+          "gpu_mean_ms": 129.67447916666666,
+          "gpu_p50_ms": 104.08602905273438,
+          "gpu_p95_ms": 228.6292465209961,
+          "gpu_p99_ms": 250.63208663940435,
+          "gpu_max_ms": 259.5655212402344,
+          "normal_step_count": 24,
+          "boundary_step_count": 6,
+          "normal_step_p50_ms": 103.9918098449707,
+          "boundary_step_p50_ms": 228.07500457763672
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 8,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 4,
+        "policy_update_steps": 5,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "default",
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "eager"
+      }
+    },
+    {
+      "variant": "O0_rebuild",
+      "workers": 4,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 3.884268474765122,
+        "mean_step_wall_ms": 129.47561582550406,
+        "samples_per_second": 7.723462009616642,
+        "steps_per_second": 7.723462009616642,
+        "nominal_tokens_per_second": 15817.650195694883,
+        "tokens_per_second_per_gpu": 15817.650195694883,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 9793.2626953125,
+          "steady_peak_allocated_mib": 9793.26318359375,
+          "steady_peak_reserved_mib": 11214.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 129.47561582550406,
+          "gpu_mean_ms": 129.4750063578288,
+          "gpu_p50_ms": 104.42398071289062,
+          "gpu_p95_ms": 229.55391616821288,
+          "gpu_p99_ms": 240.25353607177738,
+          "gpu_max_ms": 244.54757690429688,
+          "normal_step_count": 24,
+          "boundary_step_count": 6,
+          "normal_step_p50_ms": 104.19609832763672,
+          "boundary_step_p50_ms": 228.77542114257812
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 8,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 4,
+        "policy_update_steps": 5,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "default",
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "eager"
+      }
+    },
+    {
+      "variant": "O1_workers",
+      "workers": 4,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 3.2049012291245162,
+        "mean_step_wall_ms": 106.83004097081721,
+        "samples_per_second": 9.360662889506616,
+        "steps_per_second": 9.360662889506616,
+        "nominal_tokens_per_second": 19170.63759770955,
+        "tokens_per_second_per_gpu": 19170.63759770955,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 9793.2626953125,
+          "steady_peak_allocated_mib": 9793.26318359375,
+          "steady_peak_reserved_mib": 11214.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 106.83004097081721,
+          "gpu_mean_ms": 106.82926890055339,
+          "gpu_p50_ms": 103.97582626342773,
+          "gpu_p95_ms": 118.20189323425294,
+          "gpu_p99_ms": 118.60688011169434,
+          "gpu_max_ms": 118.75328063964844,
+          "normal_step_count": 24,
+          "boundary_step_count": 6,
+          "normal_step_p50_ms": 103.95134353637695,
+          "boundary_step_p50_ms": 118.09636688232422
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 8,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 4,
+        "policy_update_steps": 5,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "default",
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "eager"
+      }
+    },
+    {
+      "variant": "O2_workers_prefetch",
+      "workers": 4,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 3.2575641381554306,
+        "mean_step_wall_ms": 108.58547127184768,
+        "samples_per_second": 9.209335174283709,
+        "steps_per_second": 9.209335174283709,
+        "nominal_tokens_per_second": 18860.718436933035,
+        "tokens_per_second_per_gpu": 18860.718436933035,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 9788.12451171875,
+          "steady_peak_allocated_mib": 9791.73193359375,
+          "steady_peak_reserved_mib": 11648.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 108.58547127184768,
+          "gpu_mean_ms": 108.58460693359375,
+          "gpu_p50_ms": 104.33635330200195,
+          "gpu_p95_ms": 111.91792411804198,
+          "gpu_p99_ms": 172.17649154663093,
+          "gpu_max_ms": 196.68995666503906,
+          "normal_step_count": 24,
+          "boundary_step_count": 6,
+          "normal_step_p50_ms": 104.31111907958984,
+          "boundary_step_p50_ms": 111.38764572143555
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 8,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 4,
+        "policy_update_steps": 5,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 7,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "default",
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "eager"
+      }
+    },
+    {
+      "variant": "O3_p0_async_nocache",
+      "workers": 4,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 3.133794049266726,
+        "mean_step_wall_ms": 104.45980164222419,
+        "samples_per_second": 9.573060491010786,
+        "steps_per_second": 9.573060491010786,
+        "nominal_tokens_per_second": 19605.62788559009,
+        "tokens_per_second_per_gpu": 19605.62788559009,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 9788.12451171875,
+          "steady_peak_allocated_mib": 9788.12451171875,
+          "steady_peak_reserved_mib": 11914.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 104.45980164222419,
+          "gpu_mean_ms": 104.45908559163412,
+          "gpu_p50_ms": 104.14950561523438,
+          "gpu_p95_ms": 105.83971862792968,
+          "gpu_p99_ms": 105.95751747131348,
+          "gpu_max_ms": 105.96761322021484,
+          "normal_step_count": 24,
+          "boundary_step_count": 6,
+          "normal_step_p50_ms": 104.11366271972656,
+          "boundary_step_p50_ms": 105.68806457519531
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 8,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 4,
+        "policy_update_steps": 5,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 7,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "default",
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "eager"
+      }
+    },
+    {
+      "variant": "O4_p0_p1_win_triton",
+      "workers": 4,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 2.9748728456906974,
+        "mean_step_wall_ms": 99.16242818968992,
+        "samples_per_second": 10.084464632986586,
+        "steps_per_second": 10.084464632986586,
+        "nominal_tokens_per_second": 20652.98356835653,
+        "tokens_per_second_per_gpu": 20652.98356835653,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 8496.388671875,
+          "steady_peak_allocated_mib": 8496.388671875,
+          "steady_peak_reserved_mib": 10830.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 99.16242818968992,
+          "gpu_mean_ms": 99.16169306437175,
+          "gpu_p50_ms": 98.65254592895508,
+          "gpu_p95_ms": 100.97225227355958,
+          "gpu_p99_ms": 103.46839683532716,
+          "gpu_max_ms": 104.44390106201172,
+          "normal_step_count": 24,
+          "boundary_step_count": 6,
+          "normal_step_p50_ms": 98.56974411010742,
+          "boundary_step_p50_ms": 100.7539176940918
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 8,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 4,
+        "policy_update_steps": 5,
+        "odm_forward_prefetch": true,
+        "odm_forward_prefetch_count": 7,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "window",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "default",
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "triton"
+      }
+    },
+    {
+      "variant": "O5_p0_p1_full",
+      "workers": 4,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 2.9661126118153334,
+        "mean_step_wall_ms": 98.87042039384444,
+        "samples_per_second": 10.114248488239046,
+        "steps_per_second": 10.114248488239046,
+        "nominal_tokens_per_second": 20713.980903913565,
+        "tokens_per_second_per_gpu": 20713.980903913565,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 8496.388671875,
+          "steady_peak_allocated_mib": 8496.388671875,
+          "steady_peak_reserved_mib": 10830.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 98.87042039384444,
+          "gpu_mean_ms": 98.869775390625,
+          "gpu_p50_ms": 98.77504348754883,
+          "gpu_p95_ms": 99.36600151062012,
+          "gpu_p99_ms": 99.5481398010254,
+          "gpu_max_ms": 99.57782745361328,
+          "normal_step_count": 24,
+          "boundary_step_count": 6,
+          "normal_step_p50_ms": 98.74177551269531,
+          "boundary_step_p50_ms": 99.14419174194336
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 1,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 0,
+        "policy_warmup_steps": 4,
+        "policy_update_steps": 5,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "window",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "default",
+        "streaming_mixture": true,
+        "streaming_updates": 7,
+        "fused_ce": "triton"
+      }
+    },
+    {
+      "variant": "D_up_upstream_boundary",
+      "workers": 4,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 12.079153463244438,
+        "mean_step_wall_ms": 402.6384487748146,
+        "samples_per_second": 2.483617754446681,
+        "steps_per_second": 2.483617754446681,
+        "nominal_tokens_per_second": 5086.449161106802,
+        "tokens_per_second_per_gpu": 5086.449161106802,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 9681.4072265625,
+          "steady_peak_allocated_mib": 11567.0537109375,
+          "steady_peak_reserved_mib": 13094.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 402.6384487748146,
+          "gpu_mean_ms": 402.6358612060547,
+          "gpu_p50_ms": 390.20697021484375,
+          "gpu_p95_ms": 410.417463684082,
+          "gpu_p99_ms": 625.8646679687503,
+          "gpu_max_ms": 713.0086059570312,
+          "normal_step_count": 0,
+          "boundary_step_count": 30,
+          "normal_step_p50_ms": null,
+          "boundary_step_p50_ms": 390.20697021484375
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 31,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 30,
+        "policy_warmup_steps": 5,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "torch.float32",
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "eager"
+      }
+    },
+    {
+      "variant": "D0_recompute_fp32ref",
+      "workers": 2,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 6.991209435276687,
+        "mean_step_wall_ms": 233.0403145092229,
+        "samples_per_second": 4.291103031275833,
+        "steps_per_second": 4.291103031275833,
+        "nominal_tokens_per_second": 8788.179008052906,
+        "tokens_per_second_per_gpu": 8788.179008052906,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 12767.1484375,
+          "steady_peak_allocated_mib": 12767.7431640625,
+          "steady_peak_reserved_mib": 15132.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 233.0403145092229,
+          "gpu_mean_ms": 233.03856302897137,
+          "gpu_p50_ms": 198.26892852783203,
+          "gpu_p95_ms": 374.8865020751953,
+          "gpu_p99_ms": 378.81043365478513,
+          "gpu_max_ms": 380.0627136230469,
+          "normal_step_count": 24,
+          "boundary_step_count": 6,
+          "normal_step_p50_ms": 198.19213104248047,
+          "boundary_step_p50_ms": 372.37913513183594
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "5",
+        "sampling_plan_builds": 7,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 35,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "torch.float32",
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "eager"
+      }
+    },
+    {
+      "variant": "D1_workers",
+      "workers": 2,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 6.0576786091551185,
+        "mean_step_wall_ms": 201.92262030517062,
+        "samples_per_second": 4.952392151452251,
+        "steps_per_second": 4.952392151452251,
+        "nominal_tokens_per_second": 10142.49912617421,
+        "tokens_per_second_per_gpu": 10142.49912617421,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 12767.1484375,
+          "steady_peak_allocated_mib": 12767.7431640625,
+          "steady_peak_reserved_mib": 15132.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 201.92262030517062,
+          "gpu_mean_ms": 201.92112426757814,
+          "gpu_p50_ms": 198.3631362915039,
+          "gpu_p95_ms": 217.00750808715821,
+          "gpu_p99_ms": 217.8638932800293,
+          "gpu_max_ms": 218.11807250976562,
+          "normal_step_count": 24,
+          "boundary_step_count": 6,
+          "normal_step_p50_ms": 198.15219116210938,
+          "boundary_step_p50_ms": 216.59442901611328
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "5",
+        "sampling_plan_builds": 7,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 35,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "torch.float32",
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "eager"
+      }
+    },
+    {
+      "variant": "D2_workers_loss_reuse",
+      "workers": 2,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 5.315018497873098,
+        "mean_step_wall_ms": 177.1672832624366,
+        "samples_per_second": 5.644382989824974,
+        "steps_per_second": 5.644382989824974,
+        "nominal_tokens_per_second": 11559.696363161547,
+        "tokens_per_second_per_gpu": 11559.696363161547,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 12765.97119140625,
+          "steady_peak_allocated_mib": 12766.724609375,
+          "steady_peak_reserved_mib": 14784.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 177.1672832624366,
+          "gpu_mean_ms": 177.1659393310547,
+          "gpu_p50_ms": 173.86801147460938,
+          "gpu_p95_ms": 190.48708877563476,
+          "gpu_p99_ms": 190.80017807006834,
+          "gpu_max_ms": 190.92787170410156,
+          "normal_step_count": 24,
+          "boundary_step_count": 6,
+          "normal_step_p50_ms": 173.78253173828125,
+          "boundary_step_p50_ms": 190.24230194091797
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "5",
+        "sampling_plan_builds": 7,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 35,
+        "weight_updates": 35,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "torch.float32",
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "eager"
+      }
+    },
+    {
+      "variant": "D3_workers_loss_prefetch",
+      "workers": 2,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 5.250516172032803,
+        "mean_step_wall_ms": 175.01720573442677,
+        "samples_per_second": 5.713723949617914,
+        "steps_per_second": 5.713723949617914,
+        "nominal_tokens_per_second": 11701.706648817488,
+        "tokens_per_second_per_gpu": 11701.706648817488,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 12766.1259765625,
+          "steady_peak_allocated_mib": 12766.7451171875,
+          "steady_peak_reserved_mib": 14366.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 175.01720573442677,
+          "gpu_mean_ms": 175.01592203776042,
+          "gpu_p50_ms": 174.1186981201172,
+          "gpu_p95_ms": 179.96815185546876,
+          "gpu_p99_ms": 180.11841735839843,
+          "gpu_max_ms": 180.1359405517578,
+          "normal_step_count": 25,
+          "boundary_step_count": 5,
+          "normal_step_p50_ms": 174.00831604003906,
+          "boundary_step_p50_ms": 179.83692932128906
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "5",
+        "sampling_plan_builds": 7,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 35,
+        "weight_updates": 35,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": true,
+        "doremi_forward_prefetch_count": 6,
+        "doremi_reference_dtype": "torch.float32",
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "eager"
+      }
+    },
+    {
+      "variant": "D4_p0_bf16ref_infmode",
+      "workers": 2,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 3.835471634287387,
+        "mean_step_wall_ms": 127.84905447624624,
+        "samples_per_second": 7.821723860975408,
+        "steps_per_second": 7.821723860975408,
+        "nominal_tokens_per_second": 16018.890467277635,
+        "tokens_per_second_per_gpu": 16018.890467277635,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 12428.42333984375,
+          "steady_peak_allocated_mib": 12428.42333984375,
+          "steady_peak_reserved_mib": 14068.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 127.84905447624624,
+          "gpu_mean_ms": 127.84807408650717,
+          "gpu_p50_ms": 127.77830505371094,
+          "gpu_p95_ms": 128.65274353027343,
+          "gpu_p99_ms": 128.71145141601562,
+          "gpu_max_ms": 128.716796875,
+          "normal_step_count": 25,
+          "boundary_step_count": 5,
+          "normal_step_p50_ms": 127.61804962158203,
+          "boundary_step_p50_ms": 128.59698486328125
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "5",
+        "sampling_plan_builds": 7,
+        "reuse_loader": true,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 35,
+        "weight_updates": 35,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": true,
+        "doremi_forward_prefetch_count": 6,
+        "doremi_reference_dtype": "torch.bfloat16",
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "eager"
+      }
+    },
+    {
+      "variant": "D5_p0_p1_full",
+      "workers": 2,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 3.5128699829801917,
+        "mean_step_wall_ms": 117.09566609933972,
+        "samples_per_second": 8.540025718386847,
+        "steps_per_second": 8.540025718386847,
+        "nominal_tokens_per_second": 17489.972671256262,
+        "tokens_per_second_per_gpu": 17489.972671256262,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 9465.1279296875,
+          "steady_peak_allocated_mib": 9465.1279296875,
+          "steady_peak_reserved_mib": 11264.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 117.09566609933972,
+          "gpu_mean_ms": 117.09477411905924,
+          "gpu_p50_ms": 117.0590705871582,
+          "gpu_p95_ms": 117.54998016357422,
+          "gpu_p99_ms": 117.56894134521485,
+          "gpu_max_ms": 117.56953430175781,
+          "normal_step_count": 0,
+          "boundary_step_count": 30,
+          "normal_step_p50_ms": null,
+          "boundary_step_p50_ms": 117.0590705871582
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 1,
+        "reuse_loader": false,
+        "reuse_proxy_loss": true,
+        "proxy_loss_reuse_count": 35,
+        "weight_updates": 35,
+        "policy_warmup_steps": 0,
+        "policy_update_steps": 1,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "torch.bfloat16",
+        "streaming_mixture": true,
+        "streaming_updates": 34,
+        "fused_ce": "triton"
+      }
+    },
+    {
+      "variant": "A0_naive_scipy_rebuild",
+      "workers": 2,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 24.311992487404495,
+        "mean_step_wall_ms": 810.3997495801499,
+        "samples_per_second": 1.233958920295913,
+        "steps_per_second": 1.233958920295913,
+        "nominal_tokens_per_second": 2527.1478687660297,
+        "tokens_per_second_per_gpu": 2527.1478687660297,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 9682.85009765625,
+          "steady_peak_allocated_mib": 9682.85107421875,
+          "steady_peak_reserved_mib": 12394.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 810.3997495801499,
+          "gpu_mean_ms": 810.3912892659505,
+          "gpu_p50_ms": 105.27641296386719,
+          "gpu_p95_ms": 3782.1721557617184,
+          "gpu_p99_ms": 5239.167583007814,
+          "gpu_max_ms": 5820.49169921875,
+          "normal_step_count": 24,
+          "boundary_step_count": 6,
+          "normal_step_p50_ms": 105.14175796508789,
+          "boundary_step_p50_ms": 3694.9119873046875
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 8,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 7,
+        "policy_warmup_steps": 4,
+        "policy_update_steps": 5,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "default",
+        "ado_solver_backend": "cpu_scipy",
+        "ado_collection_mode": "sync_step",
+        "ado_fit_count": 7,
+        "ado_last_fit_ms": 2964.4824732095003,
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "eager"
+      },
+      "fits": [
+        {
+          "step": 4,
+          "fit_ms": 1205.1917118951678
+        },
+        {
+          "step": 9,
+          "fit_ms": 1348.7716149538755
+        },
+        {
+          "step": 14,
+          "fit_ms": 5604.19921670109
+        },
+        {
+          "step": 19,
+          "fit_ms": 3434.9672361277044
+        },
+        {
+          "step": 24,
+          "fit_ms": 3514.1317821107805
+        },
+        {
+          "step": 29,
+          "fit_ms": 3601.336518768221
+        },
+        {
+          "step": 34,
+          "fit_ms": 2964.4824732095003
+        }
+      ]
+    },
+    {
+      "variant": "A1_workers_nocache",
+      "workers": 2,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 20.881524432916194,
+        "mean_step_wall_ms": 696.0508144305398,
+        "samples_per_second": 1.4366767185210898,
+        "steps_per_second": 1.4366767185210898,
+        "nominal_tokens_per_second": 2942.313919531192,
+        "tokens_per_second_per_gpu": 2942.313919531192,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 9681.40673828125,
+          "steady_peak_allocated_mib": 9681.40673828125,
+          "steady_peak_reserved_mib": 13094.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 696.0508144305398,
+          "gpu_mean_ms": 696.0431096394857,
+          "gpu_p50_ms": 105.12041473388672,
+          "gpu_p95_ms": 3496.788916015624,
+          "gpu_p99_ms": 3596.5892822265623,
+          "gpu_max_ms": 3598.4208984375,
+          "normal_step_count": 24,
+          "boundary_step_count": 6,
+          "normal_step_p50_ms": 105.11052703857422,
+          "boundary_step_p50_ms": 3367.4403076171875
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 8,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 7,
+        "policy_warmup_steps": 4,
+        "policy_update_steps": 5,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "default",
+        "ado_solver_backend": "cpu_scipy",
+        "ado_collection_mode": "sync_step",
+        "ado_fit_count": 7,
+        "ado_last_fit_ms": 2923.4177572652698,
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "eager"
+      },
+      "fits": [
+        {
+          "step": 4,
+          "fit_ms": 1202.3334042169154
+        },
+        {
+          "step": 9,
+          "fit_ms": 1309.7497527487576
+        },
+        {
+          "step": 14,
+          "fit_ms": 3255.789592862129
+        },
+        {
+          "step": 19,
+          "fit_ms": 3281.1221298761666
+        },
+        {
+          "step": 24,
+          "fit_ms": 3479.9108882434666
+        },
+        {
+          "step": 29,
+          "fit_ms": 3499.403116758913
+        },
+        {
+          "step": 34,
+          "fit_ms": 2923.4177572652698
+        }
+      ]
+    },
+    {
+      "variant": "A2_gpu_solver_zerosync",
+      "workers": 2,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 3.333630367182195,
+        "mean_step_wall_ms": 111.12101223940651,
+        "samples_per_second": 8.999198080067282,
+        "steps_per_second": 8.999198080067282,
+        "nominal_tokens_per_second": 18430.357667977794,
+        "tokens_per_second_per_gpu": 18430.357667977794,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 9681.40869140625,
+          "steady_peak_allocated_mib": 9681.40869140625,
+          "steady_peak_reserved_mib": 13094.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 111.12101223940651,
+          "gpu_mean_ms": 111.11986923217773,
+          "gpu_p50_ms": 105.00912094116211,
+          "gpu_p95_ms": 135.52307357788084,
+          "gpu_p99_ms": 137.1280715942383,
+          "gpu_max_ms": 137.75257873535156,
+          "normal_step_count": 24,
+          "boundary_step_count": 6,
+          "normal_step_p50_ms": 104.94822311401367,
+          "boundary_step_p50_ms": 135.2120132446289
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 8,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 7,
+        "policy_warmup_steps": 4,
+        "policy_update_steps": 5,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "default",
+        "ado_solver_backend": "gpu_batched",
+        "ado_collection_mode": "gpu_window",
+        "ado_fit_count": 7,
+        "ado_last_fit_ms": 23.457712959498167,
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "eager"
+      },
+      "fits": [
+        {
+          "step": 4,
+          "fit_ms": 63.6203121393919
+        },
+        {
+          "step": 9,
+          "fit_ms": 23.123103193938732
+        },
+        {
+          "step": 14,
+          "fit_ms": 23.281991947442293
+        },
+        {
+          "step": 19,
+          "fit_ms": 22.875758353620768
+        },
+        {
+          "step": 24,
+          "fit_ms": 24.34389293193817
+        },
+        {
+          "step": 29,
+          "fit_ms": 22.84359000623226
+        },
+        {
+          "step": 34,
+          "fit_ms": 23.457712959498167
+        }
+      ]
+    },
+    {
+      "variant": "A3_triton_ce",
+      "workers": 2,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 3.131318500265479,
+        "mean_step_wall_ms": 104.37728334218264,
+        "samples_per_second": 9.580628734335566,
+        "steps_per_second": 9.580628734335566,
+        "nominal_tokens_per_second": 19621.12764791924,
+        "tokens_per_second_per_gpu": 19621.12764791924,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 8496.39013671875,
+          "steady_peak_allocated_mib": 8496.39013671875,
+          "steady_peak_reserved_mib": 10830.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 104.37728334218264,
+          "gpu_mean_ms": 104.37616678873698,
+          "gpu_p50_ms": 98.21337509155273,
+          "gpu_p95_ms": 128.8638999938965,
+          "gpu_p99_ms": 130.36385375976562,
+          "gpu_max_ms": 130.90818786621094,
+          "normal_step_count": 24,
+          "boundary_step_count": 6,
+          "normal_step_p50_ms": 98.18880081176758,
+          "boundary_step_p50_ms": 128.56781005859375
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 8,
+        "reuse_loader": true,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 7,
+        "policy_warmup_steps": 4,
+        "policy_update_steps": 5,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "default",
+        "ado_solver_backend": "gpu_batched",
+        "ado_collection_mode": "gpu_window",
+        "ado_fit_count": 7,
+        "ado_last_fit_ms": 23.86541198939085,
+        "streaming_mixture": false,
+        "streaming_updates": 0,
+        "fused_ce": "triton"
+      },
+      "fits": [
+        {
+          "step": 4,
+          "fit_ms": 67.14278226718307
+        },
+        {
+          "step": 9,
+          "fit_ms": 24.23905162140727
+        },
+        {
+          "step": 14,
+          "fit_ms": 23.978556040674448
+        },
+        {
+          "step": 19,
+          "fit_ms": 24.498668033629656
+        },
+        {
+          "step": 24,
+          "fit_ms": 24.24852689728141
+        },
+        {
+          "step": 29,
+          "fit_ms": 24.179960135370493
+        },
+        {
+          "step": 34,
+          "fit_ms": 23.86541198939085
+        }
+      ]
+    },
+    {
+      "variant": "A4_p0_p1_full",
+      "workers": 2,
+      "timing": {
+        "start_completed_step": 5,
+        "end_completed_step": 35,
+        "measured_optimizer_steps": 30,
+        "global_batch_size": 1,
+        "world_size": 1,
+        "max_rank_elapsed_seconds": 3.102405237033963,
+        "mean_step_wall_ms": 103.4135079011321,
+        "samples_per_second": 9.669916631742579,
+        "steps_per_second": 9.669916631742579,
+        "nominal_tokens_per_second": 19803.9892618088,
+        "tokens_per_second_per_gpu": 19803.9892618088,
+        "memory_mib": {
+          "startup_peak_allocated_mib": 8496.39013671875,
+          "steady_peak_allocated_mib": 8496.39013671875,
+          "steady_peak_reserved_mib": 10830.0
+        },
+        "step_latency": {
+          "mean_wall_ms": 103.4135079011321,
+          "gpu_mean_ms": 103.41243540445963,
+          "gpu_p50_ms": 98.482177734375,
+          "gpu_p95_ms": 123.30229873657227,
+          "gpu_p99_ms": 123.67367126464845,
+          "gpu_max_ms": 123.78620910644531,
+          "normal_step_count": 24,
+          "boundary_step_count": 6,
+          "normal_step_p50_ms": 98.40537643432617,
+          "boundary_step_p50_ms": 123.16262435913086
+        },
+        "method": "CUDA synchronize and rank barrier at start; CUDA synchronize at end; maximum rank wall duration and peak VRAM",
+        "sampling_plan_steps": "legacy",
+        "sampling_plan_builds": 1,
+        "reuse_loader": false,
+        "reuse_proxy_loss": false,
+        "proxy_loss_reuse_count": 0,
+        "weight_updates": 7,
+        "policy_warmup_steps": 4,
+        "policy_update_steps": 5,
+        "odm_forward_prefetch": false,
+        "odm_forward_prefetch_count": 0,
+        "odm_policy_sync_count": 0,
+        "odm_feedback_mode": "last_batch",
+        "doremi_forward_prefetch": false,
+        "doremi_forward_prefetch_count": 0,
+        "doremi_reference_dtype": "default",
+        "ado_solver_backend": "gpu_batched",
+        "ado_collection_mode": "gpu_window",
+        "ado_fit_count": 7,
+        "ado_last_fit_ms": 22.997519001364708,
+        "streaming_mixture": true,
+        "streaming_updates": 7,
+        "fused_ce": "triton"
+      },
+      "fits": [
+        {
+          "step": 4,
+          "fit_ms": 65.32662268728018
+        },
+        {
+          "step": 9,
+          "fit_ms": 23.968775756657124
+        },
+        {
+          "step": 14,
+          "fit_ms": 23.93417526036501
+        },
+        {
+          "step": 19,
+          "fit_ms": 23.904812056571245
+        },
+        {
+          "step": 24,
+          "fit_ms": 23.72753992676735
+        },
+        {
+          "step": 29,
+          "fit_ms": 23.727463092654943
+        },
+        {
+          "step": 34,
+          "fit_ms": 22.997519001364708
+        }
+      ]
+    }
+  ],
+  "numerical_checks": {
+    "world_size": 2,
+    "sequence_length": 512,
+    "pairs": [
+      {
+        "control": {
+          "variant": "ODM_Control_Rebuild",
+          "steps": 16,
+          "train_loss": 11.77556586265564,
+          "effective_weights": [
+            0.4447744436157233,
+            0.5552255563842767
+          ],
+          "macro_ppl": 95017.33718622728
+        },
+        "candidate": {
+          "variant": "ODM_Equiv_Opt",
+          "steps": 16,
+          "train_loss": 11.775409936904907,
+          "effective_weights": [
+            0.44545552908641356,
+            0.5545444709135865
+          ],
+          "macro_ppl": 94986.68261886158
+        }
+      },
+      {
+        "control": {
+          "variant": "DoReMi_Stage2_Control",
+          "steps": 16,
+          "train_loss": 5.8887470960617065,
+          "effective_weights": [
+            0.5957765690818735,
+            0.40422343091812646
+          ],
+          "macro_ppl": 95085.70193881507
+        },
+        "candidate": {
+          "variant": "DoReMi_Stage2_P0P1_Opt",
+          "steps": 16,
+          "train_loss": 5.888551235198975,
+          "effective_weights": [
+            0.5966609443158518,
+            0.4033390556841483
+          ],
+          "macro_ppl": 95044.84556660603
+        }
+      },
+      {
+        "control": {
+          "variant": "ADO_Control_SciPy",
+          "steps": 16,
+          "train_loss": 5.880382418632507,
+          "effective_weights": [
+            0.5611602442462977,
+            0.4388397557537023
+          ],
+          "macro_ppl": 94934.35960979058
+        },
+        "candidate": {
+          "variant": "ADO_Equiv_GPU_Solver",
+          "steps": 16,
+          "train_loss": 5.8803870677948,
+          "effective_weights": [
+            0.5574759270817463,
+            0.4425240729182538
+          ],
+          "macro_ppl": 94935.47812823566
+        }
+      }
+    ]
+  }
+}
