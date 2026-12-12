@@ -24,6 +24,84 @@
 
 </div>
 
+## CSCI5540 Project: Reproducing the Final Report
+
+This fork adds systems optimizations for online data mixing (ODM, DoReMi, ADO) to DataFlex.
+The report is [`reports/final_report.tex`](reports/final_report.tex); the built PDF is
+[`output/final_pdf/report.pdf`](output/final_pdf/report.pdf).
+
+**Requirements:** Linux, an NVIDIA GPU with at least 24 GB of memory and a CUDA 12.8-capable
+driver (tested on RTX 5090, 32 GB), Python 3.12, and [uv](https://docs.astral.sh/uv/).
+All inputs needed by the benchmark (`data/wiki_demo.jsonl`, `data/c4_demo.jsonl`) and the
+Qwen2.5-0.5B config and tokenizer (`docker/assets/qwen25-0.5b-from-scratch/`) are in the repository.
+The model is trained from random initialization, so no weights are downloaded.
+
+### Step 1: Install
+
+```bash
+git clone https://github.com/NotDesigned/DataFlex.git
+cd DataFlex
+uv venv -p 3.12 .venv
+uv pip install -p .venv/bin/python -e . --override overrides-cu128.txt --torch-backend=cu128
+.venv/bin/python -c "import torch, dataflex; print(torch.__version__, torch.cuda.is_available())"
+```
+
+The last command should print `2.9.1+cu128 True`. `overrides-cu128.txt` pins the CUDA 12.8 build
+of PyTorch that the experiments used; the upstream `requirements.txt` caps torchvision at a
+version that has no CUDA 12.8 build.
+
+### Step 2: Smoke test (about 5 minutes on one RTX 5090)
+
+```bash
+bash eval/run_step_bench.sh --tier smoke --preset core --gpus 0
+```
+
+This runs a short version (sequence length 512, 12 steps) of each method's upstream and final
+variants and writes `step_bench_report.md` to `runs/eval_suite_smoke/reports_step/`.
+
+### Step 3: Reproduce the single-GPU results (Table 3 of the report)
+
+```bash
+bash eval/run_step_bench.sh --tier standard --preset full_ladder \
+  --steps 35 --warmup 5 --rounds 1 --odm-window 5 --doremi-plan-window 5 \
+  --gpus 0 --workspace runs/step_progression_c2048
+```
+
+This runs all 21 variants (Baseline B0-B1, ODM O_up-O5, DoReMi D_up-D5, ADO A0-A4) at
+sequence length 2,048. Results are written to `runs/step_progression_c2048/reports_step/`
+(`step_bench_report.md` and `step_bench_summary.json`). Use `--list-variants` to see what each
+variant enables, and `--variants A,B` to run a subset. Absolute throughput depends on the GPU;
+the relative gains between rows are what the report claims.
+
+### Step 4: Numerical-equivalence and perplexity checks (2 GPUs)
+
+```bash
+bash eval/run_ppl_eval.sh --tier smoke --suite full --gpus 0,1
+```
+
+This trains each optimized variant next to its unoptimized control and checks that final loss,
+policy weights and held-out perplexity agree (thresholds in [`eval/PROTOCOL.md`](eval/PROTOCOL.md)).
+
+### Optional: 16-GPU cluster runs (Tables 1 and 4)
+
+The 16-GPU results used a 4 x 4 H200 cluster. The launch scripts and configs are in `infra/` and
+`docker/configs/`; the per-run commands are in `reports/reproduce_*.sh`. These need a multi-node
+cluster and are not required to check the single-GPU results.
+
+### Where the changes are
+
+| Optimization | Code |
+| --- | --- |
+| Worker reuse across sampling plans | `src/dataflex/train/data/reusable_mixture.py`, `src/dataflex/train/trainer/mix_trainer.py` |
+| Proxy-loss reuse, BF16 reference (DoReMi) | `src/dataflex/train/mixer/doremi_mixer.py`, `src/dataflex/train/trainer/mix_trainer.py` |
+| GPU feedback window, global policy sync (ODM) | `src/dataflex/train/mixer/odm_mixer.py` |
+| Fused Triton cross-entropy | `src/dataflex/utils/fused_loss.py` |
+| O(K) streaming sampler | `src/dataflex/train/data/streaming_mixture.py` |
+| ADO mixer and batched GPU L-BFGS solver | `src/dataflex/train/mixer/ado_mixer.py` |
+| Benchmark and equivalence suite | `eval/` |
+
+Unit tests: `.venv/bin/python -m pytest tests/test_p0_p1_optimizations.py tests/test_ado_mixer.py tests/test_performance.py`.
+
 ## 📰 1. News
 - **[2026-09-25] 🎉 DataFlex has been accepted to the NeurIPS 2026 Evaluation & Dataset Track!** Our paper, *DataFlex: A Unified Benchmark and Evaluation Platform for Data-Centric Training of Large Language Models*, will appear at **NeurIPS 2026**.
 - [2026-04-04] 🎉 Our [technical report](https://huggingface.co/papers/2603.26164) ranked #1 on the Hugging Face Daily Papers leaderboard for that day.

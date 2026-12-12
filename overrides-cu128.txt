@@ -1,0 +1,5 @@
+# Blackwell GPUs (RTX 5090, B200) need CUDA 12.8 wheels, which start at torch 2.7.
+# requirements.txt caps torchvision at 0.21, so pin the tested cu128 trio here.
+torch==2.9.1
+torchvision==0.24.1
+torchaudio==2.9.1
